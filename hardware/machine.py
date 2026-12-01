@@ -1,7 +1,7 @@
 import struct
 from pathlib import Path
 
-from config import WORD_SIZE, OPCODE_TABLE
+from config import OPCODE_TABLE, WORD_SIZE
 from hardware.cpu import CPU
 from hardware.interrupts import Interrupts
 from hardware.memory import DataMemory, InstructionMemory

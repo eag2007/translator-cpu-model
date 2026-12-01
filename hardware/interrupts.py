@@ -1,6 +1,3 @@
-from config import WORD_SIZE
-
-
 class Interrupts:
     def __init__(self, input_schedule):
         self.input_schedule = {_tick: _char for _char, _tick in input_schedule}
