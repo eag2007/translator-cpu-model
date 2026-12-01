@@ -48,9 +48,9 @@ class Machine:
             self.cpu.tick()
 
             if (
-                    ex_state[1] == OPCODE_TABLE["store"][0]
-                    and ex_state[2] == 0x04
-                    and ex_state[3] == 2
+                ex_state[1] == OPCODE_TABLE["store"][0]
+                and ex_state[2] == 0x04
+                and ex_state[3] == 2
             ):
                 self.output_buffer.append(self.data_memory.load(0x04))
 
