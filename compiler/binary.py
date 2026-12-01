@@ -9,8 +9,7 @@ def binary_function(
     # ячейка 0x00-0x03 занята под адрес mmio ввода
     # ячейка 0x04-0x07 занята под адрес mmio вывода
     # ячейка 0x08-0x0B занята под адрес обработчика ввода
-    # ячейка 0x0C-0x0F занята под адрес обработчика вывода
-    address_data = 4 * WORD_SIZE
+    address_data = 3 * WORD_SIZE
     address_instructions = 0
 
     data_labels: dict[str, int] = make_data_labels(data, address_data)
@@ -19,14 +18,12 @@ def binary_function(
     )
 
     irq_input_addr = instructions_labels["$func_irq_input"]
-    irq_output_addr = instructions_labels["$func_irq_output"]
 
     instructions_binary = make_binary_instructions(
         instructions, data_labels, instructions_labels
     )
     data_binary = make_binary_data(data)
 
-    data_binary.insert(0, irq_output_addr)
     data_binary.insert(0, irq_input_addr)
 
     instructions_hex = make_hex_instructions(instructions, instructions_binary)
@@ -214,9 +211,8 @@ def make_hex_data(
 ) -> list[str]:
     lines: list[str] = [
         f"0x0008   -   {data_binary[0]:08X}   -   $func_irq_input",
-        f"0x000C   -   {data_binary[1]:08X}   -   $func_irq_output",
     ]
-    index = 2
+    index = 1
 
     for record in data:
         if len(record) == 1:

@@ -130,8 +130,6 @@ class Compile:
         if isinstance(expression, DefuncExpr):
             if expression.name == "irq_input":
                 self.__translate_expr_irq_input(expression)
-            elif expression.name == "irq_output":
-                self.__translate_expr_irq_output(expression)
             else:
                 self.__translate_expr_defunc(expression)
 
@@ -259,29 +257,8 @@ class Compile:
             self.__translate_expr_input_string(expression)
 
     def __move_from_acc_to_buffer(self, expression: PrintCharExpr | PrintNumberExpr):
-        wait = self.__new_label("wait")
-
         self.__translate_expr(expression.value)
-        self.__push()
-
-        self.instructions += [
-            (wait + ":",),
-            ("LOAD", "system_out_ready"),
-            ("CMPI", "0"),
-            ("BEQ", wait + "_end"),
-            ("JUMP", wait),
-            (wait + "_end:",),
-            ("DI",),
-        ]
-
-        self.__pop()
-
-        self.instructions += [
-            ("STORE", "system_out_buffer"),
-            ("LOADI", "1"),
-            ("STORE", "system_out_ready"),
-            ("EI",),
-        ]
+        self.instructions += [("STORE", str(0x04))]
 
     def __translate_expr_print_char(self, expression: PrintCharExpr):
         self.__move_from_acc_to_buffer(expression)
@@ -293,7 +270,6 @@ class Compile:
     def __translate_expr_print_string(self, expression: PrintStringExpr):
         ptr = self.__new_label("print_str_ptr")
         loop = self.__new_label("print_str_loop")
-        check = self.__new_label("print_str_check")
         end = self.__new_label("print_str_end")
 
         self.data += [(ptr + ":",), (".word", "0")]
@@ -302,23 +278,10 @@ class Compile:
         self.instructions += [
             ("STORE", ptr),
             (loop + ":",),
-            # проверим сигнал готовности
-            ("LOAD", "system_out_ready"),
-            ("CMPI", "0"),
-            ("BEQ", check),
-            ("JUMP", loop),
-            # проверим на конец символа
-            (check + ":",),
             ("LOAD_IND", ptr),
             ("CMPI", "0"),
             ("BEQ", end),
-            # передаем в буфер символ
-            ("DI",),
-            ("LOAD_IND", ptr),
-            ("STORE", "system_out_buffer"),
-            ("LOADI", "1"),
-            ("STORE", "system_out_ready"),
-            ("EI",),
+            ("STORE", str(0x04)),
             ("LOAD", ptr),
             ("ADDI", str(WORD_SIZE)),
             ("STORE", ptr),
@@ -869,9 +832,6 @@ class Compile:
         ]
 
     def __translate_expr_irq_input(self, expression: DefuncExpr):
-        self.__translate_expr_defunc(expression, "IRET")
-
-    def __translate_expr_irq_output(self, expression: DefuncExpr):
         self.__translate_expr_defunc(expression, "IRET")
 
     def __select(self, ast_tree):

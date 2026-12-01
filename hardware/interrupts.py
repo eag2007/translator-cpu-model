@@ -17,9 +17,3 @@ class Interrupts:
         data_memory.store(0, value)
 
         return 1
-
-    def tick_output(self, tick_count, data_memory):
-        if data_memory.load(7 * WORD_SIZE) == 1:
-            return 1
-
-        return 0
