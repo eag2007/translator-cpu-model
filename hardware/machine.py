@@ -1,7 +1,7 @@
 import struct
 from pathlib import Path
 
-from config import WORD_SIZE
+from config import WORD_SIZE, OPCODE_TABLE
 from hardware.cpu import CPU
 from hardware.interrupts import Interrupts
 from hardware.memory import DataMemory, InstructionMemory
@@ -34,14 +34,9 @@ class Machine:
             self.tick_count += 1
 
             input_event = self.interrupts.tick_input(self.tick_count, self.data_memory)
-            output_event = self.interrupts.tick_output(
-                self.tick_count, self.data_memory
-            )
 
             if input_event:
-                self.cpu.request_interrupt("input")
-            if output_event:
-                self.cpu.request_interrupt("output")
+                self.cpu.request_interrupt()
 
             ex_state = (
                 self.cpu.pipeline.id_ex_pc,
@@ -52,8 +47,12 @@ class Machine:
 
             self.cpu.tick()
 
-            if output_event == 1 and self.data_memory.load(7 * WORD_SIZE) == 0:
-                self.output_buffer.append(self.data_memory.load(WORD_SIZE))
+            if (
+                    ex_state[1] == OPCODE_TABLE["store"][0]
+                    and ex_state[2] == 0x04
+                    and ex_state[3] == 2
+            ):
+                self.output_buffer.append(self.data_memory.load(0x04))
 
             self.logger.log(
                 self.cpu,
