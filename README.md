@@ -240,19 +240,56 @@ string        = '"' { character } '"' ;
 
 ## Интерфейс
 
-Транслятор и симулятор запускаются **одним** командным интерфейсом [`main.py`](main.py). После трансляции исходника программа автоматически загружается в модель процессора и исполняется:
+Транслятор и модель процессора запускаются через [`main.py`](main.py). Доступны режимы `compile`, `simulate`, `run` и `clear`. Трансляцию и моделирование можно выполнять как по отдельности, так и за один запуск.
+
+### Трансляция (`compile`)
+
+```bash
+python main.py compile example/is_prime.lisp --output output/bin/is_prime.bin
+```
+
+Режим `compile` принимает исходный файл на Lisp и сохраняет машинный код в бинарном файле. Дополнительно формируются токены, AST, ассемблер и HEX-листинг. Модель процессора при этом не запускается. Если `--output` не указан, бинарный файл записывается в `output/bin/<name>.bin`.
+
+### Моделирование (`simulate`)
+
+```bash
+python main.py simulate output/bin/is_prime.bin --input input/is_prime --pipeline True
+```
+
+Режим `simulate` загружает готовый бинарный файл без повторной трансляции. Входные данные берутся из файла расписания, после исполнения сохраняются журнал работы процессора и результат вывода. При отсутствии `--input` используется пустое расписание. Конвейер по умолчанию выключен.
+
+### Трансляция и моделирование (`run`)
+
+```bash
+python main.py run example/is_prime.lisp --input input/is_prime --pipeline True
+```
+
+Режим `run` сначала транслирует исходный код, затем загружает полученный бинарный файл в модель процессора и запускает моделирование. Для совместимости с прежним интерфейсом допускается запуск без указания режима:
 
 ```bash
 python main.py example/is_prime.lisp --input input/is_prime --pipeline True
 ```
 
-Аргументы:
+### Очистка (`clear`)
 
-- `source` — путь к исходнику на Lisp;
-- `--input` — необязательный путь к файлу расписания ввода;
-- `--pipeline True|False` — включить или выключить конвейер (по умолчанию `False`).
+```bash
+python main.py clear
+```
 
-Для очистки сгенерированных артефактов используется `python main.py clear`.
+Команда удаляет содержимое каталога `output`, включая созданные машинные файлы, листинги, журналы и результаты моделирования.
+
+### Аргументы командной строки
+
+| Аргумент | Режимы | Назначение |
+|---|---|---|
+| `path` | `compile`, `simulate`, `run` | Путь к исходному файлу (`compile`, `run`) или машинному коду (`simulate`) |
+| `--output` | `compile`, `run` | Путь для сохранения бинарного файла (по умолчанию `output/bin/<name>.bin`) |
+| `--input` | `simulate`, `run` | Файл расписания входных событий в формате `(значение, такт)` |
+| `--pipeline True|False` | `simulate`, `run` | Использование конвейера IF/ID/EX; по умолчанию `False` |
+| `--log` | `simulate`, `run` | Путь к журналу работы процессора (по умолчанию `output/logs/<name>.log`) |
+| `--result` | `simulate`, `run` | Путь для сохранения результата (по умолчанию `output/results/<name>.text`) |
+
+Именованные аргументы можно указывать в произвольном порядке. В режиме `compile` параметры моделирования не используются; в режиме `simulate` параметр `--output` недопустим. Справка по интерфейсу доступна через `python main.py --help`.
 
 ## Этапы работы
 
@@ -269,7 +306,7 @@ output/
 ├── tokens/<name>.conf        # токены
 ├── expressions/<name>.conf   # AST
 ├── asm/<name>.asm           # ассемблер
-├── bin/<name>.asm           # бинарный файл (расширение .asm сохранено в проекте)
+├── bin/<name>.bin           # бинарный машинный код
 ├── hex/<name>.hex           # HEX-коды и мнемоники
 ├── logs/<name>.log          # журнал по тактам
 └── results/<name>.text      # результат выполнения
@@ -391,8 +428,6 @@ python tests/golden_test.py
 | `factorial` | 3798 | 2675 | 1.42× |
 | `double_set` | 17265 | 10218 | 1.69× |
 
-`hello_user_name` не включён в сравнение ускорения: в его последовательном golden-тесте зафиксировано достижение ограничения **100001 такт** и вывод только `What is your name?`, тогда как в конвейерном тесте получено приветствие `Hello Alice!` за **4880 тактов**. Это различие означает, что два режима на данном сценарии не показали одинаковый полный результат. Для `trap` существенны моменты прихода входных символов; они влияют на число тактов и возможность принять данные вовремя.
-
 # DataPath
 
 Схема аппаратного тракта данных:
@@ -438,7 +473,7 @@ python tests/golden_test.py
 # Пример использования
 
 ```bash
-python main.py example/is_prime.lisp --input input/is_prime --pipeline True
+python main.py run example/is_prime.lisp --input input/is_prime --pipeline True
 ```
 
 Вход — [`input/is_prime`](input/is_prime):
@@ -458,7 +493,7 @@ python main.py example/is_prime.lisp --input input/is_prime --pipeline True
 Для алгоритма форматирования:
 
 ```bash
-python main.py example/format_string.lisp --input input/format_string --pipeline True
+python main.py run example/format_string.lisp --input input/format_string --pipeline True
 ```
 
 ```text

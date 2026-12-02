@@ -74,7 +74,7 @@ def run_program(case):
             "out_stderr": limit_lines(result.stderr),
             "out_result": limit_lines(read("results/program.text")),
             "out_asm": limit_lines(read("asm/program.asm")),
-            "out_binary": (output / "bin/program.asm").read_bytes(),
+            "out_binary": (output / "bin/program.bin").read_bytes(),
             "out_hex": limit_lines(read("hex/program.hex")),
             "out_log": limit_lines(read("logs/program.log").expandtabs(4)),
         }
