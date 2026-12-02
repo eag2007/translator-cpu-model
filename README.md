@@ -397,7 +397,7 @@ python tests/golden_test.py
 
 Схема аппаратного тракта данных:
 
-![DataPath](image/ACC_DATAPATH_DARK.drawio.png)
+![DataPath](image/ACC_DATAPATH_DARK_END.drawio.png)
 
 Основные элементы: `ACC`, АЛУ, флаги `NZVC`, `PC`, `IR`, `SP`, `AR` (на схеме `MAR`), `DR` (на схеме `MDR`), раздельные памяти команд и данных, декодер адресов `MEM/IN/OUT`, мультиплексоры выбора данных и управляющие линии. Пунктирными областями на рисунке выделены стадии выборки/декодирования/исполнения, указаны межстадийные регистры.
 
@@ -420,7 +420,7 @@ python tests/golden_test.py
 
 Схема устройства управления:
 
-![Control Unit](image/ACC_CONTROL_UNIT_DARK.drawio.png)
+![Control Unit](image/ACC_CONTROL_UNIT_DARK_END.drawio.png)
 
 Управление **hardwired**, а не микропрограммное: логика выбора действий зависит от `opcode`, флагов `NZVC`, состояния конвейера и номера внутреннего шага `execute_step`. Отдельной памяти микрокоманд нет.
 
