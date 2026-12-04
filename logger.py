@@ -64,8 +64,7 @@ class Logger:
                 f"DR={cpu.dr}\t"
                 f"AR={cpu.ar}\t"
                 f"SP={cpu.sp}\t"
-                f"PC={cpu.pc}\t"
-                f"IR={cpu.ir:08X}",
+                f"PC={cpu.pc}\t",
                 file=f,
             )
 

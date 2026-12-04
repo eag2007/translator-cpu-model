@@ -15,7 +15,6 @@ class CPU:
         self.dr = 0
         self.sp = MEMORY_SIZE
         self.pc = 0
-        self.ir = 0
         self.flags = [0, 0, 0, 0]  # NZVC
         self.ar = 0
         self.halted = False
@@ -50,8 +49,6 @@ class CPU:
         instruction = self.pipeline.if_id_instruction
 
         if instruction is not None:
-            self.ir = instruction
-
             self.pipeline.id_ex_pc = self.pipeline.if_id_pc
             self.pipeline.id_ex_opcode = self.pipeline.if_id_instruction >> 24
             self.pipeline.id_ex_operand = self.pipeline.if_id_instruction & 0xFFFFFF

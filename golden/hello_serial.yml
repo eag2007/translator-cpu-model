@@ -722,7 +722,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    IR=00000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -732,7 +732,7 @@ out_log: |-
   ID: PC=0    INSTR=DI
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    IR=1F000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -742,7 +742,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=0    INSTR=DI    STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    IR=1F000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -752,7 +752,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    IR=1F000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -762,7 +762,7 @@ out_log: |-
   ID: PC=4    INSTR=LOADI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    IR=02000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -772,7 +772,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=4    INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    IR=02000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -782,7 +782,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   IR=02000000
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -792,7 +792,7 @@ out_log: |-
   ID: PC=8    INSTR=STORE 12
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   IR=0600000C
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -802,7 +802,7 @@ out_log: |-
   ID: PC=8    INSTR=STORE 12
   EX: PC=8    INSTR=STORE 12  STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   IR=0600000C
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -812,7 +812,7 @@ out_log: |-
   ID: PC=8    INSTR=STORE 12
   EX: PC=8    INSTR=STORE 12  STEP=1
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   IR=0600000C
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -822,7 +822,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=8    INSTR=STORE 12  STEP=2
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   IR=0600000C
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -832,7 +832,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   IR=0600000C
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -842,7 +842,7 @@ out_log: |-
   ID: PC=12   INSTR=LOADI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   IR=02000000
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -852,7 +852,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=12   INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   IR=02000000
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -862,7 +862,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   IR=02000000
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -872,7 +872,7 @@ out_log: |-
   ID: PC=16   INSTR=STORE 16
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   IR=06000010
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -882,7 +882,7 @@ out_log: |-
   ID: PC=16   INSTR=STORE 16
   EX: PC=16   INSTR=STORE 16  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   IR=06000010
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -892,7 +892,7 @@ out_log: |-
   ID: PC=16   INSTR=STORE 16
   EX: PC=16   INSTR=STORE 16  STEP=1
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   IR=06000010
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -902,7 +902,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=16   INSTR=STORE 16  STEP=2
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   IR=06000010
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -912,7 +912,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   IR=06000010
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -922,7 +922,7 @@ out_log: |-
   ID: PC=20   INSTR=EI
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   IR=1E000000
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -932,7 +932,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=20   INSTR=EI    STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   IR=1E000000
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -942,7 +942,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   IR=1E000000
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -952,7 +952,7 @@ out_log: |-
   ID: PC=24   INSTR=JUMP 120
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   IR=15000078
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -962,7 +962,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=24   INSTR=JUMP 120  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=120  IR=15000078
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=120  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -972,7 +972,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  IR=15000078
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -982,7 +982,7 @@ out_log: |-
   ID: PC=120  INSTR=JUMP 568
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  IR=15000238
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -992,7 +992,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=120  INSTR=JUMP 568  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=568  IR=15000238
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=568  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1002,7 +1002,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=572  IR=15000238
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=572  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1012,7 +1012,7 @@ out_log: |-
   ID: PC=568  INSTR=JUMP 976
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=572  IR=150003D0
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=572  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1022,7 +1022,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=568  INSTR=JUMP 976  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=976  IR=150003D0
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=976  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1032,7 +1032,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=980  IR=150003D0
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=980  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1042,7 +1042,7 @@ out_log: |-
   ID: PC=976  INSTR=JUMP 1132
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=980  IR=1500046C
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=980  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1052,7 +1052,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=976  INSTR=JUMP 1132 STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1132 IR=1500046C
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1132 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1062,7 +1062,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1136 IR=1500046C
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1136 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1072,7 +1072,7 @@ out_log: |-
   ID: PC=1132 INSTR=LOAD_ADDR 32
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1136 IR=03000020
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1136 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1082,7 +1082,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1132 INSTR=LOAD_ADDR 32  STEP=0
   
-  REG:        ACC=32  DR=0    AR=16   SP=262144   PC=1136 IR=03000020
+  REG:        ACC=32  DR=0    AR=16   SP=262144   PC=1136 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1092,7 +1092,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=32  DR=0    AR=16   SP=262144   PC=1140 IR=03000020
+  REG:        ACC=32  DR=0    AR=16   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1102,7 +1102,7 @@ out_log: |-
   ID: PC=1136 INSTR=STORE 28
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=32  DR=0    AR=16   SP=262144   PC=1140 IR=0600001C
+  REG:        ACC=32  DR=0    AR=16   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1112,7 +1112,7 @@ out_log: |-
   ID: PC=1136 INSTR=STORE 28
   EX: PC=1136 INSTR=STORE 28  STEP=0
   
-  REG:        ACC=32  DR=0    AR=28   SP=262144   PC=1140 IR=0600001C
+  REG:        ACC=32  DR=0    AR=28   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1122,7 +1122,7 @@ out_log: |-
   ID: PC=1136 INSTR=STORE 28
   EX: PC=1136 INSTR=STORE 28  STEP=1
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1140 IR=0600001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1132,7 +1132,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1136 INSTR=STORE 28  STEP=2
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1140 IR=0600001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1142,7 +1142,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 IR=0600001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1152,7 +1152,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1162,7 +1162,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=0
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1172,7 +1172,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=1
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1182,7 +1182,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=2
   
-  REG:        ACC=32  DR=32   AR=32   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=32  DR=32   AR=32   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1192,7 +1192,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=3
   
-  REG:        ACC=32  DR=104  AR=32   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=32  DR=104  AR=32   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1202,7 +1202,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=4
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1212,7 +1212,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1148 IR=0400001C
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1222,7 +1222,7 @@ out_log: |-
   ID: PC=1144 INSTR=CMPI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1148 IR=14000000
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1232,7 +1232,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1144 INSTR=CMPI 0    STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1148 IR=14000000
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1242,7 +1242,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1152 IR=14000000
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1252,7 +1252,7 @@ out_log: |-
   ID: PC=1148 INSTR=BEQ 1172
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1152 IR=16000494
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1262,7 +1262,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1148 INSTR=BEQ 1172  STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1152 IR=16000494
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1272,7 +1272,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1156 IR=16000494
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1282,7 +1282,7 @@ out_log: |-
   ID: PC=1152 INSTR=STORE 4
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1156 IR=06000004
+  REG:        ACC=104 DR=104  AR=32   SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1292,7 +1292,7 @@ out_log: |-
   ID: PC=1152 INSTR=STORE 4
   EX: PC=1152 INSTR=STORE 4   STEP=0
   
-  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1156 IR=06000004
+  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1302,7 +1302,7 @@ out_log: |-
   ID: PC=1152 INSTR=STORE 4
   EX: PC=1152 INSTR=STORE 4   STEP=1
   
-  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1156 IR=06000004
+  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1312,7 +1312,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1152 INSTR=STORE 4   STEP=2
   
-  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1156 IR=06000004
+  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1322,7 +1322,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1160 IR=06000004
+  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1332,7 +1332,7 @@ out_log: |-
   ID: PC=1156 INSTR=LOAD 28
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=104 DR=104  AR=4    SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1342,7 +1342,7 @@ out_log: |-
   ID: PC=1156 INSTR=LOAD 28
   EX: PC=1156 INSTR=LOAD 28   STEP=0
   
-  REG:        ACC=104 DR=104  AR=28   SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=104 DR=104  AR=28   SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1352,7 +1352,7 @@ out_log: |-
   ID: PC=1156 INSTR=LOAD 28
   EX: PC=1156 INSTR=LOAD 28   STEP=1
   
-  REG:        ACC=104 DR=32   AR=28   SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=104 DR=32   AR=28   SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1362,7 +1362,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1156 INSTR=LOAD 28   STEP=2
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1372,7 +1372,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1164 IR=0100001C
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1164 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1382,7 +1382,7 @@ out_log: |-
   ID: PC=1160 INSTR=ADDI 4
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1164 IR=0A000004
+  REG:        ACC=32  DR=32   AR=28   SP=262144   PC=1164 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1392,7 +1392,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1160 INSTR=ADDI 4    STEP=0
   
-  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1164 IR=0A000004
+  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1164 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1402,7 +1402,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1168 IR=0A000004
+  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1168 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1412,7 +1412,7 @@ out_log: |-
   ID: PC=1164 INSTR=STORE 28
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1168 IR=0600001C
+  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1168 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1422,7 +1422,7 @@ out_log: |-
   ID: PC=1164 INSTR=STORE 28
   EX: PC=1164 INSTR=STORE 28  STEP=0
   
-  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1168 IR=0600001C
+  REG:        ACC=36  DR=32   AR=28   SP=262144   PC=1168 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1432,7 +1432,7 @@ out_log: |-
   ID: PC=1164 INSTR=STORE 28
   EX: PC=1164 INSTR=STORE 28  STEP=1
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1168 IR=0600001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1168 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1442,7 +1442,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1164 INSTR=STORE 28  STEP=2
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1168 IR=0600001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1168 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1452,7 +1452,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1172 IR=0600001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1172 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1462,7 +1462,7 @@ out_log: |-
   ID: PC=1168 INSTR=JUMP 1140
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1172 IR=15000474
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1172 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1472,7 +1472,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1168 INSTR=JUMP 1140 STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1140 IR=15000474
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1482,7 +1482,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 IR=15000474
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1492,7 +1492,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1502,7 +1502,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1512,7 +1512,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=1
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1522,7 +1522,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=2
   
-  REG:        ACC=36  DR=36   AR=36   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=36  DR=36   AR=36   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1532,7 +1532,7 @@ out_log: |-
   ID: PC=1140 INSTR=LOAD_IND 28
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=3
   
-  REG:        ACC=36  DR=101  AR=36   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=36  DR=101  AR=36   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1542,7 +1542,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1140 INSTR=LOAD_IND 28   STEP=4
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1144 IR=0400001C
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1552,7 +1552,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1148 IR=0400001C
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1562,7 +1562,7 @@ out_log: |-
   ID: PC=1144 INSTR=CMPI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1148 IR=14000000
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1572,7 +1572,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1144 INSTR=CMPI 0    STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1148 IR=14000000
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1582,7 +1582,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1152 IR=14000000
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1592,7 +1592,7 @@ out_log: |-
   ID: PC=1148 INSTR=BEQ 1172
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1152 IR=16000494
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1602,7 +1602,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1148 INSTR=BEQ 1172  STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1152 IR=16000494
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1612,7 +1612,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1156 IR=16000494
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1622,7 +1622,7 @@ out_log: |-
   ID: PC=1152 INSTR=STORE 4
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1156 IR=06000004
+  REG:        ACC=101 DR=101  AR=36   SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1632,7 +1632,7 @@ out_log: |-
   ID: PC=1152 INSTR=STORE 4
   EX: PC=1152 INSTR=STORE 4   STEP=0
   
-  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1156 IR=06000004
+  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1642,7 +1642,7 @@ out_log: |-
   ID: PC=1152 INSTR=STORE 4
   EX: PC=1152 INSTR=STORE 4   STEP=1
   
-  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1156 IR=06000004
+  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1652,7 +1652,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1152 INSTR=STORE 4   STEP=2
   
-  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1156 IR=06000004
+  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1662,7 +1662,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1160 IR=06000004
+  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1672,7 +1672,7 @@ out_log: |-
   ID: PC=1156 INSTR=LOAD 28
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=101 DR=101  AR=4    SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1682,7 +1682,7 @@ out_log: |-
   ID: PC=1156 INSTR=LOAD 28
   EX: PC=1156 INSTR=LOAD 28   STEP=0
   
-  REG:        ACC=101 DR=101  AR=28   SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=101 DR=101  AR=28   SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1692,7 +1692,7 @@ out_log: |-
   ID: PC=1156 INSTR=LOAD 28
   EX: PC=1156 INSTR=LOAD 28   STEP=1
   
-  REG:        ACC=101 DR=36   AR=28   SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=101 DR=36   AR=28   SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1702,7 +1702,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=1156 INSTR=LOAD 28   STEP=2
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1160 IR=0100001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1712,6 +1712,6 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1164 IR=0100001C
+  REG:        ACC=36  DR=36   AR=28   SP=262144   PC=1164 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
