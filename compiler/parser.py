@@ -453,8 +453,7 @@ class Parser:
 
         return IfExpr(condition, body, else_body)
 
-
-    def __parse_function(self, name):
+    def __parse_function(self, name: Token) -> FuncCallExpr:
         """Разбирает вызов функции без funcall
         :var name:                  токен имени функции
         :return FuncCallExpr:       выражение вызова функции
@@ -466,8 +465,7 @@ class Parser:
 
         self.__get_token()
 
-        return FuncCallExpr(name.value, args)
-
+        return FuncCallExpr(cast(str, name.value), args)
 
     def __parse_funcall(self, _):
         """Разбирает имя функции, список аргументов и проверяет закрывающие скобки
