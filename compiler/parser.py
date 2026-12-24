@@ -295,6 +295,9 @@ class Parser:
             elif token.type == TokenType.FUNCALL:
                 return self.__parse_funcall(token)
 
+            elif token.type == TokenType.IDENTIFIER:
+                return self.__parse_function(token)
+
             elif token.type == TokenType.ARRAY:
                 return self.__parse_array(token)
 
@@ -449,6 +452,22 @@ class Parser:
             raise SyntaxError("Скобка if не закрыта")
 
         return IfExpr(condition, body, else_body)
+
+
+    def __parse_function(self, name):
+        """Разбирает вызов функции без funcall
+        :var name:                  токен имени функции
+        :return FuncCallExpr:       выражение вызова функции
+        """
+        args = []
+
+        while self.tokens[self.position].type != TokenType.RBRACKET:
+            args.append(self.__parse_expr())
+
+        self.__get_token()
+
+        return FuncCallExpr(name.value, args)
+
 
     def __parse_funcall(self, _):
         """Разбирает имя функции, список аргументов и проверяет закрывающие скобки

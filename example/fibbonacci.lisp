@@ -10,4 +10,4 @@
     )))
 ))
 
-(funcall print_smart (funcall fib (10))))
+(funcall print_smart ((funcall fib (10))))
