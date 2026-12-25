@@ -9,6 +9,11 @@ class Expr:
 
 
 @dataclass
+class PrognExpr(Expr):
+    body: list[Expr]
+
+
+@dataclass
 class DiExpr(Expr):
     pass
 
@@ -292,6 +297,9 @@ class Parser:
             elif token.type == TokenType.DEFUNC:
                 return self.__parse_defunc(token)
 
+            elif token.type == TokenType.PROGN:
+                return self.__parse_progn(token)
+
             elif token.type == TokenType.IDENTIFIER:
                 return self.__parse_function(token)
 
@@ -418,6 +426,22 @@ class Parser:
             raise SyntaxError("Скобка не закрыта")
 
         return PrintNumberExpr(value)
+
+    def __parse_progn(self, _) -> PrognExpr:
+        """Группирует expression в последовательность
+        :var _:                     токен progn, не используется
+        :return PrognExpr:          выражение группирование действий
+        """
+        expressions = []
+
+        while self.position < self.len_tokens:
+            if self.tokens[self.position].type == TokenType.RBRACKET:
+                self.__get_token()
+                return PrognExpr(expressions)
+
+            expressions.append(self.__parse_expr())
+
+        raise SyntaxError("Скобка progn не закрыта")
 
     def __parse_if(self, _) -> IfExpr:
         """Разбирает условие, тело if и блок else при его наличии

@@ -29,7 +29,7 @@ form          = "(" binary_op expression expression ")"
               | "(while" expression body ")"
               | "(repeat" expression body ")"
               | "(defunc" identifier parameters body ")"
-              | "(funcall" identifier arguments ")"
+              | "(identifier" identifier arguments ")"
               | "(input)" | "(input [" integer "])"
               | "(print_char" expression ")"
               | "(print_number" expression ")"
@@ -61,7 +61,7 @@ string        = '"' { character } '"' ;
 | `(while cond ( ... ))` | Цикл с предусловием |
 | `(repeat count ( ... ))` | Цикл со счётчиком |
 | `(defunc f (x y) ( ... ))` | Определение функции |
-| `(funcall f (x y))` | Вызов функции |
+| `(f x y)` | Вызов функции |
 | `(input)`, `(input [N])` | Чтение значения либо `N` символов |
 | `(print_char x)` | Вывод одного символа по числовому коду |
 | `(print_number x)` | Вывод символа с кодом `x`, затем перевод строки; для печати десятичного числа служит `print_smart` из `system.lisp` |

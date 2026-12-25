@@ -106,6 +106,13 @@ class Compile:
             elif expression.operation == "<=":
                 self.__translate_expr_righteq(expression)
 
+        if isinstance(expression, PrognExpr):
+            if not expression.body:
+                self.instructions += [("LOADI", "0")]
+            else:
+                for item in expression.body:
+                    self.__translate_expr(item)
+
         if isinstance(expression, StringExpr):
             self.__translate_expr_string(expression)
 
@@ -197,6 +204,11 @@ class Compile:
                 self.stack_ident[name] = self.stack_depth + 1
 
             self.__see_local_variable(expr.value)
+
+        elif isinstance(expr, PrognExpr):
+            for item in expr.body:
+                self.__see_local_variable(item)
+
         elif isinstance(expr, BinaryExpr):
             self.__see_local_variable(expr.left)
             self.__see_local_variable(expr.right)
@@ -860,6 +872,11 @@ class Compile:
             if expression.target.name not in self.identifiers:
                 self.identifiers.append(expression.target.name)
             self.__select_identifiers(expression.value, is_global)
+            return
+
+        if isinstance(expression, PrognExpr):
+            for item in expression.body:
+                self.__select_identifiers(item, is_global)
             return
 
         if isinstance(expression, NumberExpr):
