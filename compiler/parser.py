@@ -564,13 +564,13 @@ class Parser:
         if opening.type != TokenType.LBRACKET:
             raise SyntaxError("Ожидалось описание переменной do")
 
-        variable = self.__get_token()
-        if variable.type != TokenType.IDENTIFIER:
+        variable_token = self.__get_token()
+        if variable_token.type != TokenType.IDENTIFIER:
             raise SyntaxError("Неправильное имя переменной do")
 
-        variable = IdentifierExpr(cast(str, variable.value))
+        variable = IdentifierExpr(cast(str, variable_token.value))
         init = self.__parse_expr()
-        step = IdentifierExpr(variable.name)
+        step: Expr = IdentifierExpr(variable.name)
 
         if (
             self.position < self.len_tokens
