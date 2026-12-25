@@ -506,7 +506,7 @@ class Parser:
             if param.type != TokenType.IDENTIFIER:
                 raise SyntaxError("Неправильное имя параметра")
 
-            params.append(IdentifierExpr(param.value))
+            params.append(IdentifierExpr(cast(str, param.value)))
 
         self.__get_token()
 
@@ -515,7 +515,7 @@ class Parser:
         while self.position < self.len_tokens:
             if self.tokens[self.position].type == TokenType.RBRACKET:
                 self.__get_token()
-                return DefuncExpr(name.value, params, body)
+                return DefuncExpr(cast(str, name.value), params, body)
 
             body.append(self.__parse_expr())
 
