@@ -46,14 +46,14 @@
             (set j (+ j 1))
         ))
 
-        (while (== (funcall is_digit ((getchar fmt j))) 1) (
+        (while (== (is_digit (getchar fmt j)) 1) (
             (set width (+ (* width 10) (- (getchar fmt j) 48)))
             (set j (+ j 1))
         ))
 
         (if (== (getchar fmt j) 100) (
             (set number (input))
-            (set length (funcall number_length (number)))
+            (set length (number_length number))
             (set spaces (- width length))
 
             (if (== left 0) (
@@ -62,7 +62,7 @@
                 ))
             ))
 
-            (funcall print_smart_inline (number))
+            (print_smart_inline number)
 
             (if (== left 1) (
                 (repeat spaces (
@@ -73,7 +73,7 @@
             (set i (+ j 1))
         )
         (else (
-            (funcall print_smart_inline (-1))
+            (print_smart_inline -1)
             (set i 10)
         )))
     )

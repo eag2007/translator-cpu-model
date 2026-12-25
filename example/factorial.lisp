@@ -3,13 +3,13 @@
         (set result 1)
     )
     (else (
-        (set result (* n (funcall factorial ((- n 1)))))
+        (set result (* n (factorial (- n 1))))
     )))
 
     result
 ))
 
 (set number (input))
-(set answer (funcall factorial (number)))
+(set answer (factorial number))
 
-(funcall print_smart (answer))
+(print_smart answer)

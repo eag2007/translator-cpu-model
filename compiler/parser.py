@@ -292,9 +292,6 @@ class Parser:
             elif token.type == TokenType.DEFUNC:
                 return self.__parse_defunc(token)
 
-            elif token.type == TokenType.FUNCALL:
-                return self.__parse_funcall(token)
-
             elif token.type == TokenType.IDENTIFIER:
                 return self.__parse_function(token)
 
@@ -466,35 +463,6 @@ class Parser:
         self.__get_token()
 
         return FuncCallExpr(cast(str, name.value), args)
-
-    def __parse_funcall(self, _):
-        """Разбирает имя функции, список аргументов и проверяет закрывающие скобки
-        :var _:                     токен funcall, не используется
-        :return FuncCallExpr:       выражение вызова функции
-        """
-        name = self.__get_token()
-
-        if name.type != TokenType.IDENTIFIER:
-            raise SyntaxError("Неправильное имя функции")
-
-        opening = self.__get_token()
-
-        if opening.type != TokenType.LBRACKET:
-            raise SyntaxError("Неправильный вызов функции")
-
-        args = []
-
-        while self.tokens[self.position].type != TokenType.RBRACKET:
-            args.append(self.__parse_expr())
-
-        self.__get_token()  # закрыть аргументы
-
-        is_closing = self.__get_token()  # закрыть вызов
-
-        if is_closing.type != TokenType.RBRACKET:
-            raise SyntaxError("Нет закрывающей скобки при вызове функции")
-
-        return FuncCallExpr(name.value, args)
 
     def __parse_defunc(self, _):
         """Разбирает имя функции, список параметров, тело и проверяет закрывающую скобку

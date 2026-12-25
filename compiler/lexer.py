@@ -19,7 +19,6 @@ class TokenType(Enum):
     ELSE = auto()
     WHILE = auto()
     REPEAT = auto()
-    FUNCALL = auto()
 
     INPUT = auto()
     PRINT_STRING = auto()
@@ -87,7 +86,6 @@ class Lexer:
         "else": TokenType.ELSE,
         "while": TokenType.WHILE,
         "repeat": TokenType.REPEAT,
-        "funcall": TokenType.FUNCALL,
         "input": TokenType.INPUT,
         "print_string": TokenType.PRINT_STRING,
         "print_number": TokenType.PRINT_NUMBER,
@@ -167,7 +165,7 @@ class Lexer:
                 self.position += 10
                 self.tokens.append(Token(self.KEYWORDS[mask10], mask10))
 
-            elif mask7 in ["funcall", "getchar", "setchar"]:
+            elif mask7 in ["getchar", "setchar"]:
                 self.position += 7
                 self.tokens.append(Token(self.KEYWORDS[mask7], mask7))
 

@@ -24,7 +24,7 @@ in_source: |-
       )))
   )))
   
-  (funcall print_smart (result))
+  (print_smart result)
 in_schedule: |-
   [
       (283, 1000)

@@ -4,10 +4,10 @@
     )
     (else (
         (+
-            (funcall fib ((- n 1)))
-            (funcall fib ((- n 2)))
+            (fib (- n 1))
+            (fib (- n 2))
         )
     )))
 ))
 
-(funcall print_smart ((funcall fib (10))))
+(print_smart (fib 10))

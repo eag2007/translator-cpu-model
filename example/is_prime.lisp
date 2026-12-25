@@ -23,4 +23,4 @@
     )))
 )))
 
-(funcall print_smart (result))
+(print_smart result)

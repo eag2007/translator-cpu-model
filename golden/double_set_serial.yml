@@ -1,6 +1,6 @@
 in_source: |-
   (set x (set y 13))
-  (funcall print_smart (x))
+  (print_smart x)
   
   (set x (set y 13))
   
@@ -21,7 +21,7 @@ in_source: |-
   ))
   
   (set nested
-      (+ (funcall twice_plus_one (a))
+      (+ (twice_plus_one a)
          (if (== x y) (
              100
          )
@@ -32,19 +32,19 @@ in_source: |-
   )
   
   (print_string "x, y: ")
-  (funcall print_smart (x))
-  (funcall print_smart (y))
+  (print_smart x)
+  (print_smart y)
   
   (print_string "a, b, sum: ")
-  (funcall print_smart (a))
-  (funcall print_smart (b))
-  (funcall print_smart (sum))
+  (print_smart a)
+  (print_smart b)
+  (print_smart sum)
   
   (print_string "maximum: ")
-  (funcall print_smart (maximum))
+  (print_smart maximum)
   
   (print_string "nested: ")
-  (funcall print_smart (nested))
+  (print_smart nested)
 in_schedule: |-
   []
 in_pipeline: false

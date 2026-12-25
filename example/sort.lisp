@@ -34,6 +34,6 @@
 # print_smart системная функция в compiler/system.lisp.
 (set i 0)
 (while (< i count) (
-    (funcall print_smart ((aget numbers i)))
+    (print_smart (aget numbers i))
     (set i (+ i 1))
 ))

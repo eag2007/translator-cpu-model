@@ -47,5 +47,5 @@
 
 (set result_high (+ (+ a_high b_high) carry))
 
-(funcall print_smart (result_high))
-(funcall print_smart (result_low))
+(print_smart result_high)
+(print_smart result_low)
