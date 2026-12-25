@@ -27,23 +27,19 @@
 (set result_low (+ a_low b_low))
 (set carry 0)
 
-(if (< a_low 0) (
-    (if (< b_low 0) (
+(if (< a_low 0)
+    (if (< b_low 0)
         (set carry 1)
+        (if (>= result_low 0)
+            (set carry 1)
+        )
     )
-    (else (
-        (if (>= result_low 0) (
+    (if (< b_low 0)
+        (if (>= result_low 0)
             (set carry 1)
-        ))
-    )))
+        )
+    )
 )
-(else (
-    (if (< b_low 0) (
-        (if (>= result_low 0) (
-            (set carry 1)
-        ))
-    ))
-)))
 
 (set result_high (+ (+ a_high b_high) carry))
 

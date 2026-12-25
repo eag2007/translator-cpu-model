@@ -449,23 +449,18 @@ class Parser:
         :return IfExpr:             выражение ветвления, else_body равно None если блока else нет
         """
         condition = self.__parse_expr()
-        body = self.__parse_body()
 
+        body = [self.__parse_expr()]
         else_body = None
 
-        if (
-            self.position + 1 < self.len_tokens
-            and self.tokens[self.position].type == TokenType.LBRACKET
-            and self.tokens[self.position + 1].type == TokenType.ELSE
-        ):
-            self.__get_token()  # (
-            self.__get_token()  # else
+        if self.position >= self.len_tokens:
+            raise SyntaxError("Скобка if не закрыта")
 
-            else_body = self.__parse_body()
-            is_closing = self.__get_token()
+        if self.tokens[self.position].type != TokenType.RBRACKET:
+            else_body = [self.__parse_expr()]
 
-            if is_closing.type != TokenType.RBRACKET:
-                raise SyntaxError("Скобка else не закрыта")
+        if self.position >= self.len_tokens:
+            raise SyntaxError("Скобка if не закрыта")
 
         is_closing = self.__get_token()
 

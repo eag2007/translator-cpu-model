@@ -156,6 +156,7 @@ left_true_17:
 end_19:
     CMPI     0
     BEQ      if_false_15
+    LOADI    0
     JUMP     end_16
 if_false_15:
 end_16:

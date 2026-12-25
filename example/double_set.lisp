@@ -6,12 +6,10 @@
 (set sum (+ (set a 7) (* 2 (set b 3))))
 
 (set maximum
-    (if (> x a) (
+    (if (> x a)
         x
-    )
-    (else (
         a
-    )))
+    )
 )
 
 (defunc twice_plus_one (n) (
@@ -21,12 +19,10 @@
 
 (set nested
     (+ (twice_plus_one a)
-       (if (== x y) (
+       (if (== x y)
            100
-       )
-       (else (
            0
-       )))
+       )
     )
 )
 

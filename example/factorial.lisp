@@ -1,10 +1,8 @@
 (defunc factorial (n) (
-    (if (<= n 1) (
+    (if (<= n 1)
         (set result 1)
-    )
-    (else (
         (set result (* n (factorial (- n 1))))
-    )))
+    )
 
     result
 ))

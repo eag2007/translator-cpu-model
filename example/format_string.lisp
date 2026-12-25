@@ -1,11 +1,11 @@
 (defunc is_digit (c) (
     (set result 0)
 
-    (if (>= c 48) (
-        (if (<= c 57) (
+    (if (>= c 48)
+        (if (<= c 57)
             (set result 1)
-        ))
-    ))
+        )
+    )
 
     result
 ))
@@ -13,9 +13,9 @@
 (defunc number_length (n) (
     (set length 1)
 
-    (if (< n 0) (
+    (if (< n 0)
         (set length 2)
-    ))
+    )
 
     (while (>= n 10) (
         (set n (/ n 10))
@@ -36,49 +36,55 @@
 (while (!= (getchar fmt i) 0) (
     (set c (getchar fmt i))
 
-    (if (== c 37) (
-        (set j (+ i 1))
-        (set left 0)
-        (set width 0)
+    (if (== c 37)
+        (progn
+            (set j (+ i 1))
+            (set left 0)
+            (set width 0)
 
-        (if (== (getchar fmt j) 45) (
-            (set left 1)
-            (set j (+ j 1))
-        ))
+            (if (== (getchar fmt j) 45)
+                (progn
+                    (set left 1)
+                    (set j (+ j 1))
+                )
+            )
 
-        (while (== (is_digit (getchar fmt j)) 1) (
-            (set width (+ (* width 10) (- (getchar fmt j) 48)))
-            (set j (+ j 1))
-        ))
-
-        (if (== (getchar fmt j) 100) (
-            (set number (input))
-            (set length (number_length number))
-            (set spaces (- width length))
-
-            (if (== left 0) (
-                (repeat spaces (
-                    (print_char 32)
-                ))
+            (while (== (is_digit (getchar fmt j)) 1) (
+                (set width (+ (* width 10) (- (getchar fmt j) 48)))
+                (set j (+ j 1))
             ))
 
-            (print_smart_inline number)
+            (if (== (getchar fmt j) 100)
+                (progn
+                    (set number (input))
+                    (set length (number_length number))
+                    (set spaces (- width length))
 
-            (if (== left 1) (
-                (repeat spaces (
-                    (print_char 32)
-                ))
-            ))
+                    (if (== left 0)
+                        (repeat spaces (
+                            (print_char 32)
+                        ))
+                    )
 
-            (set i (+ j 1))
+                    (print_smart_inline number)
+
+                    (if (== left 1)
+                        (repeat spaces (
+                            (print_char 32)
+                        ))
+                    )
+
+                    (set i (+ j 1))
+                )
+                (progn
+                    (print_smart_inline -1)
+                    (set i 10)
+                )
+            )
         )
-        (else (
-            (print_smart_inline -1)
-            (set i 10)
-        )))
+        (progn
+            (print_char c)
+            (set i (+ i 1))
+        )
     )
-    (else (
-        (print_char c)
-        (set i (+ i 1))
-    )))
 ))

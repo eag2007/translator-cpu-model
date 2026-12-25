@@ -4,10 +4,12 @@
 
 # Считываем числа до нулевого терминатора.
 (while (!= number 0) (
-    (if (< count 64) (
-        (aset numbers count number)
-        (set count (+ count 1))
-    ))
+    (if (< count 64)
+        (progn
+            (aset numbers count number)
+            (set count (+ count 1))
+        )
+    )
     (set number (input))
 ))
 
@@ -20,10 +22,12 @@
         (set left (aget numbers j))
         (set right (aget numbers (+ j 1)))
 
-        (if (> left right) (
-            (aset numbers j right)
-            (aset numbers (+ j 1) left)
-        ))
+        (if (> left right)
+            (progn
+                (aset numbers j right)
+                (aset numbers (+ j 1) left)
+            )
+        )
 
         (set j (+ j 1))
     ))

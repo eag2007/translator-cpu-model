@@ -16,7 +16,6 @@ class TokenType(Enum):
     DEFUNC = auto()
     SET = auto()
     IF = auto()
-    ELSE = auto()
     WHILE = auto()
     REPEAT = auto()
     PROGN = auto()
@@ -84,7 +83,6 @@ class Lexer:
         "defunc": TokenType.DEFUNC,
         "set": TokenType.SET,
         "if": TokenType.IF,
-        "else": TokenType.ELSE,
         "while": TokenType.WHILE,
         "repeat": TokenType.REPEAT,
         "progn": TokenType.PROGN,
@@ -179,7 +177,7 @@ class Lexer:
                 self.position += 5
                 self.tokens.append(Token(self.KEYWORDS[mask5], mask5))
 
-            elif mask4 in ["else", "aget", "aset"]:
+            elif mask4 in ["aget", "aset"]:
                 self.position += 4
                 self.tokens.append(Token(self.KEYWORDS[mask4], mask4))
 
