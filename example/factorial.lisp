@@ -1,11 +1,11 @@
-(defunc factorial (n) (
+(defunc factorial (n)
     (if (<= n 1)
         (set result 1)
         (set result (* n (factorial (- n 1))))
     )
 
     result
-))
+)
 
 (set number (input))
 (set answer (factorial number))

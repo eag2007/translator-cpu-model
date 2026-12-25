@@ -1,4 +1,4 @@
-(defunc is_digit (c) (
+(defunc is_digit (c)
     (set result 0)
 
     (if (>= c 48)
@@ -8,9 +8,9 @@
     )
 
     result
-))
+)
 
-(defunc number_length (n) (
+(defunc number_length (n)
     (set length 1)
 
     (if (< n 0)
@@ -28,7 +28,7 @@
     )
 
     length
-))
+)
 
 (set fmt (input [10]))
 (set i 0)

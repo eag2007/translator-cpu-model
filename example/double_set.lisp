@@ -12,10 +12,10 @@
     )
 )
 
-(defunc twice_plus_one (n) (
+(defunc twice_plus_one (n)
     (set doubled (* n 2))
     (+ doubled 1)
-))
+)
 
 (set nested
     (+ (twice_plus_one a)

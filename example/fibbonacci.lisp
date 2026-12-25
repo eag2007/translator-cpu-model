@@ -1,4 +1,4 @@
-(defunc fib (n) (
+(defunc fib (n)
     (if (<= n 1)
         n
         (+
@@ -6,6 +6,6 @@
             (fib (- n 2))
         )
     )
-))
+)
 
 (print_smart (fib 10))

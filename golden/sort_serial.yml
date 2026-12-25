@@ -1,0 +1,2386 @@
+in_source: |-
+  (set numbers (array 64))
+  (set count 0)
+  (set number (input))
+  
+  # Считываем числа до нулевого терминатора.
+  (while (!= number 0)
+      (if (< count 64)
+          (progn
+              (aset numbers count number)
+              (set count (+ count 1))
+          )
+      )
+      (set number (input))
+  )
+  
+  # Сортировка пузырьком.
+  (set i 0)
+  (while (< i count)
+      (set j 0)
+  
+      (while (< (+ j 1) (- count i))
+          (set left (aget numbers j))
+          (set right (aget numbers (+ j 1)))
+  
+          (if (> left right)
+              (progn
+                  (aset numbers j right)
+                  (aset numbers (+ j 1) left)
+              )
+          )
+  
+          (set j (+ j 1))
+      )
+  
+      (set i (+ i 1))
+  )
+  
+  # print_smart системная функция в compiler/system.lisp.
+  (set i 0)
+  (while (< i count)
+      (print_smart (aget numbers i))
+      (set i (+ i 1))
+  )
+in_schedule: |-
+  [
+      (5, 1000),
+      (2, 2000),
+      (9, 3000),
+      (1, 4000),
+      (0, 5000),
+  ]
+in_pipeline: false
+out_stdout: |
+  Количество тактов: 11036
+  [49, 10, 50, 10, 53, 10, 57, 10]
+  1
+  2
+  5
+  9
+out_stderr: ''
+out_result: |
+  Количество тактов: 11036
+  [49, 10, 50, 10, 53, 10, 57, 10]
+  1
+  2
+  5
+  9
+out_asm: |-
+  system_in_buffer         .word 0
+  system_in_ready          .word 0
+  numbers                  .word 0
+  count                    .word 0
+  number                   .word 0
+  i                        .word 0
+  j                        .word 0
+  left                     .word 0
+  right                    .word 0
+  $tmp$                    .word 0
+  $tmp_address$            .word 0
+  array_41:
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  .word                    0
+  _start:
+      DI
+      LOADI    0
+      STORE    system_in_buffer
+      LOADI    0
+      STORE    system_in_ready
+      EI
+      JUMP     end_0
+  $func_irq_input:
+      LOAD     $tmp$
+      PUSH
+      LOAD     $tmp_address$
+      PUSH
+      LOADI    0
+      DI
+      LOADI    0
+      PUSH
+      LOADI    0
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    $tmp$
+      LOAD_IND $tmp$
+      STORE    system_in_buffer
+      LOADI    1
+      STORE    system_in_ready
+      POP
+      STORE    $tmp_address$
+      POP
+      STORE    $tmp$
+      IRET
+  end_0:
+      JUMP     end_1
+  $func_print_smart:
+      LOADI    0
+      PUSH
+      LOAD_SP  8
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      right_false_4
+      LOADI    1
+      JUMP     end_5
+  right_false_4:
+      LOADI    0
+  end_5:
+      CMPI     0
+      BEQ      if_false_2
+      LOADI    45
+      STORE    4
+      LOADI    0
+      PUSH
+      LOAD_SP  12
+      STORE    $tmp$
+      POP
+      SUB      $tmp$
+      STORE_SP 8
+      JUMP     end_3
+  if_false_2:
+  end_3:
+      LOADI    1
+      STORE_SP 0
+  loop_6:
+      LOAD_SP  8
+      PUSH
+      LOAD_SP  4
+      STORE    $tmp$
+      POP
+      DIV      $tmp$
+      PUSH
+      LOADI    10
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      lefteq_true_8
+      LOADI    0
+      JUMP     end_9
+  lefteq_true_8:
+      LOADI    1
+  end_9:
+      CMPI     0
+      BEQ      end_7
+      LOAD_SP  0
+      PUSH
+      LOADI    10
+      STORE    $tmp$
+      POP
+      MUL      $tmp$
+      STORE_SP 0
+      JUMP     loop_6
+  end_7:
+  loop_10:
+      LOAD_SP  0
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      left_false_13
+      BGE      left_true_12
+  left_false_13:
+      LOADI    0
+      JUMP     end_14
+  left_true_12:
+      LOADI    1
+  end_14:
+      CMPI     0
+      BEQ      end_11
+      LOAD_SP  8
+      PUSH
+      LOAD_SP  4
+      STORE    $tmp$
+      POP
+      DIV      $tmp$
+      PUSH
+      LOADI    48
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    4
+      LOAD_SP  8
+      PUSH
+      LOAD_SP  4
+      STORE    $tmp$
+      POP
+      MOD      $tmp$
+      STORE_SP 8
+      LOAD_SP  0
+      PUSH
+      LOADI    10
+      STORE    $tmp$
+      POP
+      DIV      $tmp$
+      STORE_SP 0
+      LOAD_SP  0
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      left_false_18
+      BGE      left_true_17
+  left_false_18:
+      LOADI    0
+      JUMP     end_19
+  left_true_17:
+      LOADI    1
+  end_19:
+      CMPI     0
+      BEQ      if_false_15
+      LOADI    0
+      JUMP     end_16
+  if_false_15:
+  end_16:
+      JUMP     loop_10
+  end_11:
+      LOADI    10
+      STORE    4
+      STORE    $tmp$
+      POP
+      LOAD     $tmp$
+      RET
+  end_1:
+      JUMP     end_20
+  $func_print_smart_inline:
+      LOADI    0
+      PUSH
+      LOAD_SP  8
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      right_false_23
+      LOADI    1
+      JUMP     end_24
+  right_false_23:
+      LOADI    0
+  end_24:
+      CMPI     0
+      BEQ      if_false_21
+      LOADI    45
+      STORE    4
+      JUMP     end_22
+  if_false_21:
+      LOADI    0
+      PUSH
+      LOAD_SP  12
+      STORE    $tmp$
+      POP
+      SUB      $tmp$
+      STORE_SP 8
+  end_22:
+      LOADI    1
+      STORE_SP 0
+  loop_25:
+      LOAD_SP  8
+      PUSH
+      LOAD_SP  4
+      STORE    $tmp$
+      POP
+      DIV      $tmp$
+      PUSH
+      LOADI    -10
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      lefteq_true_27
+      BGE      lefteq_false_28
+  lefteq_true_27:
+      LOADI    1
+      JUMP     end_29
+  lefteq_false_28:
+      LOADI    0
+  end_29:
+      CMPI     0
+      BEQ      end_26
+      LOAD_SP  0
+      PUSH
+      LOADI    10
+      STORE    $tmp$
+      POP
+      MUL      $tmp$
+      STORE_SP 0
+      JUMP     loop_25
+  end_26:
+  loop_30:
+      LOAD_SP  0
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      left_false_33
+      BGE      left_true_32
+  left_false_33:
+      LOADI    0
+      JUMP     end_34
+  left_true_32:
+      LOADI    1
+  end_34:
+      CMPI     0
+      BEQ      end_31
+      LOADI    0
+      PUSH
+      LOAD_SP  12
+      PUSH
+      LOAD_SP  8
+      STORE    $tmp$
+      POP
+      DIV      $tmp$
+      STORE    $tmp$
+      POP
+      SUB      $tmp$
+      PUSH
+      LOADI    48
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    4
+      LOAD_SP  8
+      PUSH
+      LOAD_SP  4
+      STORE    $tmp$
+      POP
+      MOD      $tmp$
+      STORE_SP 8
+      LOAD_SP  0
+      PUSH
+      LOADI    10
+      STORE    $tmp$
+      POP
+      DIV      $tmp$
+      STORE_SP 0
+      JUMP     loop_30
+  end_31:
+      STORE    $tmp$
+      POP
+      LOAD     $tmp$
+      RET
+  end_20:
+      JUMP     end_35
+  $func_len:
+      LOADI    0
+      PUSH
+      LOADI    0
+      STORE_SP 0
+  loop_36:
+      LOAD_SP  8
+      PUSH
+      LOAD_SP  4
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    $tmp$
+      LOAD_IND $tmp$
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      not_equal_false_39
+      JUMP     not_equal_true_38
+  not_equal_false_39:
+      LOADI    0
+      JUMP     end_40
+  not_equal_true_38:
+      LOADI    1
+  end_40:
+      CMPI     0
+      BEQ      end_37
+      LOAD_SP  0
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE_SP 0
+      JUMP     loop_36
+  end_37:
+      LOAD_SP  0
+      STORE    $tmp$
+      POP
+      LOAD     $tmp$
+      RET
+  end_35:
+      LOAD_ADDR array_41
+      STORE    numbers
+      LOADI    0
+      STORE    count
+  in_nbr_wait_42:
+      LOAD     system_in_ready
+      CMPI     0
+      BEQ      in_nbr_wait_42
+      DI
+      LOAD     system_in_buffer
+      PUSH
+      LOADI    0
+      STORE    system_in_ready
+      POP
+      EI
+      STORE    number
+  loop_43:
+      LOAD     number
+      PUSH
+      LOADI    0
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      not_equal_false_46
+      JUMP     not_equal_true_45
+  not_equal_false_46:
+      LOADI    0
+      JUMP     end_47
+  not_equal_true_45:
+      LOADI    1
+  end_47:
+      CMPI     0
+      BEQ      end_44
+      LOAD     count
+      PUSH
+      LOADI    64
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      right_false_50
+      LOADI    1
+      JUMP     end_51
+  right_false_50:
+      LOADI    0
+  end_51:
+      CMPI     0
+      BEQ      if_false_48
+      LOAD     numbers
+      PUSH
+      LOAD     count
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      PUSH
+      LOAD     number
+      STORE    $tmp$
+      POP
+      STORE    $tmp_address$
+      LOAD     $tmp$
+      STORE_IND $tmp_address$
+      LOAD     count
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    count
+      JUMP     end_49
+  if_false_48:
+  end_49:
+  in_nbr_wait_52:
+      LOAD     system_in_ready
+      CMPI     0
+      BEQ      in_nbr_wait_52
+      DI
+      LOAD     system_in_buffer
+      PUSH
+      LOADI    0
+      STORE    system_in_ready
+      POP
+      EI
+      STORE    number
+      JUMP     loop_43
+  end_44:
+      LOADI    0
+      STORE    i
+  loop_53:
+      LOAD     i
+      PUSH
+      LOAD     count
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      right_false_55
+      LOADI    1
+      JUMP     end_56
+  right_false_55:
+      LOADI    0
+  end_56:
+      CMPI     0
+      BEQ      end_54
+      LOADI    0
+      STORE    j
+  loop_57:
+      LOAD     j
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      PUSH
+      LOAD     count
+      PUSH
+      LOAD     i
+      STORE    $tmp$
+      POP
+      SUB      $tmp$
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      right_false_59
+      LOADI    1
+      JUMP     end_60
+  right_false_59:
+      LOADI    0
+  end_60:
+      CMPI     0
+      BEQ      end_58
+      LOAD     numbers
+      PUSH
+      LOAD     j
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    $tmp$
+      LOAD_IND $tmp$
+      STORE    left
+      LOAD     numbers
+      PUSH
+      LOAD     j
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    $tmp$
+      LOAD_IND $tmp$
+      STORE    right
+      LOAD     left
+      PUSH
+      LOAD     right
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BEQ      left_false_64
+      BGE      left_true_63
+  left_false_64:
+      LOADI    0
+      JUMP     end_65
+  left_true_63:
+      LOADI    1
+  end_65:
+      CMPI     0
+      BEQ      if_false_61
+      LOAD     numbers
+      PUSH
+      LOAD     j
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      PUSH
+      LOAD     right
+      STORE    $tmp$
+      POP
+      STORE    $tmp_address$
+      LOAD     $tmp$
+      STORE_IND $tmp_address$
+      LOAD     numbers
+      PUSH
+      LOAD     j
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      PUSH
+      LOAD     left
+      STORE    $tmp$
+      POP
+      STORE    $tmp_address$
+      LOAD     $tmp$
+      STORE_IND $tmp_address$
+      JUMP     end_62
+  if_false_61:
+  end_62:
+      LOAD     j
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    j
+      JUMP     loop_57
+  end_58:
+      LOAD     i
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    i
+      JUMP     loop_53
+  end_54:
+      LOADI    0
+      STORE    i
+  loop_66:
+      LOAD     i
+      PUSH
+      LOAD     count
+      STORE    $tmp$
+      POP
+      CMP      $tmp$
+      BGE      right_false_68
+      LOADI    1
+      JUMP     end_69
+  right_false_68:
+      LOADI    0
+  end_69:
+      CMPI     0
+      BEQ      end_67
+      LOAD     numbers
+      PUSH
+      LOAD     i
+      MULI     4
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    $tmp$
+      LOAD_IND $tmp$
+      PUSH
+      CALL     $func_print_smart
+      STORE    $tmp$
+      POP
+      LOAD     $tmp$
+      LOAD     i
+      PUSH
+      LOADI    1
+      STORE    $tmp$
+      POP
+      ADD      $tmp$
+      STORE    i
+      JUMP     loop_66
+  end_67:
+      HALT
+out_binary: !!binary |
+  AAACCR8AAAACAAAABgAADAIAAAAGAAAQHgAAABUAAHgBAAAwHAAAAAEAADQcAAAAAgAAAB8AAAAC
+  AAAAHAAAAAIAAAAOAAAEBgAAMB0AAAAJAAAwBgAAMAQAADAGAAAMAgAAAQYAABAdAAAABgAANB0A
+  AAAGAAAwGgAAABUAAjwCAAAAHAAAAAUAAAgcAAAAAgAAAAYAADAdAAAAEwAAMBcAAKgCAAABFQAA
+  rAIAAAAUAAAAFgAA3AIAAC0GAAAEAgAAABwAAAAFAAAMBgAAMB0AAAALAAAwCAAACBUAANwCAAAB
+  CAAAAAUAAAgcAAAABQAABAYAADAdAAAADwAAMBwAAAACAAAKBgAAMB0AAAATAAAwFwABHAIAAAAV
+  AAEgAgAAARQAAAAWAAFIBQAAABwAAAACAAAKBgAAMB0AAAANAAAwCAAAABUAAOQFAAAAHAAAAAIA
+  AAAGAAAwHQAAABMAADAWAAFoFwABcAIAAAAVAAF0AgAAARQAAAAWAAIkBQAACBwAAAAFAAAEBgAA
+  MB0AAAAPAAAwHAAAAAIAADAGAAAwHQAAAAkAADAGAAAEBQAACBwAAAAFAAAEBgAAMB0AAAARAAAw
+  CAAACAUAAAAcAAAAAgAACgYAADAdAAAADwAAMAgAAAAFAAAAHAAAAAIAAAAGAAAwHQAAABMAADAW
+  AAIEFwACDAIAAAAVAAIQAgAAARQAAAAWAAIgAgAAABUAAiAVAAFIAgAACgYAAAQGAAAwHQAAAAEA
+  ADAZAAAAFQAD1AIAAAAcAAAABQAACBwAAAACAAAABgAAMB0AAAATAAAwFwACbAIAAAEVAAJwAgAA
+  ABQAAAAWAAKEAgAALQYAAAQVAAKgAgAAABwAAAAFAAAMBgAAMB0AAAALAAAwCAAACAIAAAEIAAAA
+  BQAACBwAAAAFAAAEBgAAMB0AAAAPAAAwHAAAAAL///YGAAAwHQAAABMAADAWAALcFwAC5AIAAAEV
+  AALoAgAAABQAAAAWAAMQBQAAABwAAAACAAAKBgAAMB0AAAANAAAwCAAAABUAAqgFAAAAHAAAAAIA
+  AAAGAAAwHQAAABMAADAWAAMwFwADOAIAAAAVAAM8AgAAARQAAAAWAAPEAgAAABwAAAAFAAAMHAAA
+  AAUAAAgGAAAwHQAAAA8AADAGAAAwHQAAAAsAADAcAAAAAgAAMAYAADAdAAAACQAAMAYAAAQFAAAI
+  HAAAAAUAAAQGAAAwHQAAABEAADAIAAAIBQAAABwAAAACAAAKBgAAMB0AAAAPAAAwCAAAABUAAxAG
+  AAAwHQAAAAEAADAZAAAAFQAEcAIAAAAcAAAAAgAAAAgAAAAFAAAIHAAAAAUAAAQOAAAEBgAAMB0A
+  AAAJAAAwBgAAMAQAADAcAAAAAgAAAAYAADAdAAAAEwAAMBYABCgVAAQwAgAAABUABDQCAAABFAAA
+  ABYABFwFAAAAHAAAAAIAAAEGAAAwHQAAAAkAADAIAAAAFQAD6AUAAAAGAAAwHQAAAAEAADAZAAAA
+  AwAAOAYAABQCAAAABgAAGAEAABAUAAAAFgAEgB8AAAABAAAMHAAAAAIAAAAGAAAQHQAAAB4AAAAG
+  AAAcAQAAHBwAAAACAAAABgAAMB0AAAATAAAwFgAEzBUABNQCAAAAFQAE2AIAAAEUAAAAFgAFmAEA
+  ABgcAAAAAgAAQAYAADAdAAAAEwAAMBcABQQCAAABFQAFCAIAAAAUAAAAFgAFaAEAABQcAAAAAQAA
+  GA4AAAQGAAAwHQAAAAkAADAcAAAAAQAAHAYAADAdAAAABgAANAEAADAHAAA0AQAAGBwAAAACAAAB
+  BgAAMB0AAAAJAAAwBgAAGBUABWgBAAAQFAAAABYABWgfAAAAAQAADBwAAAACAAAABgAAEB0AAAAe
+  AAAABgAAHBUABKwCAAAABgAAIAEAACAcAAAAAQAAGAYAADAdAAAAEwAAMBcABcQCAAABFQAFyAIA
+  AAAUAAAAFgAHkAIAAAAGAAAkAQAAJBwAAAACAAABBgAAMB0AAAAJAAAwHAAAAAEAABgcAAAAAQAA
+  IAYAADAdAAAACwAAMAYAADAdAAAAEwAAMBcABiQCAAABFQAGKAIAAAAUAAAAFgAHcAEAABQcAAAA
+  AQAAJA4AAAQGAAAwHQAAAAkAADAGAAAwBAAAMAYAACgBAAAUHAAAAAEAACQcAAAAAgAAAQYAADAd
+  AAAACQAAMA4AAAQGAAAwHQAAAAkAADAGAAAwBAAAMAYAACwBAAAoHAAAAAEAACwGAAAwHQAAABMA
+  ADAWAAa0FwAGvAIAAAAVAAbAAgAAARQAAAAWAAdQAQAAFBwAAAABAAAkDgAABAYAADAdAAAACQAA
+  MBwAAAABAAAsBgAAMB0AAAAGAAA0AQAAMAcAADQBAAAUHAAAAAEAACQcAAAAAgAAAQYAADAdAAAA
+  CQAAMA4AAAQGAAAwHQAAAAkAADAcAAAAAQAAKAYAADAdAAAABgAANAEAADAHAAA0FQAHUAEAACQc
+  AAAAAgAAAQYAADAdAAAACQAAMAYAACQVAAXYAQAAIBwAAAACAAABBgAAMB0AAAAJAAAwBgAAIBUA
+  BaACAAAABgAAIAEAACAcAAAAAQAAGAYAADAdAAAAEwAAMBcAB7wCAAABFQAHwAIAAAAUAAAAFgAI
+  IAEAABQcAAAAAQAAIA4AAAQGAAAwHQAAAAkAADAGAAAwBAAAMBwAAAAYAAB8BgAAMB0AAAABAAAw
+  AQAAIBwAAAACAAABBgAAMB0AAAAJAAAwBgAAIBUAB5gbAAAAAAAATAAAABwAAAAAAAAAAAAAAAAA
+  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+  AAA=
+out_hex: |-
+  [instructions: 521 words]
+  0x0000   -   1F000000   -   di
+  0x0004   -   02000000   -   loadi       #0
+  0x0008   -   0600000C   -   store       0x000C
+  0x000C   -   02000000   -   loadi       #0
+  0x0010   -   06000010   -   store       0x0010
+  0x0014   -   1E000000   -   ei
+  0x0018   -   15000078   -   jump        0x0078
+  0x001C   -   01000030   -   load        0x0030
+  0x0020   -   1C000000   -   push
+  0x0024   -   01000034   -   load        0x0034
+  0x0028   -   1C000000   -   push
+  0x002C   -   02000000   -   loadi       #0
+  0x0030   -   1F000000   -   di
+  0x0034   -   02000000   -   loadi       #0
+  0x0038   -   1C000000   -   push
+  0x003C   -   02000000   -   loadi       #0
+  0x0040   -   0E000004   -   muli        #4
+  0x0044   -   06000030   -   store       0x0030
+  0x0048   -   1D000000   -   pop
+  0x004C   -   09000030   -   add         0x0030
+  0x0050   -   06000030   -   store       0x0030
+  0x0054   -   04000030   -   load_ind    0x0030
+  0x0058   -   0600000C   -   store       0x000C
+  0x005C   -   02000001   -   loadi       #1
+  0x0060   -   06000010   -   store       0x0010
+  0x0064   -   1D000000   -   pop
+  0x0068   -   06000034   -   store       0x0034
+  0x006C   -   1D000000   -   pop
+  0x0070   -   06000030   -   store       0x0030
+  0x0074   -   1A000000   -   iret
+  0x0078   -   1500023C   -   jump        0x023C
+  0x007C   -   02000000   -   loadi       #0
+  0x0080   -   1C000000   -   push
+  0x0084   -   05000008   -   load_sp     +8
+  0x0088   -   1C000000   -   push
+  0x008C   -   02000000   -   loadi       #0
+  0x0090   -   06000030   -   store       0x0030
+  0x0094   -   1D000000   -   pop
+  0x0098   -   13000030   -   cmp         0x0030
+  0x009C   -   170000A8   -   bge         0x00A8
+  0x00A0   -   02000001   -   loadi       #1
+  0x00A4   -   150000AC   -   jump        0x00AC
+  0x00A8   -   02000000   -   loadi       #0
+  0x00AC   -   14000000   -   cmpi        #0
+  0x00B0   -   160000DC   -   beq         0x00DC
+  0x00B4   -   0200002D   -   loadi       #45
+  0x00B8   -   06000004   -   store       0x0004
+  0x00BC   -   02000000   -   loadi       #0
+  0x00C0   -   1C000000   -   push
+  0x00C4   -   0500000C   -   load_sp     +12
+  0x00C8   -   06000030   -   store       0x0030
+  0x00CC   -   1D000000   -   pop
+  0x00D0   -   0B000030   -   sub         0x0030
+  0x00D4   -   08000008   -   store_sp    +8
+  0x00D8   -   150000DC   -   jump        0x00DC
+  0x00DC   -   02000001   -   loadi       #1
+  0x00E0   -   08000000   -   store_sp    +0
+  0x00E4   -   05000008   -   load_sp     +8
+  0x00E8   -   1C000000   -   push
+  0x00EC   -   05000004   -   load_sp     +4
+  0x00F0   -   06000030   -   store       0x0030
+  0x00F4   -   1D000000   -   pop
+  0x00F8   -   0F000030   -   div         0x0030
+  0x00FC   -   1C000000   -   push
+  0x0100   -   0200000A   -   loadi       #10
+  0x0104   -   06000030   -   store       0x0030
+  0x0108   -   1D000000   -   pop
+  0x010C   -   13000030   -   cmp         0x0030
+  0x0110   -   1700011C   -   bge         0x011C
+  0x0114   -   02000000   -   loadi       #0
+  0x0118   -   15000120   -   jump        0x0120
+  0x011C   -   02000001   -   loadi       #1
+  0x0120   -   14000000   -   cmpi        #0
+  0x0124   -   16000148   -   beq         0x0148
+  0x0128   -   05000000   -   load_sp     +0
+  0x012C   -   1C000000   -   push
+  0x0130   -   0200000A   -   loadi       #10
+  0x0134   -   06000030   -   store       0x0030
+  0x0138   -   1D000000   -   pop
+  0x013C   -   0D000030   -   mul         0x0030
+  0x0140   -   08000000   -   store_sp    +0
+  0x0144   -   150000E4   -   jump        0x00E4
+  0x0148   -   05000000   -   load_sp     +0
+  0x014C   -   1C000000   -   push
+  0x0150   -   02000000   -   loadi       #0
+  0x0154   -   06000030   -   store       0x0030
+  0x0158   -   1D000000   -   pop
+  0x015C   -   13000030   -   cmp         0x0030
+  0x0160   -   16000168   -   beq         0x0168
+  0x0164   -   17000170   -   bge         0x0170
+  0x0168   -   02000000   -   loadi       #0
+  0x016C   -   15000174   -   jump        0x0174
+  0x0170   -   02000001   -   loadi       #1
+  0x0174   -   14000000   -   cmpi        #0
+  0x0178   -   16000224   -   beq         0x0224
+  0x017C   -   05000008   -   load_sp     +8
+  0x0180   -   1C000000   -   push
+  0x0184   -   05000004   -   load_sp     +4
+  0x0188   -   06000030   -   store       0x0030
+  0x018C   -   1D000000   -   pop
+  0x0190   -   0F000030   -   div         0x0030
+  0x0194   -   1C000000   -   push
+  0x0198   -   02000030   -   loadi       #48
+  0x019C   -   06000030   -   store       0x0030
+  0x01A0   -   1D000000   -   pop
+  0x01A4   -   09000030   -   add         0x0030
+  0x01A8   -   06000004   -   store       0x0004
+  0x01AC   -   05000008   -   load_sp     +8
+  0x01B0   -   1C000000   -   push
+  0x01B4   -   05000004   -   load_sp     +4
+  0x01B8   -   06000030   -   store       0x0030
+  0x01BC   -   1D000000   -   pop
+  0x01C0   -   11000030   -   mod         0x0030
+  0x01C4   -   08000008   -   store_sp    +8
+  0x01C8   -   05000000   -   load_sp     +0
+  0x01CC   -   1C000000   -   push
+  0x01D0   -   0200000A   -   loadi       #10
+  0x01D4   -   06000030   -   store       0x0030
+  0x01D8   -   1D000000   -   pop
+  0x01DC   -   0F000030   -   div         0x0030
+  0x01E0   -   08000000   -   store_sp    +0
+  0x01E4   -   05000000   -   load_sp     +0
+  0x01E8   -   1C000000   -   push
+  0x01EC   -   02000000   -   loadi       #0
+  0x01F0   -   06000030   -   store       0x0030
+  0x01F4   -   1D000000   -   pop
+  0x01F8   -   13000030   -   cmp         0x0030
+  0x01FC   -   16000204   -   beq         0x0204
+  0x0200   -   1700020C   -   bge         0x020C
+  0x0204   -   02000000   -   loadi       #0
+  0x0208   -   15000210   -   jump        0x0210
+  0x020C   -   02000001   -   loadi       #1
+  0x0210   -   14000000   -   cmpi        #0
+  0x0214   -   16000220   -   beq         0x0220
+  0x0218   -   02000000   -   loadi       #0
+  0x021C   -   15000220   -   jump        0x0220
+  0x0220   -   15000148   -   jump        0x0148
+  0x0224   -   0200000A   -   loadi       #10
+  0x0228   -   06000004   -   store       0x0004
+  0x022C   -   06000030   -   store       0x0030
+  0x0230   -   1D000000   -   pop
+  0x0234   -   01000030   -   load        0x0030
+  0x0238   -   19000000   -   ret
+  0x023C   -   150003D4   -   jump        0x03D4
+  0x0240   -   02000000   -   loadi       #0
+  0x0244   -   1C000000   -   push
+  0x0248   -   05000008   -   load_sp     +8
+  0x024C   -   1C000000   -   push
+  0x0250   -   02000000   -   loadi       #0
+  0x0254   -   06000030   -   store       0x0030
+  0x0258   -   1D000000   -   pop
+  0x025C   -   13000030   -   cmp         0x0030
+  0x0260   -   1700026C   -   bge         0x026C
+  0x0264   -   02000001   -   loadi       #1
+  0x0268   -   15000270   -   jump        0x0270
+  0x026C   -   02000000   -   loadi       #0
+  0x0270   -   14000000   -   cmpi        #0
+  0x0274   -   16000284   -   beq         0x0284
+  0x0278   -   0200002D   -   loadi       #45
+  0x027C   -   06000004   -   store       0x0004
+  0x0280   -   150002A0   -   jump        0x02A0
+  0x0284   -   02000000   -   loadi       #0
+  0x0288   -   1C000000   -   push
+  0x028C   -   0500000C   -   load_sp     +12
+  0x0290   -   06000030   -   store       0x0030
+  0x0294   -   1D000000   -   pop
+  0x0298   -   0B000030   -   sub         0x0030
+  0x029C   -   08000008   -   store_sp    +8
+  0x02A0   -   02000001   -   loadi       #1
+  0x02A4   -   08000000   -   store_sp    +0
+  0x02A8   -   05000008   -   load_sp     +8
+  0x02AC   -   1C000000   -   push
+  0x02B0   -   05000004   -   load_sp     +4
+  0x02B4   -   06000030   -   store       0x0030
+  0x02B8   -   1D000000   -   pop
+  0x02BC   -   0F000030   -   div         0x0030
+  0x02C0   -   1C000000   -   push
+  0x02C4   -   02FFFFF6   -   loadi       #-10
+  0x02C8   -   06000030   -   store       0x0030
+  0x02CC   -   1D000000   -   pop
+  0x02D0   -   13000030   -   cmp         0x0030
+  0x02D4   -   160002DC   -   beq         0x02DC
+  0x02D8   -   170002E4   -   bge         0x02E4
+  0x02DC   -   02000001   -   loadi       #1
+  0x02E0   -   150002E8   -   jump        0x02E8
+  0x02E4   -   02000000   -   loadi       #0
+  0x02E8   -   14000000   -   cmpi        #0
+  0x02EC   -   16000310   -   beq         0x0310
+  0x02F0   -   05000000   -   load_sp     +0
+  0x02F4   -   1C000000   -   push
+  0x02F8   -   0200000A   -   loadi       #10
+  0x02FC   -   06000030   -   store       0x0030
+  0x0300   -   1D000000   -   pop
+  0x0304   -   0D000030   -   mul         0x0030
+  0x0308   -   08000000   -   store_sp    +0
+  0x030C   -   150002A8   -   jump        0x02A8
+  0x0310   -   05000000   -   load_sp     +0
+  0x0314   -   1C000000   -   push
+  0x0318   -   02000000   -   loadi       #0
+  0x031C   -   06000030   -   store       0x0030
+  0x0320   -   1D000000   -   pop
+  0x0324   -   13000030   -   cmp         0x0030
+  0x0328   -   16000330   -   beq         0x0330
+  0x032C   -   17000338   -   bge         0x0338
+  0x0330   -   02000000   -   loadi       #0
+  0x0334   -   1500033C   -   jump        0x033C
+  0x0338   -   02000001   -   loadi       #1
+  0x033C   -   14000000   -   cmpi        #0
+  0x0340   -   160003C4   -   beq         0x03C4
+  0x0344   -   02000000   -   loadi       #0
+  0x0348   -   1C000000   -   push
+  0x034C   -   0500000C   -   load_sp     +12
+  0x0350   -   1C000000   -   push
+  0x0354   -   05000008   -   load_sp     +8
+  0x0358   -   06000030   -   store       0x0030
+  0x035C   -   1D000000   -   pop
+  0x0360   -   0F000030   -   div         0x0030
+  0x0364   -   06000030   -   store       0x0030
+  0x0368   -   1D000000   -   pop
+  0x036C   -   0B000030   -   sub         0x0030
+  0x0370   -   1C000000   -   push
+  0x0374   -   02000030   -   loadi       #48
+  0x0378   -   06000030   -   store       0x0030
+  0x037C   -   1D000000   -   pop
+  0x0380   -   09000030   -   add         0x0030
+  0x0384   -   06000004   -   store       0x0004
+  0x0388   -   05000008   -   load_sp     +8
+  0x038C   -   1C000000   -   push
+  0x0390   -   05000004   -   load_sp     +4
+  0x0394   -   06000030   -   store       0x0030
+  0x0398   -   1D000000   -   pop
+  0x039C   -   11000030   -   mod         0x0030
+  0x03A0   -   08000008   -   store_sp    +8
+  0x03A4   -   05000000   -   load_sp     +0
+  0x03A8   -   1C000000   -   push
+  0x03AC   -   0200000A   -   loadi       #10
+  0x03B0   -   06000030   -   store       0x0030
+  0x03B4   -   1D000000   -   pop
+  0x03B8   -   0F000030   -   div         0x0030
+  0x03BC   -   08000000   -   store_sp    +0
+  0x03C0   -   15000310   -   jump        0x0310
+  0x03C4   -   06000030   -   store       0x0030
+  0x03C8   -   1D000000   -   pop
+  0x03CC   -   01000030   -   load        0x0030
+  0x03D0   -   19000000   -   ret
+  0x03D4   -   15000470   -   jump        0x0470
+  0x03D8   -   02000000   -   loadi       #0
+  0x03DC   -   1C000000   -   push
+  0x03E0   -   02000000   -   loadi       #0
+  0x03E4   -   08000000   -   store_sp    +0
+  0x03E8   -   05000008   -   load_sp     +8
+  0x03EC   -   1C000000   -   push
+  0x03F0   -   05000004   -   load_sp     +4
+  0x03F4   -   0E000004   -   muli        #4
+  0x03F8   -   06000030   -   store       0x0030
+  0x03FC   -   1D000000   -   pop
+  0x0400   -   09000030   -   add         0x0030
+  0x0404   -   06000030   -   store       0x0030
+  0x0408   -   04000030   -   load_ind    0x0030
+  0x040C   -   1C000000   -   push
+  0x0410   -   02000000   -   loadi       #0
+  0x0414   -   06000030   -   store       0x0030
+  0x0418   -   1D000000   -   pop
+  0x041C   -   13000030   -   cmp         0x0030
+  0x0420   -   16000428   -   beq         0x0428
+  0x0424   -   15000430   -   jump        0x0430
+  0x0428   -   02000000   -   loadi       #0
+  0x042C   -   15000434   -   jump        0x0434
+  0x0430   -   02000001   -   loadi       #1
+  0x0434   -   14000000   -   cmpi        #0
+  0x0438   -   1600045C   -   beq         0x045C
+  0x043C   -   05000000   -   load_sp     +0
+  0x0440   -   1C000000   -   push
+  0x0444   -   02000001   -   loadi       #1
+  0x0448   -   06000030   -   store       0x0030
+  0x044C   -   1D000000   -   pop
+  0x0450   -   09000030   -   add         0x0030
+  0x0454   -   08000000   -   store_sp    +0
+  0x0458   -   150003E8   -   jump        0x03E8
+  0x045C   -   05000000   -   load_sp     +0
+  0x0460   -   06000030   -   store       0x0030
+  0x0464   -   1D000000   -   pop
+  0x0468   -   01000030   -   load        0x0030
+  0x046C   -   19000000   -   ret
+  0x0470   -   03000038   -   load_addr   0x0038
+  0x0474   -   06000014   -   store       0x0014
+  0x0478   -   02000000   -   loadi       #0
+  0x047C   -   06000018   -   store       0x0018
+  0x0480   -   01000010   -   load        0x0010
+  0x0484   -   14000000   -   cmpi        #0
+  0x0488   -   16000480   -   beq         0x0480
+  0x048C   -   1F000000   -   di
+  0x0490   -   0100000C   -   load        0x000C
+  0x0494   -   1C000000   -   push
+  0x0498   -   02000000   -   loadi       #0
+  0x049C   -   06000010   -   store       0x0010
+  0x04A0   -   1D000000   -   pop
+  0x04A4   -   1E000000   -   ei
+  0x04A8   -   0600001C   -   store       0x001C
+  0x04AC   -   0100001C   -   load        0x001C
+  0x04B0   -   1C000000   -   push
+  0x04B4   -   02000000   -   loadi       #0
+  0x04B8   -   06000030   -   store       0x0030
+  0x04BC   -   1D000000   -   pop
+  0x04C0   -   13000030   -   cmp         0x0030
+  0x04C4   -   160004CC   -   beq         0x04CC
+  0x04C8   -   150004D4   -   jump        0x04D4
+  0x04CC   -   02000000   -   loadi       #0
+  0x04D0   -   150004D8   -   jump        0x04D8
+  0x04D4   -   02000001   -   loadi       #1
+  0x04D8   -   14000000   -   cmpi        #0
+  0x04DC   -   16000598   -   beq         0x0598
+  0x04E0   -   01000018   -   load        0x0018
+  0x04E4   -   1C000000   -   push
+  0x04E8   -   02000040   -   loadi       #64
+  0x04EC   -   06000030   -   store       0x0030
+  0x04F0   -   1D000000   -   pop
+  0x04F4   -   13000030   -   cmp         0x0030
+  0x04F8   -   17000504   -   bge         0x0504
+  0x04FC   -   02000001   -   loadi       #1
+  0x0500   -   15000508   -   jump        0x0508
+  0x0504   -   02000000   -   loadi       #0
+  0x0508   -   14000000   -   cmpi        #0
+  0x050C   -   16000568   -   beq         0x0568
+  0x0510   -   01000014   -   load        0x0014
+  0x0514   -   1C000000   -   push
+  0x0518   -   01000018   -   load        0x0018
+  0x051C   -   0E000004   -   muli        #4
+  0x0520   -   06000030   -   store       0x0030
+  0x0524   -   1D000000   -   pop
+  0x0528   -   09000030   -   add         0x0030
+  0x052C   -   1C000000   -   push
+  0x0530   -   0100001C   -   load        0x001C
+  0x0534   -   06000030   -   store       0x0030
+  0x0538   -   1D000000   -   pop
+  0x053C   -   06000034   -   store       0x0034
+  0x0540   -   01000030   -   load        0x0030
+  0x0544   -   07000034   -   store_ind   0x0034
+  0x0548   -   01000018   -   load        0x0018
+  0x054C   -   1C000000   -   push
+  0x0550   -   02000001   -   loadi       #1
+  0x0554   -   06000030   -   store       0x0030
+  0x0558   -   1D000000   -   pop
+  0x055C   -   09000030   -   add         0x0030
+  0x0560   -   06000018   -   store       0x0018
+  0x0564   -   15000568   -   jump        0x0568
+  0x0568   -   01000010   -   load        0x0010
+  0x056C   -   14000000   -   cmpi        #0
+  0x0570   -   16000568   -   beq         0x0568
+  0x0574   -   1F000000   -   di
+  0x0578   -   0100000C   -   load        0x000C
+  0x057C   -   1C000000   -   push
+  0x0580   -   02000000   -   loadi       #0
+  0x0584   -   06000010   -   store       0x0010
+  0x0588   -   1D000000   -   pop
+  0x058C   -   1E000000   -   ei
+  0x0590   -   0600001C   -   store       0x001C
+  0x0594   -   150004AC   -   jump        0x04AC
+  0x0598   -   02000000   -   loadi       #0
+  0x059C   -   06000020   -   store       0x0020
+  0x05A0   -   01000020   -   load        0x0020
+  0x05A4   -   1C000000   -   push
+  0x05A8   -   01000018   -   load        0x0018
+  0x05AC   -   06000030   -   store       0x0030
+  0x05B0   -   1D000000   -   pop
+  0x05B4   -   13000030   -   cmp         0x0030
+  0x05B8   -   170005C4   -   bge         0x05C4
+  0x05BC   -   02000001   -   loadi       #1
+  0x05C0   -   150005C8   -   jump        0x05C8
+  0x05C4   -   02000000   -   loadi       #0
+  0x05C8   -   14000000   -   cmpi        #0
+  0x05CC   -   16000790   -   beq         0x0790
+  0x05D0   -   02000000   -   loadi       #0
+  0x05D4   -   06000024   -   store       0x0024
+  0x05D8   -   01000024   -   load        0x0024
+  0x05DC   -   1C000000   -   push
+  0x05E0   -   02000001   -   loadi       #1
+  0x05E4   -   06000030   -   store       0x0030
+  0x05E8   -   1D000000   -   pop
+  0x05EC   -   09000030   -   add         0x0030
+  0x05F0   -   1C000000   -   push
+  0x05F4   -   01000018   -   load        0x0018
+  0x05F8   -   1C000000   -   push
+  0x05FC   -   01000020   -   load        0x0020
+  0x0600   -   06000030   -   store       0x0030
+  0x0604   -   1D000000   -   pop
+  0x0608   -   0B000030   -   sub         0x0030
+  0x060C   -   06000030   -   store       0x0030
+  0x0610   -   1D000000   -   pop
+  0x0614   -   13000030   -   cmp         0x0030
+  0x0618   -   17000624   -   bge         0x0624
+  0x061C   -   02000001   -   loadi       #1
+  0x0620   -   15000628   -   jump        0x0628
+  0x0624   -   02000000   -   loadi       #0
+  0x0628   -   14000000   -   cmpi        #0
+  0x062C   -   16000770   -   beq         0x0770
+  0x0630   -   01000014   -   load        0x0014
+  0x0634   -   1C000000   -   push
+  0x0638   -   01000024   -   load        0x0024
+  0x063C   -   0E000004   -   muli        #4
+  0x0640   -   06000030   -   store       0x0030
+  0x0644   -   1D000000   -   pop
+  0x0648   -   09000030   -   add         0x0030
+  0x064C   -   06000030   -   store       0x0030
+  0x0650   -   04000030   -   load_ind    0x0030
+  0x0654   -   06000028   -   store       0x0028
+  0x0658   -   01000014   -   load        0x0014
+  0x065C   -   1C000000   -   push
+  0x0660   -   01000024   -   load        0x0024
+  0x0664   -   1C000000   -   push
+  0x0668   -   02000001   -   loadi       #1
+  0x066C   -   06000030   -   store       0x0030
+  0x0670   -   1D000000   -   pop
+  0x0674   -   09000030   -   add         0x0030
+  0x0678   -   0E000004   -   muli        #4
+  0x067C   -   06000030   -   store       0x0030
+  0x0680   -   1D000000   -   pop
+  0x0684   -   09000030   -   add         0x0030
+  0x0688   -   06000030   -   store       0x0030
+  0x068C   -   04000030   -   load_ind    0x0030
+  0x0690   -   0600002C   -   store       0x002C
+  0x0694   -   01000028   -   load        0x0028
+  0x0698   -   1C000000   -   push
+  0x069C   -   0100002C   -   load        0x002C
+  0x06A0   -   06000030   -   store       0x0030
+  0x06A4   -   1D000000   -   pop
+  0x06A8   -   13000030   -   cmp         0x0030
+  0x06AC   -   160006B4   -   beq         0x06B4
+  0x06B0   -   170006BC   -   bge         0x06BC
+  0x06B4   -   02000000   -   loadi       #0
+  0x06B8   -   150006C0   -   jump        0x06C0
+  0x06BC   -   02000001   -   loadi       #1
+  0x06C0   -   14000000   -   cmpi        #0
+  0x06C4   -   16000750   -   beq         0x0750
+  0x06C8   -   01000014   -   load        0x0014
+  0x06CC   -   1C000000   -   push
+  0x06D0   -   01000024   -   load        0x0024
+  0x06D4   -   0E000004   -   muli        #4
+  0x06D8   -   06000030   -   store       0x0030
+  0x06DC   -   1D000000   -   pop
+  0x06E0   -   09000030   -   add         0x0030
+  0x06E4   -   1C000000   -   push
+  0x06E8   -   0100002C   -   load        0x002C
+  0x06EC   -   06000030   -   store       0x0030
+  0x06F0   -   1D000000   -   pop
+  0x06F4   -   06000034   -   store       0x0034
+  0x06F8   -   01000030   -   load        0x0030
+  0x06FC   -   07000034   -   store_ind   0x0034
+  0x0700   -   01000014   -   load        0x0014
+  0x0704   -   1C000000   -   push
+  0x0708   -   01000024   -   load        0x0024
+  0x070C   -   1C000000   -   push
+  0x0710   -   02000001   -   loadi       #1
+  0x0714   -   06000030   -   store       0x0030
+  0x0718   -   1D000000   -   pop
+  0x071C   -   09000030   -   add         0x0030
+  0x0720   -   0E000004   -   muli        #4
+  0x0724   -   06000030   -   store       0x0030
+  0x0728   -   1D000000   -   pop
+  0x072C   -   09000030   -   add         0x0030
+  0x0730   -   1C000000   -   push
+  0x0734   -   01000028   -   load        0x0028
+  0x0738   -   06000030   -   store       0x0030
+  0x073C   -   1D000000   -   pop
+  0x0740   -   06000034   -   store       0x0034
+  0x0744   -   01000030   -   load        0x0030
+  0x0748   -   07000034   -   store_ind   0x0034
+  0x074C   -   15000750   -   jump        0x0750
+  0x0750   -   01000024   -   load        0x0024
+  0x0754   -   1C000000   -   push
+  0x0758   -   02000001   -   loadi       #1
+  0x075C   -   06000030   -   store       0x0030
+  0x0760   -   1D000000   -   pop
+  0x0764   -   09000030   -   add         0x0030
+  0x0768   -   06000024   -   store       0x0024
+  0x076C   -   150005D8   -   jump        0x05D8
+  0x0770   -   01000020   -   load        0x0020
+  0x0774   -   1C000000   -   push
+  0x0778   -   02000001   -   loadi       #1
+  0x077C   -   06000030   -   store       0x0030
+  0x0780   -   1D000000   -   pop
+  0x0784   -   09000030   -   add         0x0030
+  0x0788   -   06000020   -   store       0x0020
+  0x078C   -   150005A0   -   jump        0x05A0
+  0x0790   -   02000000   -   loadi       #0
+  0x0794   -   06000020   -   store       0x0020
+  0x0798   -   01000020   -   load        0x0020
+  0x079C   -   1C000000   -   push
+  0x07A0   -   01000018   -   load        0x0018
+  0x07A4   -   06000030   -   store       0x0030
+  0x07A8   -   1D000000   -   pop
+  0x07AC   -   13000030   -   cmp         0x0030
+  0x07B0   -   170007BC   -   bge         0x07BC
+  0x07B4   -   02000001   -   loadi       #1
+  0x07B8   -   150007C0   -   jump        0x07C0
+  0x07BC   -   02000000   -   loadi       #0
+  0x07C0   -   14000000   -   cmpi        #0
+  0x07C4   -   16000820   -   beq         0x0820
+  0x07C8   -   01000014   -   load        0x0014
+  0x07CC   -   1C000000   -   push
+  0x07D0   -   01000020   -   load        0x0020
+  0x07D4   -   0E000004   -   muli        #4
+  0x07D8   -   06000030   -   store       0x0030
+  0x07DC   -   1D000000   -   pop
+  0x07E0   -   09000030   -   add         0x0030
+  0x07E4   -   06000030   -   store       0x0030
+  0x07E8   -   04000030   -   load_ind    0x0030
+  0x07EC   -   1C000000   -   push
+  0x07F0   -   1800007C   -   call        0x007C
+  0x07F4   -   06000030   -   store       0x0030
+  0x07F8   -   1D000000   -   pop
+  0x07FC   -   01000030   -   load        0x0030
+  0x0800   -   01000020   -   load        0x0020
+  0x0804   -   1C000000   -   push
+  0x0808   -   02000001   -   loadi       #1
+  0x080C   -   06000030   -   store       0x0030
+  0x0810   -   1D000000   -   pop
+  0x0814   -   09000030   -   add         0x0030
+  0x0818   -   06000020   -   store       0x0020
+  0x081C   -   15000798   -   jump        0x0798
+  0x0820   -   1B000000   -   halt
+  
+  [data: 76 words]
+  0x0008   -   0000001C   -   $func_irq_input
+  0x000C   -   00000000   -   .word       0
+  0x0010   -   00000000   -   .word       0
+  0x0014   -   00000000   -   .word       0
+  0x0018   -   00000000   -   .word       0
+  0x001C   -   00000000   -   .word       0
+  0x0020   -   00000000   -   .word       0
+  0x0024   -   00000000   -   .word       0
+  0x0028   -   00000000   -   .word       0
+  0x002C   -   00000000   -   .word       0
+  0x0030   -   00000000   -   .word       0
+  0x0034   -   00000000   -   .word       0
+  0x0038   -   00000000   -   .word       0
+  0x003C   -   00000000   -   .word       0
+  0x0040   -   00000000   -   .word       0
+  0x0044   -   00000000   -   .word       0
+  0x0048   -   00000000   -   .word       0
+  0x004C   -   00000000   -   .word       0
+  0x0050   -   00000000   -   .word       0
+  0x0054   -   00000000   -   .word       0
+  0x0058   -   00000000   -   .word       0
+  0x005C   -   00000000   -   .word       0
+  0x0060   -   00000000   -   .word       0
+  0x0064   -   00000000   -   .word       0
+  0x0068   -   00000000   -   .word       0
+  0x006C   -   00000000   -   .word       0
+  0x0070   -   00000000   -   .word       0
+  0x0074   -   00000000   -   .word       0
+  0x0078   -   00000000   -   .word       0
+  0x007C   -   00000000   -   .word       0
+  0x0080   -   00000000   -   .word       0
+  0x0084   -   00000000   -   .word       0
+  0x0088   -   00000000   -   .word       0
+  0x008C   -   00000000   -   .word       0
+  0x0090   -   00000000   -   .word       0
+  0x0094   -   00000000   -   .word       0
+  0x0098   -   00000000   -   .word       0
+  0x009C   -   00000000   -   .word       0
+  0x00A0   -   00000000   -   .word       0
+  0x00A4   -   00000000   -   .word       0
+  0x00A8   -   00000000   -   .word       0
+  0x00AC   -   00000000   -   .word       0
+  0x00B0   -   00000000   -   .word       0
+  0x00B4   -   00000000   -   .word       0
+  0x00B8   -   00000000   -   .word       0
+  0x00BC   -   00000000   -   .word       0
+  0x00C0   -   00000000   -   .word       0
+  0x00C4   -   00000000   -   .word       0
+  0x00C8   -   00000000   -   .word       0
+  0x00CC   -   00000000   -   .word       0
+  0x00D0   -   00000000   -   .word       0
+  0x00D4   -   00000000   -   .word       0
+  0x00D8   -   00000000   -   .word       0
+  0x00DC   -   00000000   -   .word       0
+  0x00E0   -   00000000   -   .word       0
+  0x00E4   -   00000000   -   .word       0
+  0x00E8   -   00000000   -   .word       0
+  0x00EC   -   00000000   -   .word       0
+  0x00F0   -   00000000   -   .word       0
+  0x00F4   -   00000000   -   .word       0
+  0x00F8   -   00000000   -   .word       0
+  0x00FC   -   00000000   -   .word       0
+  0x0100   -   00000000   -   .word       0
+  0x0104   -   00000000   -   .word       0
+  0x0108   -   00000000   -   .word       0
+  0x010C   -   00000000   -   .word       0
+  0x0110   -   00000000   -   .word       0
+  0x0114   -   00000000   -   .word       0
+  0x0118   -   00000000   -   .word       0
+  0x011C   -   00000000   -   .word       0
+  0x0120   -   00000000   -   .word       0
+  0x0124   -   00000000   -   .word       0
+  0x0128   -   00000000   -   .word       0
+  0x012C   -   00000000   -   .word       0
+  0x0130   -   00000000   -   .word       0
+  0x0134   -   00000000   -   .word       0
+out_log: |-
+  ============================================================
+  TICK 1
+  
+  IF: PC=0    INSTR=0x1F000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 2
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=0    INSTR=DI
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 3
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=0    INSTR=DI    STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 4
+  
+  IF: PC=4    INSTR=0x02000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 5
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=4    INSTR=LOADI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 6
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=4    INSTR=LOADI 0   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 7
+  
+  IF: PC=8    INSTR=0x0600000C
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 8
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=8    INSTR=STORE 12
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 9
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=8    INSTR=STORE 12
+  EX: PC=8    INSTR=STORE 12  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 10
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=8    INSTR=STORE 12
+  EX: PC=8    INSTR=STORE 12  STEP=1
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 11
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=8    INSTR=STORE 12  STEP=2
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 12
+  
+  IF: PC=12   INSTR=0x02000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 13
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=12   INSTR=LOADI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 14
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=12   INSTR=LOADI 0   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 15
+  
+  IF: PC=16   INSTR=0x06000010
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 16
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=16   INSTR=STORE 16
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 17
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=16   INSTR=STORE 16
+  EX: PC=16   INSTR=STORE 16  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 18
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=16   INSTR=STORE 16
+  EX: PC=16   INSTR=STORE 16  STEP=1
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 19
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=16   INSTR=STORE 16  STEP=2
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 20
+  
+  IF: PC=20   INSTR=0x1E000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 21
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=20   INSTR=EI
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 22
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=20   INSTR=EI    STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 23
+  
+  IF: PC=24   INSTR=0x15000078
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 24
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=24   INSTR=JUMP 120
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 25
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=24   INSTR=JUMP 120  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=120  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 26
+  
+  IF: PC=120  INSTR=0x1500023C
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 27
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=120  INSTR=JUMP 572
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 28
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=120  INSTR=JUMP 572  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=572  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 29
+  
+  IF: PC=572  INSTR=0x150003D4
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=576  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 30
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=572  INSTR=JUMP 980
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=576  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 31
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=572  INSTR=JUMP 980  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=980  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 32
+  
+  IF: PC=980  INSTR=0x15000470
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=984  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 33
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=980  INSTR=JUMP 1136
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=984  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 34
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=980  INSTR=JUMP 1136 STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1136 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 35
+  
+  IF: PC=1136 INSTR=0x03000038
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1140 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 36
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1136 INSTR=LOAD_ADDR 56
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1140 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 37
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1136 INSTR=LOAD_ADDR 56  STEP=0
+  
+  REG:        ACC=56  DR=0    AR=16   SP=262144   PC=1140 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 38
+  
+  IF: PC=1140 INSTR=0x06000014
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=56  DR=0    AR=16   SP=262144   PC=1144 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 39
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1140 INSTR=STORE 20
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=56  DR=0    AR=16   SP=262144   PC=1144 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 40
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1140 INSTR=STORE 20
+  EX: PC=1140 INSTR=STORE 20  STEP=0
+  
+  REG:        ACC=56  DR=0    AR=20   SP=262144   PC=1144 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 41
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1140 INSTR=STORE 20
+  EX: PC=1140 INSTR=STORE 20  STEP=1
+  
+  REG:        ACC=56  DR=56   AR=20   SP=262144   PC=1144 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 42
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1140 INSTR=STORE 20  STEP=2
+  
+  REG:        ACC=56  DR=56   AR=20   SP=262144   PC=1144 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 43
+  
+  IF: PC=1144 INSTR=0x02000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=56  DR=56   AR=20   SP=262144   PC=1148 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 44
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1144 INSTR=LOADI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=56  DR=56   AR=20   SP=262144   PC=1148 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 45
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1144 INSTR=LOADI 0   STEP=0
+  
+  REG:        ACC=0   DR=56   AR=20   SP=262144   PC=1148 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 46
+  
+  IF: PC=1148 INSTR=0x06000018
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=56   AR=20   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 47
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1148 INSTR=STORE 24
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=56   AR=20   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 48
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1148 INSTR=STORE 24
+  EX: PC=1148 INSTR=STORE 24  STEP=0
+  
+  REG:        ACC=0   DR=56   AR=24   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 49
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1148 INSTR=STORE 24
+  EX: PC=1148 INSTR=STORE 24  STEP=1
+  
+  REG:        ACC=0   DR=0    AR=24   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 50
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1148 INSTR=STORE 24  STEP=2
+  
+  REG:        ACC=0   DR=0    AR=24   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 51
+  
+  IF: PC=1152 INSTR=0x01000010
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=24   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 52
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=24   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 53
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 54
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=1
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 55
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1152 INSTR=LOAD 16   STEP=2
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 56
+  
+  IF: PC=1156 INSTR=0x14000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 57
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1156 INSTR=CMPI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 58
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1156 INSTR=CMPI 0    STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 59
+  
+  IF: PC=1160 INSTR=0x16000480
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 60
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1160 INSTR=BEQ 1152
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 61
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1160 INSTR=BEQ 1152  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 62
+  
+  IF: PC=1152 INSTR=0x01000010
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 63
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 64
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 65
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=1
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 66
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1152 INSTR=LOAD 16   STEP=2
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 67
+  
+  IF: PC=1156 INSTR=0x14000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 68
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1156 INSTR=CMPI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 69
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1156 INSTR=CMPI 0    STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 70
+  
+  IF: PC=1160 INSTR=0x16000480
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 71
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1160 INSTR=BEQ 1152
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 72
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1160 INSTR=BEQ 1152  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 73
+  
+  IF: PC=1152 INSTR=0x01000010
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 74
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 75
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 76
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=1
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 77
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1152 INSTR=LOAD 16   STEP=2
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 78
+  
+  IF: PC=1156 INSTR=0x14000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 79
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1156 INSTR=CMPI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 80
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1156 INSTR=CMPI 0    STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 81
+  
+  IF: PC=1160 INSTR=0x16000480
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 82
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1160 INSTR=BEQ 1152
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 83
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1160 INSTR=BEQ 1152  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 84
+  
+  IF: PC=1152 INSTR=0x01000010
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 85
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 86
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 87
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=1
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 88
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1152 INSTR=LOAD 16   STEP=2
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 89
+  
+  IF: PC=1156 INSTR=0x14000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 90
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1156 INSTR=CMPI 0
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 91
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1156 INSTR=CMPI 0    STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 92
+  
+  IF: PC=1160 INSTR=0x16000480
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 93
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1160 INSTR=BEQ 1152
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1164 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 94
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1160 INSTR=BEQ 1152  STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1152 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 95
+  
+  IF: PC=1152 INSTR=0x01000010
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 96
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 97
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 98
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1152 INSTR=LOAD 16
+  EX: PC=1152 INSTR=LOAD 16   STEP=1
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 99
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1152 INSTR=LOAD 16   STEP=2
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1156 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 100
+  
+  IF: PC=1156 INSTR=0x14000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1160 
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY

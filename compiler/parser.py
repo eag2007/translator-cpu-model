@@ -483,7 +483,7 @@ class Parser:
 
         return FuncCallExpr(cast(str, name.value), args)
 
-    def __parse_defunc(self, _):
+    def __parse_defunc(self, _) -> DefuncExpr:
         """Разбирает имя функции, список параметров, тело и проверяет закрывающую скобку
         :var _:                     токен defunc, не используется
         :return DefuncExpr:         выражение объявления функции
@@ -508,15 +508,18 @@ class Parser:
 
             params.append(IdentifierExpr(param.value))
 
-        self.__get_token()  # закрыть параметры (a, ...)
+        self.__get_token()
 
-        body = self.__parse_body()
-        is_closing = self.__get_token()
+        body: list[Expr] = []
 
-        if is_closing.type != TokenType.RBRACKET:
-            raise SyntaxError("Функция не закрыта")
+        while self.position < self.len_tokens:
+            if self.tokens[self.position].type == TokenType.RBRACKET:
+                self.__get_token()
+                return DefuncExpr(name.value, params, body)
 
-        return DefuncExpr(cast(str, name.value), params, body)
+            body.append(self.__parse_expr())
+
+        raise SyntaxError("Функция не закрыта")
 
     def __parse_while(self, _) -> WhileExpr:
         """Разбирает условие и тело цикла while
