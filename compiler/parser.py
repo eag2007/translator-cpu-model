@@ -572,7 +572,10 @@ class Parser:
         init = self.__parse_expr()
         step = IdentifierExpr(variable.name)
 
-        if self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+        if (
+            self.position < self.len_tokens
+            and self.tokens[self.position].type != TokenType.RBRACKET
+        ):
             step = self.__parse_expr()
 
         is_closing = self.__get_token()
@@ -590,7 +593,10 @@ class Parser:
         condition = self.__parse_expr()
         result = None
 
-        if self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+        if (
+            self.position < self.len_tokens
+            and self.tokens[self.position].type != TokenType.RBRACKET
+        ):
             result = self.__parse_expr()
 
         is_closing = self.__get_token()
@@ -599,7 +605,10 @@ class Parser:
 
         body: list[Expr] = []
 
-        while self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+        while (
+            self.position < self.len_tokens
+            and self.tokens[self.position].type != TokenType.RBRACKET
+        ):
             body.append(self.__parse_expr())
 
         if self.position >= self.len_tokens:
@@ -619,7 +628,10 @@ class Parser:
         count = self.__parse_expr()
         body: list[Expr] = []
 
-        while self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+        while (
+            self.position < self.len_tokens
+            and self.tokens[self.position].type != TokenType.RBRACKET
+        ):
             body.append(self.__parse_expr())
 
         if self.position >= self.len_tokens:

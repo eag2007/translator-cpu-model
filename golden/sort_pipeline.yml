@@ -1,25 +1,26 @@
 in_source: |-
   (set numbers (array 64))
   (set count 0)
-  (set number (input))
   
   # Считываем числа до нулевого терминатора.
-  (while (!= number 0)
+  (do
+      ((number (input) (input)))
+      ((== number 0))
       (if (< count 64)
           (progn
               (aset numbers count number)
               (set count (+ count 1))
           )
       )
-      (set number (input))
   )
   
   # Сортировка пузырьком.
-  (set i 0)
-  (while (< i count)
-      (set j 0)
-  
-      (while (< (+ j 1) (- count i))
+  (do
+      ((i 0 (+ i 1)))
+      ((>= i count))
+      (do
+          ((j 0 (+ j 1)))
+          ((>= (+ j 1) (- count i)))
           (set left (aget numbers j))
           (set right (aget numbers (+ j 1)))
   
@@ -29,18 +30,14 @@ in_source: |-
                   (aset numbers (+ j 1) left)
               )
           )
-  
-          (set j (+ j 1))
       )
-  
-      (set i (+ i 1))
   )
   
   # print_smart системная функция в compiler/system.lisp.
-  (set i 0)
-  (while (< i count)
+  (do
+      ((i 0 (+ i 1)))
+      ((>= i count))
       (print_smart (aget numbers i))
-      (set i (+ i 1))
   )
 in_schedule: |-
   [
@@ -52,7 +49,7 @@ in_schedule: |-
   ]
 in_pipeline: true
 out_stdout: |
-  Количество тактов: 8591
+  Количество тактов: 8619
   [49, 10, 50, 10, 53, 10, 57, 10]
   1
   2
@@ -60,7 +57,7 @@ out_stdout: |
   9
 out_stderr: ''
 out_result: |
-  Количество тактов: 8591
+  Количество тактов: 8619
   [49, 10, 50, 10, 53, 10, 57, 10]
   1
   2
@@ -477,10 +474,10 @@ out_asm: |-
       STORE    numbers
       LOADI    0
       STORE    count
-  in_nbr_wait_42:
+  in_nbr_wait_45:
       LOAD     system_in_ready
       CMPI     0
-      BEQ      in_nbr_wait_42
+      BEQ      in_nbr_wait_45
       DI
       LOAD     system_in_buffer
       PUSH
@@ -489,37 +486,41 @@ out_asm: |-
       POP
       EI
       STORE    number
-  loop_43:
+  do_check_42:
       LOAD     number
       PUSH
       LOADI    0
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BEQ      not_equal_false_46
-      JUMP     not_equal_true_45
-  not_equal_false_46:
-      LOADI    0
-      JUMP     end_47
-  not_equal_true_45:
+      BEQ      equal_true_46
+      JUMP     equal_false_47
+  equal_true_46:
       LOADI    1
-  end_47:
+      JUMP     end_48
+  equal_false_47:
+      LOADI    0
+      JUMP     end_48
+  end_48:
       CMPI     0
-      BEQ      end_44
+      BEQ      do_loop_43
+      LOADI    0
+      JUMP     do_end_44
+  do_loop_43:
       LOAD     count
       PUSH
       LOADI    64
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BGE      right_false_50
+      BGE      right_false_51
       LOADI    1
-      JUMP     end_51
-  right_false_50:
+      JUMP     end_52
+  right_false_51:
       LOADI    0
-  end_51:
+  end_52:
       CMPI     0
-      BEQ      if_false_48
+      BEQ      if_false_49
       LOAD     numbers
       PUSH
       LOAD     count
@@ -541,13 +542,13 @@ out_asm: |-
       POP
       ADD      $tmp$
       STORE    count
-      JUMP     end_49
-  if_false_48:
-  end_49:
-  in_nbr_wait_52:
+      JUMP     end_50
+  if_false_49:
+  end_50:
+  in_nbr_wait_53:
       LOAD     system_in_ready
       CMPI     0
-      BEQ      in_nbr_wait_52
+      BEQ      in_nbr_wait_53
       DI
       LOAD     system_in_buffer
       PUSH
@@ -556,28 +557,31 @@ out_asm: |-
       POP
       EI
       STORE    number
-      JUMP     loop_43
-  end_44:
+      JUMP     do_check_42
+  do_end_44:
       LOADI    0
       STORE    i
-  loop_53:
+  do_check_54:
       LOAD     i
       PUSH
       LOAD     count
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BGE      right_false_55
-      LOADI    1
-      JUMP     end_56
-  right_false_55:
+      BGE      lefteq_true_57
       LOADI    0
-  end_56:
+      JUMP     end_58
+  lefteq_true_57:
+      LOADI    1
+  end_58:
       CMPI     0
-      BEQ      end_54
+      BEQ      do_loop_55
+      LOADI    0
+      JUMP     do_end_56
+  do_loop_55:
       LOADI    0
       STORE    j
-  loop_57:
+  do_check_59:
       LOAD     j
       PUSH
       LOADI    1
@@ -594,14 +598,17 @@ out_asm: |-
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BGE      right_false_59
-      LOADI    1
-      JUMP     end_60
-  right_false_59:
+      BGE      lefteq_true_62
       LOADI    0
-  end_60:
+      JUMP     end_63
+  lefteq_true_62:
+      LOADI    1
+  end_63:
       CMPI     0
-      BEQ      end_58
+      BEQ      do_loop_60
+      LOADI    0
+      JUMP     do_end_61
+  do_loop_60:
       LOAD     numbers
       PUSH
       LOAD     j
@@ -633,16 +640,16 @@ out_asm: |-
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BEQ      left_false_64
-      BGE      left_true_63
-  left_false_64:
+      BEQ      left_false_67
+      BGE      left_true_66
+  left_false_67:
       LOADI    0
-      JUMP     end_65
-  left_true_63:
+      JUMP     end_68
+  left_true_66:
       LOADI    1
-  end_65:
+  end_68:
       CMPI     0
-      BEQ      if_false_61
+      BEQ      if_false_64
       LOAD     numbers
       PUSH
       LOAD     j
@@ -676,9 +683,9 @@ out_asm: |-
       STORE    $tmp_address$
       LOAD     $tmp$
       STORE_IND $tmp_address$
-      JUMP     end_62
-  if_false_61:
-  end_62:
+      JUMP     end_65
+  if_false_64:
+  end_65:
       LOAD     j
       PUSH
       LOADI    1
@@ -686,8 +693,8 @@ out_asm: |-
       POP
       ADD      $tmp$
       STORE    j
-      JUMP     loop_57
-  end_58:
+      JUMP     do_check_59
+  do_end_61:
       LOAD     i
       PUSH
       LOADI    1
@@ -695,25 +702,28 @@ out_asm: |-
       POP
       ADD      $tmp$
       STORE    i
-      JUMP     loop_53
-  end_54:
+      JUMP     do_check_54
+  do_end_56:
       LOADI    0
       STORE    i
-  loop_66:
+  do_check_69:
       LOAD     i
       PUSH
       LOAD     count
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BGE      right_false_68
-      LOADI    1
-      JUMP     end_69
-  right_false_68:
+      BGE      lefteq_true_72
       LOADI    0
-  end_69:
+      JUMP     end_73
+  lefteq_true_72:
+      LOADI    1
+  end_73:
       CMPI     0
-      BEQ      end_67
+      BEQ      do_loop_70
+      LOADI    0
+      JUMP     do_end_71
+  do_loop_70:
       LOAD     numbers
       PUSH
       LOAD     i
@@ -735,11 +745,11 @@ out_asm: |-
       POP
       ADD      $tmp$
       STORE    i
-      JUMP     loop_66
-  end_67:
+      JUMP     do_check_69
+  do_end_71:
       HALT
 out_binary: !!binary |
-  AAACCR8AAAACAAAABgAADAIAAAAGAAAQHgAAABUAAHgBAAAwHAAAAAEAADQcAAAAAgAAAB8AAAAC
+  AAACEh8AAAACAAAABgAADAIAAAAGAAAQHgAAABUAAHgBAAAwHAAAAAEAADQcAAAAAgAAAB8AAAAC
   AAAAHAAAAAIAAAAOAAAEBgAAMB0AAAAJAAAwBgAAMAQAADAGAAAMAgAAAQYAABAdAAAABgAANB0A
   AAAGAAAwGgAAABUAAjwCAAAAHAAAAAUAAAgcAAAAAgAAAAYAADAdAAAAEwAAMBcAAKgCAAABFQAA
   rAIAAAAUAAAAFgAA3AIAAC0GAAAEAgAAABwAAAAFAAAMBgAAMB0AAAALAAAwCAAACBUAANwCAAAB
@@ -760,30 +770,30 @@ out_binary: !!binary |
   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
-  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
+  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
+  ACAcAAAAAgAAAQYAADAdAAAACQAAMAYAACAVAAWsAgAAAAYAACABAAAgHAAAAAEAABgGAAAwHQAA
+  ABMAADAXAAfYAgAAABUAB9wCAAABFAAAABYAB+wCAAAAFQAIRAEAABQcAAAAAQAAIA4AAAQGAAAw
+  HQAAAAkAADAGAAAwBAAAMBwAAAAYAAB8BgAAMB0AAAABAAAwAQAAIBwAAAACAAABBgAAMB0AAAAJ
+  AAAwBgAAIBUAB7QbAAAAAAAATAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-  AAA=
+  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
 out_hex: |-
-  [instructions: 521 words]
+  [instructions: 530 words]
   0x0000   -   1F000000   -   di
   0x0004   -   02000000   -   loadi       #0
   0x0008   -   0600000C   -   store       0x000C
@@ -1091,220 +1101,229 @@ out_hex: |-
   0x04C0   -   13000030   -   cmp         0x0030
   0x04C4   -   160004CC   -   beq         0x04CC
   0x04C8   -   150004D4   -   jump        0x04D4
-  0x04CC   -   02000000   -   loadi       #0
-  0x04D0   -   150004D8   -   jump        0x04D8
-  0x04D4   -   02000001   -   loadi       #1
-  0x04D8   -   14000000   -   cmpi        #0
-  0x04DC   -   16000598   -   beq         0x0598
-  0x04E0   -   01000018   -   load        0x0018
-  0x04E4   -   1C000000   -   push
-  0x04E8   -   02000040   -   loadi       #64
-  0x04EC   -   06000030   -   store       0x0030
-  0x04F0   -   1D000000   -   pop
-  0x04F4   -   13000030   -   cmp         0x0030
-  0x04F8   -   17000504   -   bge         0x0504
-  0x04FC   -   02000001   -   loadi       #1
-  0x0500   -   15000508   -   jump        0x0508
-  0x0504   -   02000000   -   loadi       #0
-  0x0508   -   14000000   -   cmpi        #0
-  0x050C   -   16000568   -   beq         0x0568
-  0x0510   -   01000014   -   load        0x0014
-  0x0514   -   1C000000   -   push
-  0x0518   -   01000018   -   load        0x0018
-  0x051C   -   0E000004   -   muli        #4
-  0x0520   -   06000030   -   store       0x0030
-  0x0524   -   1D000000   -   pop
-  0x0528   -   09000030   -   add         0x0030
-  0x052C   -   1C000000   -   push
-  0x0530   -   0100001C   -   load        0x001C
-  0x0534   -   06000030   -   store       0x0030
-  0x0538   -   1D000000   -   pop
-  0x053C   -   06000034   -   store       0x0034
-  0x0540   -   01000030   -   load        0x0030
-  0x0544   -   07000034   -   store_ind   0x0034
-  0x0548   -   01000018   -   load        0x0018
-  0x054C   -   1C000000   -   push
-  0x0550   -   02000001   -   loadi       #1
-  0x0554   -   06000030   -   store       0x0030
-  0x0558   -   1D000000   -   pop
-  0x055C   -   09000030   -   add         0x0030
-  0x0560   -   06000018   -   store       0x0018
-  0x0564   -   15000568   -   jump        0x0568
-  0x0568   -   01000010   -   load        0x0010
-  0x056C   -   14000000   -   cmpi        #0
-  0x0570   -   16000568   -   beq         0x0568
-  0x0574   -   1F000000   -   di
-  0x0578   -   0100000C   -   load        0x000C
-  0x057C   -   1C000000   -   push
-  0x0580   -   02000000   -   loadi       #0
-  0x0584   -   06000010   -   store       0x0010
-  0x0588   -   1D000000   -   pop
-  0x058C   -   1E000000   -   ei
-  0x0590   -   0600001C   -   store       0x001C
-  0x0594   -   150004AC   -   jump        0x04AC
-  0x0598   -   02000000   -   loadi       #0
-  0x059C   -   06000020   -   store       0x0020
-  0x05A0   -   01000020   -   load        0x0020
-  0x05A4   -   1C000000   -   push
-  0x05A8   -   01000018   -   load        0x0018
-  0x05AC   -   06000030   -   store       0x0030
-  0x05B0   -   1D000000   -   pop
-  0x05B4   -   13000030   -   cmp         0x0030
-  0x05B8   -   170005C4   -   bge         0x05C4
-  0x05BC   -   02000001   -   loadi       #1
-  0x05C0   -   150005C8   -   jump        0x05C8
-  0x05C4   -   02000000   -   loadi       #0
-  0x05C8   -   14000000   -   cmpi        #0
-  0x05CC   -   16000790   -   beq         0x0790
-  0x05D0   -   02000000   -   loadi       #0
-  0x05D4   -   06000024   -   store       0x0024
-  0x05D8   -   01000024   -   load        0x0024
-  0x05DC   -   1C000000   -   push
-  0x05E0   -   02000001   -   loadi       #1
-  0x05E4   -   06000030   -   store       0x0030
-  0x05E8   -   1D000000   -   pop
-  0x05EC   -   09000030   -   add         0x0030
+  0x04CC   -   02000001   -   loadi       #1
+  0x04D0   -   150004DC   -   jump        0x04DC
+  0x04D4   -   02000000   -   loadi       #0
+  0x04D8   -   150004DC   -   jump        0x04DC
+  0x04DC   -   14000000   -   cmpi        #0
+  0x04E0   -   160004EC   -   beq         0x04EC
+  0x04E4   -   02000000   -   loadi       #0
+  0x04E8   -   150005A4   -   jump        0x05A4
+  0x04EC   -   01000018   -   load        0x0018
+  0x04F0   -   1C000000   -   push
+  0x04F4   -   02000040   -   loadi       #64
+  0x04F8   -   06000030   -   store       0x0030
+  0x04FC   -   1D000000   -   pop
+  0x0500   -   13000030   -   cmp         0x0030
+  0x0504   -   17000510   -   bge         0x0510
+  0x0508   -   02000001   -   loadi       #1
+  0x050C   -   15000514   -   jump        0x0514
+  0x0510   -   02000000   -   loadi       #0
+  0x0514   -   14000000   -   cmpi        #0
+  0x0518   -   16000574   -   beq         0x0574
+  0x051C   -   01000014   -   load        0x0014
+  0x0520   -   1C000000   -   push
+  0x0524   -   01000018   -   load        0x0018
+  0x0528   -   0E000004   -   muli        #4
+  0x052C   -   06000030   -   store       0x0030
+  0x0530   -   1D000000   -   pop
+  0x0534   -   09000030   -   add         0x0030
+  0x0538   -   1C000000   -   push
+  0x053C   -   0100001C   -   load        0x001C
+  0x0540   -   06000030   -   store       0x0030
+  0x0544   -   1D000000   -   pop
+  0x0548   -   06000034   -   store       0x0034
+  0x054C   -   01000030   -   load        0x0030
+  0x0550   -   07000034   -   store_ind   0x0034
+  0x0554   -   01000018   -   load        0x0018
+  0x0558   -   1C000000   -   push
+  0x055C   -   02000001   -   loadi       #1
+  0x0560   -   06000030   -   store       0x0030
+  0x0564   -   1D000000   -   pop
+  0x0568   -   09000030   -   add         0x0030
+  0x056C   -   06000018   -   store       0x0018
+  0x0570   -   15000574   -   jump        0x0574
+  0x0574   -   01000010   -   load        0x0010
+  0x0578   -   14000000   -   cmpi        #0
+  0x057C   -   16000574   -   beq         0x0574
+  0x0580   -   1F000000   -   di
+  0x0584   -   0100000C   -   load        0x000C
+  0x0588   -   1C000000   -   push
+  0x058C   -   02000000   -   loadi       #0
+  0x0590   -   06000010   -   store       0x0010
+  0x0594   -   1D000000   -   pop
+  0x0598   -   1E000000   -   ei
+  0x059C   -   0600001C   -   store       0x001C
+  0x05A0   -   150004AC   -   jump        0x04AC
+  0x05A4   -   02000000   -   loadi       #0
+  0x05A8   -   06000020   -   store       0x0020
+  0x05AC   -   01000020   -   load        0x0020
+  0x05B0   -   1C000000   -   push
+  0x05B4   -   01000018   -   load        0x0018
+  0x05B8   -   06000030   -   store       0x0030
+  0x05BC   -   1D000000   -   pop
+  0x05C0   -   13000030   -   cmp         0x0030
+  0x05C4   -   170005D0   -   bge         0x05D0
+  0x05C8   -   02000000   -   loadi       #0
+  0x05CC   -   150005D4   -   jump        0x05D4
+  0x05D0   -   02000001   -   loadi       #1
+  0x05D4   -   14000000   -   cmpi        #0
+  0x05D8   -   160005E4   -   beq         0x05E4
+  0x05DC   -   02000000   -   loadi       #0
+  0x05E0   -   150007AC   -   jump        0x07AC
+  0x05E4   -   02000000   -   loadi       #0
+  0x05E8   -   06000024   -   store       0x0024
+  0x05EC   -   01000024   -   load        0x0024
   0x05F0   -   1C000000   -   push
-  0x05F4   -   01000018   -   load        0x0018
-  0x05F8   -   1C000000   -   push
-  0x05FC   -   01000020   -   load        0x0020
-  0x0600   -   06000030   -   store       0x0030
-  0x0604   -   1D000000   -   pop
-  0x0608   -   0B000030   -   sub         0x0030
-  0x060C   -   06000030   -   store       0x0030
-  0x0610   -   1D000000   -   pop
-  0x0614   -   13000030   -   cmp         0x0030
-  0x0618   -   17000624   -   bge         0x0624
-  0x061C   -   02000001   -   loadi       #1
-  0x0620   -   15000628   -   jump        0x0628
-  0x0624   -   02000000   -   loadi       #0
-  0x0628   -   14000000   -   cmpi        #0
-  0x062C   -   16000770   -   beq         0x0770
-  0x0630   -   01000014   -   load        0x0014
-  0x0634   -   1C000000   -   push
-  0x0638   -   01000024   -   load        0x0024
-  0x063C   -   0E000004   -   muli        #4
-  0x0640   -   06000030   -   store       0x0030
-  0x0644   -   1D000000   -   pop
-  0x0648   -   09000030   -   add         0x0030
-  0x064C   -   06000030   -   store       0x0030
-  0x0650   -   04000030   -   load_ind    0x0030
-  0x0654   -   06000028   -   store       0x0028
-  0x0658   -   01000014   -   load        0x0014
-  0x065C   -   1C000000   -   push
-  0x0660   -   01000024   -   load        0x0024
-  0x0664   -   1C000000   -   push
-  0x0668   -   02000001   -   loadi       #1
-  0x066C   -   06000030   -   store       0x0030
-  0x0670   -   1D000000   -   pop
-  0x0674   -   09000030   -   add         0x0030
-  0x0678   -   0E000004   -   muli        #4
-  0x067C   -   06000030   -   store       0x0030
-  0x0680   -   1D000000   -   pop
-  0x0684   -   09000030   -   add         0x0030
+  0x05F4   -   02000001   -   loadi       #1
+  0x05F8   -   06000030   -   store       0x0030
+  0x05FC   -   1D000000   -   pop
+  0x0600   -   09000030   -   add         0x0030
+  0x0604   -   1C000000   -   push
+  0x0608   -   01000018   -   load        0x0018
+  0x060C   -   1C000000   -   push
+  0x0610   -   01000020   -   load        0x0020
+  0x0614   -   06000030   -   store       0x0030
+  0x0618   -   1D000000   -   pop
+  0x061C   -   0B000030   -   sub         0x0030
+  0x0620   -   06000030   -   store       0x0030
+  0x0624   -   1D000000   -   pop
+  0x0628   -   13000030   -   cmp         0x0030
+  0x062C   -   17000638   -   bge         0x0638
+  0x0630   -   02000000   -   loadi       #0
+  0x0634   -   1500063C   -   jump        0x063C
+  0x0638   -   02000001   -   loadi       #1
+  0x063C   -   14000000   -   cmpi        #0
+  0x0640   -   1600064C   -   beq         0x064C
+  0x0644   -   02000000   -   loadi       #0
+  0x0648   -   1500078C   -   jump        0x078C
+  0x064C   -   01000014   -   load        0x0014
+  0x0650   -   1C000000   -   push
+  0x0654   -   01000024   -   load        0x0024
+  0x0658   -   0E000004   -   muli        #4
+  0x065C   -   06000030   -   store       0x0030
+  0x0660   -   1D000000   -   pop
+  0x0664   -   09000030   -   add         0x0030
+  0x0668   -   06000030   -   store       0x0030
+  0x066C   -   04000030   -   load_ind    0x0030
+  0x0670   -   06000028   -   store       0x0028
+  0x0674   -   01000014   -   load        0x0014
+  0x0678   -   1C000000   -   push
+  0x067C   -   01000024   -   load        0x0024
+  0x0680   -   1C000000   -   push
+  0x0684   -   02000001   -   loadi       #1
   0x0688   -   06000030   -   store       0x0030
-  0x068C   -   04000030   -   load_ind    0x0030
-  0x0690   -   0600002C   -   store       0x002C
-  0x0694   -   01000028   -   load        0x0028
-  0x0698   -   1C000000   -   push
-  0x069C   -   0100002C   -   load        0x002C
-  0x06A0   -   06000030   -   store       0x0030
-  0x06A4   -   1D000000   -   pop
-  0x06A8   -   13000030   -   cmp         0x0030
-  0x06AC   -   160006B4   -   beq         0x06B4
-  0x06B0   -   170006BC   -   bge         0x06BC
-  0x06B4   -   02000000   -   loadi       #0
-  0x06B8   -   150006C0   -   jump        0x06C0
-  0x06BC   -   02000001   -   loadi       #1
-  0x06C0   -   14000000   -   cmpi        #0
-  0x06C4   -   16000750   -   beq         0x0750
-  0x06C8   -   01000014   -   load        0x0014
-  0x06CC   -   1C000000   -   push
-  0x06D0   -   01000024   -   load        0x0024
-  0x06D4   -   0E000004   -   muli        #4
-  0x06D8   -   06000030   -   store       0x0030
-  0x06DC   -   1D000000   -   pop
-  0x06E0   -   09000030   -   add         0x0030
-  0x06E4   -   1C000000   -   push
-  0x06E8   -   0100002C   -   load        0x002C
-  0x06EC   -   06000030   -   store       0x0030
-  0x06F0   -   1D000000   -   pop
-  0x06F4   -   06000034   -   store       0x0034
-  0x06F8   -   01000030   -   load        0x0030
-  0x06FC   -   07000034   -   store_ind   0x0034
-  0x0700   -   01000014   -   load        0x0014
-  0x0704   -   1C000000   -   push
-  0x0708   -   01000024   -   load        0x0024
-  0x070C   -   1C000000   -   push
-  0x0710   -   02000001   -   loadi       #1
-  0x0714   -   06000030   -   store       0x0030
-  0x0718   -   1D000000   -   pop
-  0x071C   -   09000030   -   add         0x0030
-  0x0720   -   0E000004   -   muli        #4
-  0x0724   -   06000030   -   store       0x0030
-  0x0728   -   1D000000   -   pop
-  0x072C   -   09000030   -   add         0x0030
-  0x0730   -   1C000000   -   push
-  0x0734   -   01000028   -   load        0x0028
-  0x0738   -   06000030   -   store       0x0030
-  0x073C   -   1D000000   -   pop
-  0x0740   -   06000034   -   store       0x0034
-  0x0744   -   01000030   -   load        0x0030
-  0x0748   -   07000034   -   store_ind   0x0034
-  0x074C   -   15000750   -   jump        0x0750
-  0x0750   -   01000024   -   load        0x0024
-  0x0754   -   1C000000   -   push
-  0x0758   -   02000001   -   loadi       #1
-  0x075C   -   06000030   -   store       0x0030
-  0x0760   -   1D000000   -   pop
-  0x0764   -   09000030   -   add         0x0030
-  0x0768   -   06000024   -   store       0x0024
-  0x076C   -   150005D8   -   jump        0x05D8
-  0x0770   -   01000020   -   load        0x0020
-  0x0774   -   1C000000   -   push
-  0x0778   -   02000001   -   loadi       #1
-  0x077C   -   06000030   -   store       0x0030
-  0x0780   -   1D000000   -   pop
-  0x0784   -   09000030   -   add         0x0030
-  0x0788   -   06000020   -   store       0x0020
-  0x078C   -   150005A0   -   jump        0x05A0
-  0x0790   -   02000000   -   loadi       #0
-  0x0794   -   06000020   -   store       0x0020
-  0x0798   -   01000020   -   load        0x0020
-  0x079C   -   1C000000   -   push
-  0x07A0   -   01000018   -   load        0x0018
-  0x07A4   -   06000030   -   store       0x0030
-  0x07A8   -   1D000000   -   pop
-  0x07AC   -   13000030   -   cmp         0x0030
-  0x07B0   -   170007BC   -   bge         0x07BC
-  0x07B4   -   02000001   -   loadi       #1
-  0x07B8   -   150007C0   -   jump        0x07C0
-  0x07BC   -   02000000   -   loadi       #0
-  0x07C0   -   14000000   -   cmpi        #0
-  0x07C4   -   16000820   -   beq         0x0820
-  0x07C8   -   01000014   -   load        0x0014
-  0x07CC   -   1C000000   -   push
-  0x07D0   -   01000020   -   load        0x0020
-  0x07D4   -   0E000004   -   muli        #4
-  0x07D8   -   06000030   -   store       0x0030
-  0x07DC   -   1D000000   -   pop
-  0x07E0   -   09000030   -   add         0x0030
-  0x07E4   -   06000030   -   store       0x0030
-  0x07E8   -   04000030   -   load_ind    0x0030
-  0x07EC   -   1C000000   -   push
-  0x07F0   -   1800007C   -   call        0x007C
-  0x07F4   -   06000030   -   store       0x0030
-  0x07F8   -   1D000000   -   pop
-  0x07FC   -   01000030   -   load        0x0030
-  0x0800   -   01000020   -   load        0x0020
-  0x0804   -   1C000000   -   push
-  0x0808   -   02000001   -   loadi       #1
-  0x080C   -   06000030   -   store       0x0030
-  0x0810   -   1D000000   -   pop
-  0x0814   -   09000030   -   add         0x0030
-  0x0818   -   06000020   -   store       0x0020
-  0x081C   -   15000798   -   jump        0x0798
-  0x0820   -   1B000000   -   halt
+  0x068C   -   1D000000   -   pop
+  0x0690   -   09000030   -   add         0x0030
+  0x0694   -   0E000004   -   muli        #4
+  0x0698   -   06000030   -   store       0x0030
+  0x069C   -   1D000000   -   pop
+  0x06A0   -   09000030   -   add         0x0030
+  0x06A4   -   06000030   -   store       0x0030
+  0x06A8   -   04000030   -   load_ind    0x0030
+  0x06AC   -   0600002C   -   store       0x002C
+  0x06B0   -   01000028   -   load        0x0028
+  0x06B4   -   1C000000   -   push
+  0x06B8   -   0100002C   -   load        0x002C
+  0x06BC   -   06000030   -   store       0x0030
+  0x06C0   -   1D000000   -   pop
+  0x06C4   -   13000030   -   cmp         0x0030
+  0x06C8   -   160006D0   -   beq         0x06D0
+  0x06CC   -   170006D8   -   bge         0x06D8
+  0x06D0   -   02000000   -   loadi       #0
+  0x06D4   -   150006DC   -   jump        0x06DC
+  0x06D8   -   02000001   -   loadi       #1
+  0x06DC   -   14000000   -   cmpi        #0
+  0x06E0   -   1600076C   -   beq         0x076C
+  0x06E4   -   01000014   -   load        0x0014
+  0x06E8   -   1C000000   -   push
+  0x06EC   -   01000024   -   load        0x0024
+  0x06F0   -   0E000004   -   muli        #4
+  0x06F4   -   06000030   -   store       0x0030
+  0x06F8   -   1D000000   -   pop
+  0x06FC   -   09000030   -   add         0x0030
+  0x0700   -   1C000000   -   push
+  0x0704   -   0100002C   -   load        0x002C
+  0x0708   -   06000030   -   store       0x0030
+  0x070C   -   1D000000   -   pop
+  0x0710   -   06000034   -   store       0x0034
+  0x0714   -   01000030   -   load        0x0030
+  0x0718   -   07000034   -   store_ind   0x0034
+  0x071C   -   01000014   -   load        0x0014
+  0x0720   -   1C000000   -   push
+  0x0724   -   01000024   -   load        0x0024
+  0x0728   -   1C000000   -   push
+  0x072C   -   02000001   -   loadi       #1
+  0x0730   -   06000030   -   store       0x0030
+  0x0734   -   1D000000   -   pop
+  0x0738   -   09000030   -   add         0x0030
+  0x073C   -   0E000004   -   muli        #4
+  0x0740   -   06000030   -   store       0x0030
+  0x0744   -   1D000000   -   pop
+  0x0748   -   09000030   -   add         0x0030
+  0x074C   -   1C000000   -   push
+  0x0750   -   01000028   -   load        0x0028
+  0x0754   -   06000030   -   store       0x0030
+  0x0758   -   1D000000   -   pop
+  0x075C   -   06000034   -   store       0x0034
+  0x0760   -   01000030   -   load        0x0030
+  0x0764   -   07000034   -   store_ind   0x0034
+  0x0768   -   1500076C   -   jump        0x076C
+  0x076C   -   01000024   -   load        0x0024
+  0x0770   -   1C000000   -   push
+  0x0774   -   02000001   -   loadi       #1
+  0x0778   -   06000030   -   store       0x0030
+  0x077C   -   1D000000   -   pop
+  0x0780   -   09000030   -   add         0x0030
+  0x0784   -   06000024   -   store       0x0024
+  0x0788   -   150005EC   -   jump        0x05EC
+  0x078C   -   01000020   -   load        0x0020
+  0x0790   -   1C000000   -   push
+  0x0794   -   02000001   -   loadi       #1
+  0x0798   -   06000030   -   store       0x0030
+  0x079C   -   1D000000   -   pop
+  0x07A0   -   09000030   -   add         0x0030
+  0x07A4   -   06000020   -   store       0x0020
+  0x07A8   -   150005AC   -   jump        0x05AC
+  0x07AC   -   02000000   -   loadi       #0
+  0x07B0   -   06000020   -   store       0x0020
+  0x07B4   -   01000020   -   load        0x0020
+  0x07B8   -   1C000000   -   push
+  0x07BC   -   01000018   -   load        0x0018
+  0x07C0   -   06000030   -   store       0x0030
+  0x07C4   -   1D000000   -   pop
+  0x07C8   -   13000030   -   cmp         0x0030
+  0x07CC   -   170007D8   -   bge         0x07D8
+  0x07D0   -   02000000   -   loadi       #0
+  0x07D4   -   150007DC   -   jump        0x07DC
+  0x07D8   -   02000001   -   loadi       #1
+  0x07DC   -   14000000   -   cmpi        #0
+  0x07E0   -   160007EC   -   beq         0x07EC
+  0x07E4   -   02000000   -   loadi       #0
+  0x07E8   -   15000844   -   jump        0x0844
+  0x07EC   -   01000014   -   load        0x0014
+  0x07F0   -   1C000000   -   push
+  0x07F4   -   01000020   -   load        0x0020
+  0x07F8   -   0E000004   -   muli        #4
+  0x07FC   -   06000030   -   store       0x0030
+  0x0800   -   1D000000   -   pop
+  0x0804   -   09000030   -   add         0x0030
+  0x0808   -   06000030   -   store       0x0030
+  0x080C   -   04000030   -   load_ind    0x0030
+  0x0810   -   1C000000   -   push
+  0x0814   -   1800007C   -   call        0x007C
+  0x0818   -   06000030   -   store       0x0030
+  0x081C   -   1D000000   -   pop
+  0x0820   -   01000030   -   load        0x0030
+  0x0824   -   01000020   -   load        0x0020
+  0x0828   -   1C000000   -   push
+  0x082C   -   02000001   -   loadi       #1
+  0x0830   -   06000030   -   store       0x0030
+  0x0834   -   1D000000   -   pop
+  0x0838   -   09000030   -   add         0x0030
+  0x083C   -   06000020   -   store       0x0020
+  0x0840   -   150007B4   -   jump        0x07B4
+  0x0844   -   1B000000   -   halt
   
   [data: 76 words]
   0x0008   -   0000001C   -   $func_irq_input

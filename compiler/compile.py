@@ -951,7 +951,9 @@ class Compile:
             return
 
         if isinstance(expression, DoExpr):
-            self.__select_identifiers(SetExpr(expression.variable, expression.init), is_global)
+            self.__select_identifiers(
+                SetExpr(expression.variable, expression.init), is_global
+            )
             self.__select_identifiers(expression.step, is_global)
             self.__select_identifiers(expression.condition, is_global)
 

@@ -65,17 +65,17 @@
                     (set spaces (- width length))
 
                     (if (== left 0)
-                        (repeat spaces (
+                        (repeat spaces
                             (print_char 32)
-                        ))
+                        )
                     )
 
                     (print_smart_inline number)
 
                     (if (== left 1)
-                        (repeat spaces (
+                        (repeat spaces
                             (print_char 32)
-                        ))
+                        )
                     )
 
                     (set i (+ j 1))

@@ -1,9 +1,15 @@
 in_source: |-
-  (set symbol (input))
+  # (set symbol (input))
   
-  (while (!= symbol 0)
+  # (while (!= symbol 0)
+  #    (print_char symbol)
+  #    (set symbol (input))
+  # )
+  
+  (do
+      ((symbol (input) (input)))
+      ((== symbol 0))
       (print_char symbol)
-      (set symbol (input))
   )
 in_schedule: |-
   [
@@ -16,12 +22,12 @@ in_schedule: |-
   ]
 in_pipeline: true
 out_stdout: |-
-  Количество тактов: 3122
+  Количество тактов: 3125
   [72, 101, 108, 108, 111]
   Hello
 out_stderr: ''
 out_result: |-
-  Количество тактов: 3122
+  Количество тактов: 3125
   [72, 101, 108, 108, 111]
   Hello
 out_asm: |-
@@ -360,10 +366,10 @@ out_asm: |-
       LOAD     $tmp$
       RET
   end_35:
-  in_nbr_wait_41:
+  in_nbr_wait_44:
       LOAD     system_in_ready
       CMPI     0
-      BEQ      in_nbr_wait_41
+      BEQ      in_nbr_wait_44
       DI
       LOAD     system_in_buffer
       PUSH
@@ -372,29 +378,33 @@ out_asm: |-
       POP
       EI
       STORE    symbol
-  loop_42:
+  do_check_41:
       LOAD     symbol
       PUSH
       LOADI    0
       STORE    $tmp$
       POP
       CMP      $tmp$
-      BEQ      not_equal_false_45
-      JUMP     not_equal_true_44
-  not_equal_false_45:
-      LOADI    0
-      JUMP     end_46
-  not_equal_true_44:
+      BEQ      equal_true_45
+      JUMP     equal_false_46
+  equal_true_45:
       LOADI    1
-  end_46:
+      JUMP     end_47
+  equal_false_46:
+      LOADI    0
+      JUMP     end_47
+  end_47:
       CMPI     0
-      BEQ      end_43
+      BEQ      do_loop_42
+      LOADI    0
+      JUMP     do_end_43
+  do_loop_42:
       LOAD     symbol
       STORE    4
-  in_nbr_wait_47:
+  in_nbr_wait_48:
       LOAD     system_in_ready
       CMPI     0
-      BEQ      in_nbr_wait_47
+      BEQ      in_nbr_wait_48
       DI
       LOAD     system_in_buffer
       PUSH
@@ -403,11 +413,11 @@ out_asm: |-
       POP
       EI
       STORE    symbol
-      JUMP     loop_42
-  end_43:
+      JUMP     do_check_41
+  do_end_43:
       HALT
 out_binary: !!binary |
-  AAABQx8AAAACAAAABgAADAIAAAAGAAAQHgAAABUAAHgBAAAYHAAAAAEAABwcAAAAAgAAAB8AAAAC
+  AAABRh8AAAACAAAABgAADAIAAAAGAAAQHgAAABUAAHgBAAAYHAAAAAEAABwcAAAAAgAAAB8AAAAC
   AAAAHAAAAAIAAAAOAAAEBgAAGB0AAAAJAAAYBgAAGAQAABgGAAAMAgAAAQYAABAdAAAABgAAHB0A
   AAAGAAAYGgAAABUAAjwCAAAAHAAAAAUAAAgcAAAAAgAAAAYAABgdAAAAEwAAGBcAAKgCAAABFQAA
   rAIAAAAUAAAAFgAA3AIAAC0GAAAEAgAAABwAAAAFAAAMBgAAGB0AAAALAAAYCAAACBUAANwCAAAB
@@ -428,11 +438,11 @@ out_binary: !!binary |
   AAAJAAAYBgAAGAQAABgcAAAAAgAAAAYAABgdAAAAEwAAGBYABCgVAAQwAgAAABUABDQCAAABFAAA
   ABYABFwFAAAAHAAAAAIAAAEGAAAYHQAAAAkAABgIAAAAFQAD6AUAAAAGAAAYHQAAAAEAABgZAAAA
   AQAAEBQAAAAWAARwHwAAAAEAAAwcAAAAAgAAAAYAABAdAAAAHgAAAAYAABQBAAAUHAAAAAIAAAAG
-  AAAYHQAAABMAABgWAAS8FQAExAIAAAAVAATIAgAAARQAAAAWAAUIAQAAFAYAAAQBAAAQFAAAABYA
-  BNgfAAAAAQAADBwAAAACAAAABgAAEB0AAAAeAAAABgAAFBUABJwbAAAAAAAABgAAABwAAAAAAAAA
-  AAAAAAAAAAAAAAAAAA==
+  AAAYHQAAABMAABgWAAS8FQAExAIAAAEVAATMAgAAABUABMwUAAAAFgAE3AIAAAAVAAUUAQAAFAYA
+  AAQBAAAQFAAAABYABOQfAAAAAQAADBwAAAACAAAABgAAEB0AAAAeAAAABgAAFBUABJwbAAAAAAAA
+  BgAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAA==
 out_hex: |-
-  [instructions: 323 words]
+  [instructions: 326 words]
   0x0000   -   1F000000   -   di
   0x0004   -   02000000   -   loadi       #0
   0x0008   -   0600000C   -   store       0x000C
@@ -736,26 +746,29 @@ out_hex: |-
   0x04B0   -   13000018   -   cmp         0x0018
   0x04B4   -   160004BC   -   beq         0x04BC
   0x04B8   -   150004C4   -   jump        0x04C4
-  0x04BC   -   02000000   -   loadi       #0
-  0x04C0   -   150004C8   -   jump        0x04C8
-  0x04C4   -   02000001   -   loadi       #1
-  0x04C8   -   14000000   -   cmpi        #0
-  0x04CC   -   16000508   -   beq         0x0508
-  0x04D0   -   01000014   -   load        0x0014
-  0x04D4   -   06000004   -   store       0x0004
-  0x04D8   -   01000010   -   load        0x0010
-  0x04DC   -   14000000   -   cmpi        #0
-  0x04E0   -   160004D8   -   beq         0x04D8
-  0x04E4   -   1F000000   -   di
-  0x04E8   -   0100000C   -   load        0x000C
-  0x04EC   -   1C000000   -   push
-  0x04F0   -   02000000   -   loadi       #0
-  0x04F4   -   06000010   -   store       0x0010
-  0x04F8   -   1D000000   -   pop
-  0x04FC   -   1E000000   -   ei
-  0x0500   -   06000014   -   store       0x0014
-  0x0504   -   1500049C   -   jump        0x049C
-  0x0508   -   1B000000   -   halt
+  0x04BC   -   02000001   -   loadi       #1
+  0x04C0   -   150004CC   -   jump        0x04CC
+  0x04C4   -   02000000   -   loadi       #0
+  0x04C8   -   150004CC   -   jump        0x04CC
+  0x04CC   -   14000000   -   cmpi        #0
+  0x04D0   -   160004DC   -   beq         0x04DC
+  0x04D4   -   02000000   -   loadi       #0
+  0x04D8   -   15000514   -   jump        0x0514
+  0x04DC   -   01000014   -   load        0x0014
+  0x04E0   -   06000004   -   store       0x0004
+  0x04E4   -   01000010   -   load        0x0010
+  0x04E8   -   14000000   -   cmpi        #0
+  0x04EC   -   160004E4   -   beq         0x04E4
+  0x04F0   -   1F000000   -   di
+  0x04F4   -   0100000C   -   load        0x000C
+  0x04F8   -   1C000000   -   push
+  0x04FC   -   02000000   -   loadi       #0
+  0x0500   -   06000010   -   store       0x0010
+  0x0504   -   1D000000   -   pop
+  0x0508   -   1E000000   -   ei
+  0x050C   -   06000014   -   store       0x0014
+  0x0510   -   1500049C   -   jump        0x049C
+  0x0514   -   1B000000   -   halt
   
   [data: 6 words]
   0x0008   -   0000001C   -   $func_irq_input

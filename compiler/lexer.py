@@ -223,7 +223,7 @@ class Lexer:
                 ):
                     end += 1
 
-                value = self.source[self.position: end]
+                value = self.source[self.position : end]
                 token_type = self.KEYWORDS.get(value, TokenType.IDENTIFIER)
                 self.tokens.append(Token(token_type, value))
                 self.position = end
