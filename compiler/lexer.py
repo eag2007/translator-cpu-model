@@ -18,6 +18,7 @@ class TokenType(Enum):
     IF = auto()
     WHILE = auto()
     REPEAT = auto()
+    DO = auto()
     PROGN = auto()
 
     INPUT = auto()
@@ -85,6 +86,7 @@ class Lexer:
         "if": TokenType.IF,
         "while": TokenType.WHILE,
         "repeat": TokenType.REPEAT,
+        "do": TokenType.DO,
         "progn": TokenType.PROGN,
         "input": TokenType.INPUT,
         "print_string": TokenType.PRINT_STRING,
@@ -221,8 +223,9 @@ class Lexer:
                 ):
                     end += 1
 
-                value = self.source[self.position : end]
-                self.tokens.append(Token(TokenType.IDENTIFIER, value))
+                value = self.source[self.position: end]
+                token_type = self.KEYWORDS.get(value, TokenType.IDENTIFIER)
+                self.tokens.append(Token(token_type, value))
                 self.position = end
 
             elif mask1 == "#":

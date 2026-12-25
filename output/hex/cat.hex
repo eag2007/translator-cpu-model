@@ -1,4 +1,4 @@
-[instructions: 323 words]
+[instructions: 326 words]
 0x0000   -   1F000000   -   di
 0x0004   -   02000000   -   loadi       #0
 0x0008   -   0600000C   -   store       0x000C
@@ -302,26 +302,29 @@
 0x04B0   -   13000018   -   cmp         0x0018
 0x04B4   -   160004BC   -   beq         0x04BC
 0x04B8   -   150004C4   -   jump        0x04C4
-0x04BC   -   02000000   -   loadi       #0
-0x04C0   -   150004C8   -   jump        0x04C8
-0x04C4   -   02000001   -   loadi       #1
-0x04C8   -   14000000   -   cmpi        #0
-0x04CC   -   16000508   -   beq         0x0508
-0x04D0   -   01000014   -   load        0x0014
-0x04D4   -   06000004   -   store       0x0004
-0x04D8   -   01000010   -   load        0x0010
-0x04DC   -   14000000   -   cmpi        #0
-0x04E0   -   160004D8   -   beq         0x04D8
-0x04E4   -   1F000000   -   di
-0x04E8   -   0100000C   -   load        0x000C
-0x04EC   -   1C000000   -   push
-0x04F0   -   02000000   -   loadi       #0
-0x04F4   -   06000010   -   store       0x0010
-0x04F8   -   1D000000   -   pop
-0x04FC   -   1E000000   -   ei
-0x0500   -   06000014   -   store       0x0014
-0x0504   -   1500049C   -   jump        0x049C
-0x0508   -   1B000000   -   halt
+0x04BC   -   02000001   -   loadi       #1
+0x04C0   -   150004CC   -   jump        0x04CC
+0x04C4   -   02000000   -   loadi       #0
+0x04C8   -   150004CC   -   jump        0x04CC
+0x04CC   -   14000000   -   cmpi        #0
+0x04D0   -   160004DC   -   beq         0x04DC
+0x04D4   -   02000000   -   loadi       #0
+0x04D8   -   15000514   -   jump        0x0514
+0x04DC   -   01000014   -   load        0x0014
+0x04E0   -   06000004   -   store       0x0004
+0x04E4   -   01000010   -   load        0x0010
+0x04E8   -   14000000   -   cmpi        #0
+0x04EC   -   160004E4   -   beq         0x04E4
+0x04F0   -   1F000000   -   di
+0x04F4   -   0100000C   -   load        0x000C
+0x04F8   -   1C000000   -   push
+0x04FC   -   02000000   -   loadi       #0
+0x0500   -   06000010   -   store       0x0010
+0x0504   -   1D000000   -   pop
+0x0508   -   1E000000   -   ei
+0x050C   -   06000014   -   store       0x0014
+0x0510   -   1500049C   -   jump        0x049C
+0x0514   -   1B000000   -   halt
 
 [data: 6 words]
 0x0008   -   0000001C   -   $func_irq_input

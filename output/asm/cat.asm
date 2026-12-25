@@ -333,10 +333,10 @@ end_37:
     LOAD     $tmp$
     RET
 end_35:
-in_nbr_wait_41:
+in_nbr_wait_44:
     LOAD     system_in_ready
     CMPI     0
-    BEQ      in_nbr_wait_41
+    BEQ      in_nbr_wait_44
     DI
     LOAD     system_in_buffer
     PUSH
@@ -345,29 +345,33 @@ in_nbr_wait_41:
     POP
     EI
     STORE    symbol
-loop_42:
+do_check_41:
     LOAD     symbol
     PUSH
     LOADI    0
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BEQ      not_equal_false_45
-    JUMP     not_equal_true_44
-not_equal_false_45:
-    LOADI    0
-    JUMP     end_46
-not_equal_true_44:
+    BEQ      equal_true_45
+    JUMP     equal_false_46
+equal_true_45:
     LOADI    1
-end_46:
+    JUMP     end_47
+equal_false_46:
+    LOADI    0
+    JUMP     end_47
+end_47:
     CMPI     0
-    BEQ      end_43
+    BEQ      do_loop_42
+    LOADI    0
+    JUMP     do_end_43
+do_loop_42:
     LOAD     symbol
     STORE    4
-in_nbr_wait_47:
+in_nbr_wait_48:
     LOAD     system_in_ready
     CMPI     0
-    BEQ      in_nbr_wait_47
+    BEQ      in_nbr_wait_48
     DI
     LOAD     system_in_buffer
     PUSH
@@ -376,6 +380,6 @@ in_nbr_wait_47:
     POP
     EI
     STORE    symbol
-    JUMP     loop_42
-end_43:
+    JUMP     do_check_41
+do_end_43:
     HALT

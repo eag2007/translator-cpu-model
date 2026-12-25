@@ -1,4 +1,4 @@
-[instructions: 388 words]
+[instructions: 390 words]
 0x0000   -   1F000000   -   di
 0x0004   -   02000000   -   loadi       #0
 0x0008   -   0600000C   -   store       0x000C
@@ -310,7 +310,7 @@
 0x04D0   -   160004E0   -   beq         0x04E0
 0x04D4   -   02FFFFFF   -   loadi       #-1
 0x04D8   -   06000018   -   store       0x0018
-0x04DC   -   150005F4   -   jump        0x05F4
+0x04DC   -   150005FC   -   jump        0x05FC
 0x04E0   -   01000014   -   load        0x0014
 0x04E4   -   1C000000   -   push
 0x04E8   -   02000001   -   loadi       #1
@@ -327,7 +327,7 @@
 0x0514   -   16000524   -   beq         0x0524
 0x0518   -   02000000   -   loadi       #0
 0x051C   -   06000018   -   store       0x0018
-0x0520   -   150005F4   -   jump        0x05F4
+0x0520   -   150005FC   -   jump        0x05FC
 0x0524   -   02000002   -   loadi       #2
 0x0528   -   0600001C   -   store       0x001C
 0x052C   -   0100001C   -   load        0x001C
@@ -343,50 +343,52 @@
 0x0554   -   13000020   -   cmp         0x0020
 0x0558   -   16000560   -   beq         0x0560
 0x055C   -   17000568   -   bge         0x0568
-0x0560   -   02000001   -   loadi       #1
+0x0560   -   02000000   -   loadi       #0
 0x0564   -   1500056C   -   jump        0x056C
-0x0568   -   02000000   -   loadi       #0
+0x0568   -   02000001   -   loadi       #1
 0x056C   -   14000000   -   cmpi        #0
-0x0570   -   160005F4   -   beq         0x05F4
-0x0574   -   01000014   -   load        0x0014
-0x0578   -   1C000000   -   push
-0x057C   -   0100001C   -   load        0x001C
-0x0580   -   06000020   -   store       0x0020
-0x0584   -   1D000000   -   pop
-0x0588   -   11000020   -   mod         0x0020
-0x058C   -   1C000000   -   push
-0x0590   -   02000000   -   loadi       #0
-0x0594   -   06000020   -   store       0x0020
-0x0598   -   1D000000   -   pop
-0x059C   -   13000020   -   cmp         0x0020
-0x05A0   -   160005A8   -   beq         0x05A8
-0x05A4   -   150005B0   -   jump        0x05B0
-0x05A8   -   02000001   -   loadi       #1
+0x0570   -   1600057C   -   beq         0x057C
+0x0574   -   02000000   -   loadi       #0
+0x0578   -   150005FC   -   jump        0x05FC
+0x057C   -   01000014   -   load        0x0014
+0x0580   -   1C000000   -   push
+0x0584   -   0100001C   -   load        0x001C
+0x0588   -   06000020   -   store       0x0020
+0x058C   -   1D000000   -   pop
+0x0590   -   11000020   -   mod         0x0020
+0x0594   -   1C000000   -   push
+0x0598   -   02000000   -   loadi       #0
+0x059C   -   06000020   -   store       0x0020
+0x05A0   -   1D000000   -   pop
+0x05A4   -   13000020   -   cmp         0x0020
+0x05A8   -   160005B0   -   beq         0x05B0
 0x05AC   -   150005B8   -   jump        0x05B8
-0x05B0   -   02000000   -   loadi       #0
-0x05B4   -   150005B8   -   jump        0x05B8
-0x05B8   -   14000000   -   cmpi        #0
-0x05BC   -   160005D4   -   beq         0x05D4
-0x05C0   -   02000000   -   loadi       #0
-0x05C4   -   06000018   -   store       0x0018
-0x05C8   -   01000014   -   load        0x0014
-0x05CC   -   0600001C   -   store       0x001C
-0x05D0   -   150005F0   -   jump        0x05F0
-0x05D4   -   0100001C   -   load        0x001C
-0x05D8   -   1C000000   -   push
-0x05DC   -   02000001   -   loadi       #1
-0x05E0   -   06000020   -   store       0x0020
-0x05E4   -   1D000000   -   pop
-0x05E8   -   09000020   -   add         0x0020
-0x05EC   -   0600001C   -   store       0x001C
-0x05F0   -   1500052C   -   jump        0x052C
-0x05F4   -   01000018   -   load        0x0018
-0x05F8   -   1C000000   -   push
-0x05FC   -   1800007C   -   call        0x007C
-0x0600   -   06000020   -   store       0x0020
-0x0604   -   1D000000   -   pop
-0x0608   -   01000020   -   load        0x0020
-0x060C   -   1B000000   -   halt
+0x05B0   -   02000001   -   loadi       #1
+0x05B4   -   150005C0   -   jump        0x05C0
+0x05B8   -   02000000   -   loadi       #0
+0x05BC   -   150005C0   -   jump        0x05C0
+0x05C0   -   14000000   -   cmpi        #0
+0x05C4   -   160005DC   -   beq         0x05DC
+0x05C8   -   02000000   -   loadi       #0
+0x05CC   -   06000018   -   store       0x0018
+0x05D0   -   01000014   -   load        0x0014
+0x05D4   -   0600001C   -   store       0x001C
+0x05D8   -   150005DC   -   jump        0x05DC
+0x05DC   -   0100001C   -   load        0x001C
+0x05E0   -   1C000000   -   push
+0x05E4   -   02000001   -   loadi       #1
+0x05E8   -   06000020   -   store       0x0020
+0x05EC   -   1D000000   -   pop
+0x05F0   -   09000020   -   add         0x0020
+0x05F4   -   0600001C   -   store       0x001C
+0x05F8   -   1500052C   -   jump        0x052C
+0x05FC   -   01000018   -   load        0x0018
+0x0600   -   1C000000   -   push
+0x0604   -   1800007C   -   call        0x007C
+0x0608   -   06000020   -   store       0x0020
+0x060C   -   1D000000   -   pop
+0x0610   -   01000020   -   load        0x0020
+0x0614   -   1B000000   -   halt
 
 [data: 8 words]
 0x0008   -   0000001C   -   $func_irq_input

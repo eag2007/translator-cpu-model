@@ -106,6 +106,9 @@ class Compile:
             elif expression.operation == "<=":
                 self.__translate_expr_righteq(expression)
 
+        if isinstance(expression, DoExpr):
+            self.__translate_expr_do(expression)
+
         if isinstance(expression, PrognExpr):
             if not expression.body:
                 self.instructions += [("LOADI", "0")]
@@ -466,6 +469,36 @@ class Compile:
         for expr in expression.body:
             self.__translate_expr(expr)
         self.instructions += [("JUMP", label_loop), (label_end + ":",)]
+
+    def __translate_expr_do(self, expression: DoExpr):
+        """Перевод do expression в ассемблер код
+        :param expression:      выражение цикла
+        :return None
+        """
+        label_check = self.__new_label("do_check")
+        label_loop = self.__new_label("do_loop")
+        label_end = self.__new_label("do_end")
+
+        self.__translate_expr(SetExpr(expression.variable, expression.init))
+
+        self.instructions += [(label_check + ":",)]
+
+        self.__translate_expr(expression.condition)
+        self.instructions += [("CMPI", "0"), ("BEQ", label_loop)]
+
+        if expression.result is None:
+            self.instructions += [("LOADI", "0")]
+        else:
+            self.__translate_expr(expression.result)
+
+        self.instructions += [("JUMP", label_end), (label_loop + ":",)]
+
+        for expr in expression.body:
+            self.__translate_expr(expr)
+
+        self.__translate_expr(SetExpr(expression.variable, expression.step))
+
+        self.instructions += [("JUMP", label_check), (label_end + ":",)]
 
     def __translate_expr_string(self, expression: StringExpr):
         """Перевод string expression в ассемблер код
@@ -913,6 +946,18 @@ class Compile:
 
         if isinstance(expression, RepeatExpr):
             self.__select_identifiers(expression.count, is_global)
+            for _expression in expression.body:
+                self.__select_identifiers(_expression, is_global)
+            return
+
+        if isinstance(expression, DoExpr):
+            self.__select_identifiers(SetExpr(expression.variable, expression.init), is_global)
+            self.__select_identifiers(expression.step, is_global)
+            self.__select_identifiers(expression.condition, is_global)
+
+            if expression.result is not None:
+                self.__select_identifiers(expression.result, is_global)
+
             for _expression in expression.body:
                 self.__select_identifiers(_expression, is_global)
             return

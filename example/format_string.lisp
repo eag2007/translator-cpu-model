@@ -17,13 +17,15 @@
         (set length 2)
     )
 
-    (while (>= n 10)
-        (set n (/ n 10))
+    (do
+        ((n n (/ n 10)))
+        ((< n 10))
         (set length (+ length 1))
     )
 
-    (while (<= n -10)
-        (set n (/ n 10))
+    (do
+        ((n n (/ n 10)))
+        ((> n -10))
         (set length (+ length 1))
     )
 
@@ -31,9 +33,10 @@
 )
 
 (set fmt (input [10]))
-(set i 0)
 
-(while (!= (getchar fmt i) 0)
+(do
+    ((i 0))
+    ((== (getchar fmt i) 0))
     (set c (getchar fmt i))
 
     (if (== c 37)
@@ -49,9 +52,10 @@
                 )
             )
 
-            (while (== (is_digit (getchar fmt j)) 1)
+            (do
+                ((j j (+ j 1)))
+                ((!= (is_digit (getchar fmt j)) 1))
                 (set width (+ (* width 10) (- (getchar fmt j) 48)))
-                (set j (+ j 1))
             )
 
             (if (== (getchar fmt j) 100)

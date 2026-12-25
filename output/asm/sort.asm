@@ -408,10 +408,10 @@ end_35:
     STORE    numbers
     LOADI    0
     STORE    count
-in_nbr_wait_42:
+in_nbr_wait_45:
     LOAD     system_in_ready
     CMPI     0
-    BEQ      in_nbr_wait_42
+    BEQ      in_nbr_wait_45
     DI
     LOAD     system_in_buffer
     PUSH
@@ -420,37 +420,41 @@ in_nbr_wait_42:
     POP
     EI
     STORE    number
-loop_43:
+do_check_42:
     LOAD     number
     PUSH
     LOADI    0
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BEQ      not_equal_false_46
-    JUMP     not_equal_true_45
-not_equal_false_46:
-    LOADI    0
-    JUMP     end_47
-not_equal_true_45:
+    BEQ      equal_true_46
+    JUMP     equal_false_47
+equal_true_46:
     LOADI    1
-end_47:
+    JUMP     end_48
+equal_false_47:
+    LOADI    0
+    JUMP     end_48
+end_48:
     CMPI     0
-    BEQ      end_44
+    BEQ      do_loop_43
+    LOADI    0
+    JUMP     do_end_44
+do_loop_43:
     LOAD     count
     PUSH
     LOADI    64
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BGE      right_false_50
+    BGE      right_false_51
     LOADI    1
-    JUMP     end_51
-right_false_50:
+    JUMP     end_52
+right_false_51:
     LOADI    0
-end_51:
+end_52:
     CMPI     0
-    BEQ      if_false_48
+    BEQ      if_false_49
     LOAD     numbers
     PUSH
     LOAD     count
@@ -472,13 +476,13 @@ end_51:
     POP
     ADD      $tmp$
     STORE    count
-    JUMP     end_49
-if_false_48:
-end_49:
-in_nbr_wait_52:
+    JUMP     end_50
+if_false_49:
+end_50:
+in_nbr_wait_53:
     LOAD     system_in_ready
     CMPI     0
-    BEQ      in_nbr_wait_52
+    BEQ      in_nbr_wait_53
     DI
     LOAD     system_in_buffer
     PUSH
@@ -487,28 +491,31 @@ in_nbr_wait_52:
     POP
     EI
     STORE    number
-    JUMP     loop_43
-end_44:
+    JUMP     do_check_42
+do_end_44:
     LOADI    0
     STORE    i
-loop_53:
+do_check_54:
     LOAD     i
     PUSH
     LOAD     count
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BGE      right_false_55
-    LOADI    1
-    JUMP     end_56
-right_false_55:
+    BGE      lefteq_true_57
     LOADI    0
-end_56:
+    JUMP     end_58
+lefteq_true_57:
+    LOADI    1
+end_58:
     CMPI     0
-    BEQ      end_54
+    BEQ      do_loop_55
+    LOADI    0
+    JUMP     do_end_56
+do_loop_55:
     LOADI    0
     STORE    j
-loop_57:
+do_check_59:
     LOAD     j
     PUSH
     LOADI    1
@@ -525,14 +532,17 @@ loop_57:
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BGE      right_false_59
-    LOADI    1
-    JUMP     end_60
-right_false_59:
+    BGE      lefteq_true_62
     LOADI    0
-end_60:
+    JUMP     end_63
+lefteq_true_62:
+    LOADI    1
+end_63:
     CMPI     0
-    BEQ      end_58
+    BEQ      do_loop_60
+    LOADI    0
+    JUMP     do_end_61
+do_loop_60:
     LOAD     numbers
     PUSH
     LOAD     j
@@ -564,16 +574,16 @@ end_60:
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BEQ      left_false_64
-    BGE      left_true_63
-left_false_64:
+    BEQ      left_false_67
+    BGE      left_true_66
+left_false_67:
     LOADI    0
-    JUMP     end_65
-left_true_63:
+    JUMP     end_68
+left_true_66:
     LOADI    1
-end_65:
+end_68:
     CMPI     0
-    BEQ      if_false_61
+    BEQ      if_false_64
     LOAD     numbers
     PUSH
     LOAD     j
@@ -607,9 +617,9 @@ end_65:
     STORE    $tmp_address$
     LOAD     $tmp$
     STORE_IND $tmp_address$
-    JUMP     end_62
-if_false_61:
-end_62:
+    JUMP     end_65
+if_false_64:
+end_65:
     LOAD     j
     PUSH
     LOADI    1
@@ -617,8 +627,8 @@ end_62:
     POP
     ADD      $tmp$
     STORE    j
-    JUMP     loop_57
-end_58:
+    JUMP     do_check_59
+do_end_61:
     LOAD     i
     PUSH
     LOADI    1
@@ -626,25 +636,28 @@ end_58:
     POP
     ADD      $tmp$
     STORE    i
-    JUMP     loop_53
-end_54:
+    JUMP     do_check_54
+do_end_56:
     LOADI    0
     STORE    i
-loop_66:
+do_check_69:
     LOAD     i
     PUSH
     LOAD     count
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BGE      right_false_68
-    LOADI    1
-    JUMP     end_69
-right_false_68:
+    BGE      lefteq_true_72
     LOADI    0
-end_69:
+    JUMP     end_73
+lefteq_true_72:
+    LOADI    1
+end_73:
     CMPI     0
-    BEQ      end_67
+    BEQ      do_loop_70
+    LOADI    0
+    JUMP     do_end_71
+do_loop_70:
     LOAD     numbers
     PUSH
     LOAD     i
@@ -666,6 +679,6 @@ end_69:
     POP
     ADD      $tmp$
     STORE    i
-    JUMP     loop_66
-end_67:
+    JUMP     do_check_69
+do_end_71:
     HALT

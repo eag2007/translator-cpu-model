@@ -194,6 +194,16 @@ class PrintNumberExpr(Expr):
     value: Expr
 
 
+@dataclass
+class DoExpr(Expr):
+    variable: IdentifierExpr
+    init: Expr
+    step: Expr
+    condition: Expr
+    result: Expr | None
+    body: list[Expr]
+
+
 class Parser:
     """Класс создающий AST дерево из токенов"""
 
@@ -290,6 +300,9 @@ class Parser:
 
             elif token.type == TokenType.REPEAT:
                 return self.__parse_repeat(token)
+
+            elif token.type == TokenType.DO:
+                return self.__parse_do(token)
 
             elif token.type == TokenType.WHILE:
                 return self.__parse_while(token)
@@ -538,40 +551,85 @@ class Parser:
 
         raise SyntaxError("Скобка while не закрыта")
 
+    def __parse_do(self, _) -> DoExpr:
+        """Разбирает переменную, условие завершения и тело цикла do
+        :var _:                     токен do, не используется
+        :return DoExpr:             выражение цикла do
+        """
+        opening = self.__get_token()
+        if opening.type != TokenType.LBRACKET:
+            raise SyntaxError("Ожидался список переменных do")
+
+        opening = self.__get_token()
+        if opening.type != TokenType.LBRACKET:
+            raise SyntaxError("Ожидалось описание переменной do")
+
+        variable = self.__get_token()
+        if variable.type != TokenType.IDENTIFIER:
+            raise SyntaxError("Неправильное имя переменной do")
+
+        variable = IdentifierExpr(cast(str, variable.value))
+        init = self.__parse_expr()
+        step = IdentifierExpr(variable.name)
+
+        if self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+            step = self.__parse_expr()
+
+        is_closing = self.__get_token()
+        if is_closing.type != TokenType.RBRACKET:
+            raise SyntaxError("Описание переменной do не закрыто")
+
+        is_closing = self.__get_token()
+        if is_closing.type != TokenType.RBRACKET:
+            raise SyntaxError("Список переменных do не закрыт")
+
+        opening = self.__get_token()
+        if opening.type != TokenType.LBRACKET:
+            raise SyntaxError("Ожидалось условие завершения do")
+
+        condition = self.__parse_expr()
+        result = None
+
+        if self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+            result = self.__parse_expr()
+
+        is_closing = self.__get_token()
+        if is_closing.type != TokenType.RBRACKET:
+            raise SyntaxError("Условие завершения do не закрыто")
+
+        body: list[Expr] = []
+
+        while self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+            body.append(self.__parse_expr())
+
+        if self.position >= self.len_tokens:
+            raise SyntaxError("Цикл do не закрыт")
+
+        is_closing = self.__get_token()
+        if is_closing.type != TokenType.RBRACKET:
+            raise SyntaxError("Цикл do не закрыт")
+
+        return DoExpr(variable, init, step, condition, result, body)
+
     def __parse_repeat(self, _) -> RepeatExpr:
         """Разбирает количество повторений, тело цикла repeat и проверяет закрывающую скобку
         :var _:                     токен repeat, не используется
         :return RepeatExpr:         выражение цикла со счетчиком
         """
         count = self.__parse_expr()
-        body = self.__parse_body()
+        body: list[Expr] = []
+
+        while self.position < self.len_tokens and self.tokens[self.position].type != TokenType.RBRACKET:
+            body.append(self.__parse_expr())
+
+        if self.position >= self.len_tokens:
+            raise SyntaxError("Скобка repeat не закрыта")
 
         is_closing = self.__get_token()
-
         if is_closing.type != TokenType.RBRACKET:
             raise SyntaxError("Скобка repeat не закрыта")
 
         return RepeatExpr(count, body)
-
-    def __parse_body(self) -> list[Expr]:
-        """Разбирает количество повторений, тело цикла repeat и проверяет закрывающую скобку
-        :var _:                     токен repeat, не используется
-        :return RepeatExpr:         выражение цикла со счетчиком
-        """
-        opening = self.__get_token()
-
-        if opening.type != TokenType.LBRACKET:
-            raise SyntaxError("Ожидалась открывающаяся скобка для открытия блока")
-
-        body = []
-        while self.tokens[self.position].type != TokenType.RBRACKET:
-            body.append(self.__parse_expr())
-
-        is_closing = self.__get_token()
-        if is_closing.type != TokenType.RBRACKET:
-            raise SyntaxError("Скобка блока не закрыта")
-
-        return body
 
     def __parse_array(self, _) -> ArrayExpr:
         size = self.__parse_expr()

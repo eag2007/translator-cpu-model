@@ -390,7 +390,7 @@ end_50:
 if_false_46:
     LOADI    2
     STORE    i
-loop_51:
+do_check_51:
     LOAD     i
     PUSH
     LOAD     n
@@ -402,16 +402,19 @@ loop_51:
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BEQ      lefteq_true_53
-    BGE      lefteq_false_54
-lefteq_true_53:
-    LOADI    1
-    JUMP     end_55
-lefteq_false_54:
+    BEQ      left_false_55
+    BGE      left_true_54
+left_false_55:
     LOADI    0
-end_55:
+    JUMP     end_56
+left_true_54:
+    LOADI    1
+end_56:
     CMPI     0
-    BEQ      end_52
+    BEQ      do_loop_52
+    LOADI    0
+    JUMP     do_end_53
+do_loop_52:
     LOAD     n
     PUSH
     LOAD     i
@@ -423,23 +426,24 @@ end_55:
     STORE    $tmp$
     POP
     CMP      $tmp$
-    BEQ      equal_true_58
-    JUMP     equal_false_59
-equal_true_58:
+    BEQ      equal_true_59
+    JUMP     equal_false_60
+equal_true_59:
     LOADI    1
-    JUMP     end_60
-equal_false_59:
+    JUMP     end_61
+equal_false_60:
     LOADI    0
-    JUMP     end_60
-end_60:
+    JUMP     end_61
+end_61:
     CMPI     0
-    BEQ      if_false_56
+    BEQ      if_false_57
     LOADI    0
     STORE    result
     LOAD     n
     STORE    i
-    JUMP     end_57
-if_false_56:
+    JUMP     end_58
+if_false_57:
+end_58:
     LOAD     i
     PUSH
     LOADI    1
@@ -447,9 +451,8 @@ if_false_56:
     POP
     ADD      $tmp$
     STORE    i
-end_57:
-    JUMP     loop_51
-end_52:
+    JUMP     do_check_51
+do_end_53:
 end_47:
 end_43:
     LOAD     result
