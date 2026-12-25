@@ -8,7 +8,7 @@
         (progn
             (set i 2)
 
-            (while (<= i (/ n i)) (
+            (while (<= i (/ n i))
                 (if (== (% n i) 0)
                     (progn
                         (set result 0)
@@ -16,7 +16,7 @@
                     )
                     (set i (+ i 1))
                 )
-            ))
+            )
         )
     )
 )

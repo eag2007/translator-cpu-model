@@ -3,7 +3,7 @@
 (set number (input))
 
 # Считываем числа до нулевого терминатора.
-(while (!= number 0) (
+(while (!= number 0)
     (if (< count 64)
         (progn
             (aset numbers count number)
@@ -11,14 +11,14 @@
         )
     )
     (set number (input))
-))
+)
 
 # Сортировка пузырьком.
 (set i 0)
-(while (< i count) (
+(while (< i count)
     (set j 0)
 
-    (while (< (+ j 1) (- count i)) (
+    (while (< (+ j 1) (- count i))
         (set left (aget numbers j))
         (set right (aget numbers (+ j 1)))
 
@@ -30,14 +30,14 @@
         )
 
         (set j (+ j 1))
-    ))
+    )
 
     (set i (+ i 1))
-))
+)
 
 # print_smart системная функция в compiler/system.lisp.
 (set i 0)
-(while (< i count) (
+(while (< i count)
     (print_smart (aget numbers i))
     (set i (+ i 1))
-))
+)

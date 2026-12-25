@@ -432,7 +432,7 @@ class Parser:
         :var _:                     токен progn, не используется
         :return PrognExpr:          выражение группирование действий
         """
-        expressions = []
+        expressions: list[Expr] = []
 
         while self.position < self.len_tokens:
             if self.tokens[self.position].type == TokenType.RBRACKET:
@@ -516,22 +516,24 @@ class Parser:
         if is_closing.type != TokenType.RBRACKET:
             raise SyntaxError("Функция не закрыта")
 
-        return DefuncExpr(name.value, params, body)
+        return DefuncExpr(cast(str, name.value), params, body)
 
     def __parse_while(self, _) -> WhileExpr:
-        """Разбирает условие, тело цикла while и проверяет закрывающую скобку
+        """Разбирает условие и тело цикла while
         :var _:                     токен while, не используется
         :return WhileExpr:          выражение цикла с условием
         """
         condition = self.__parse_expr()
-        body = self.__parse_body()
+        body: list[Expr] = []
 
-        is_closing = self.__get_token()
+        while self.position < self.len_tokens:
+            if self.tokens[self.position].type == TokenType.RBRACKET:
+                self.__get_token()
+                return WhileExpr(condition, body)
 
-        if is_closing.type != TokenType.RBRACKET:
-            raise SyntaxError("Скобка while не закрыта")
+            body.append(self.__parse_expr())
 
-        return WhileExpr(condition, body)
+        raise SyntaxError("Скобка while не закрыта")
 
     def __parse_repeat(self, _) -> RepeatExpr:
         """Разбирает количество повторений, тело цикла repeat и проверяет закрывающую скобку

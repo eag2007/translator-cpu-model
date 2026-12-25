@@ -12,8 +12,6 @@
 
 
 
-
-
 # функция для удобного вывода числа заканчивается символом конца строки
 (defunc print_smart (n) (
     (if (< n 0)
@@ -24,11 +22,11 @@
     )
 
     (set divider 1)
-    (while (>= (/ n divider) 10) (
+    (while (>= (/ n divider) 10)
         (set divider (* divider 10))
-    ))
+    )
 
-    (while (> divider 0) (
+    (while (> divider 0)
         (print_char (+ (/ n divider) 48))
         (set n (% n divider))
         (set divider (/ divider 10))
@@ -36,12 +34,10 @@
         (if (> divider 0)
             (progn)
         )
-    ))
+    )
 
     (print_char 10)
 ))
-
-
 
 
 # функция для удобного вывода числа не заканчивается символом конца строки
@@ -53,24 +49,23 @@
 
     (set divider 1)
 
-    (while (<= (/ n divider) -10) (
+    (while (<= (/ n divider) -10)
         (set divider (* divider 10))
-    ))
+    )
 
-    (while (> divider 0) (
+    (while (> divider 0)
         (print_char (+ (- 0 (/ n divider)) 48))
         (set n (% n divider))
         (set divider (/ divider 10))
-    ))
+    )
 ))
-
 
 
 # функция подсчёта длины строки
 (defunc len (text) (
     (set length 0)
-    (while (!= (getchar text length) 0) (
+    (while (!= (getchar text length) 0)
         (set length (+ length 1))
-    ))
+    )
     length
 ))
