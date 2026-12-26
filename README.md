@@ -22,35 +22,43 @@
 
 ```ebnf
 program       = { expression } ;
+
 expression    = integer | identifier | string | form ;
+
 form          = "(" binary_op expression expression ")"
-              | "(set" identifier expression ")"
-              | "(if" expression body [ "(else" body ")" ] ")"
-              | "(while" expression body ")"
-              | "(repeat" expression body ")"
-              | "(progn" { expression } ")"
-              | "(do" do_init do_condition { expression } ")"
-              | "(defunc" identifier parameters body ")"
-              | "(identifier" identifier arguments ")"
-              | "(input)" | "(input [" integer "])"
-              | "(print_char" expression ")"
-              | "(print_number" expression ")"
-              | "(print_string" expression ")"
-              | "(array" integer ")" | "(string" integer ")"
-              | "(aget" expression expression ")"
-              | "(aset" expression expression expression ")"
-              | "(getchar" expression expression ")"
-              | "(setchar" expression expression expression ")"
-              | "(_di)" | "(_ei)" ;
+              | "(" "set" identifier expression ")"
+              | "(" "if" expression expression [ expression ] ")"
+              | "(" "while" expression { expression } ")"
+              | "(" "repeat" expression { expression } ")"
+              | "(" "progn" { expression } ")"
+              | "(" "do" do_init do_condition { expression } ")"
+              | "(" "defunc" identifier parameters { expression } ")"
+              | "(" identifier { expression } ")"
+              | "(" "input" [ "[" integer "]" ] ")"
+              | "(" "print_char" expression ")"
+              | "(" "print_number" expression ")"
+              | "(" "print_string" expression ")"
+              | "(" "array" integer ")"
+              | "(" "string" integer ")"
+              | "(" "aget" expression expression ")"
+              | "(" "aset" expression expression expression ")"
+              | "(" "getchar" expression expression ")"
+              | "(" "setchar" expression expression expression ")"
+              | "(" "_di" ")"
+              | "(" "_ei" ")" ;
+
 binary_op     = "+" | "-" | "*" | "/" | "%"
               | "==" | "!=" | ">" | ">=" | "<" | "<=" ;
-body          = "(" { expression } ")" ;
-do_init       = "((" identifier expression [ expression ] "))" ;
+
+do_init       = "(" "(" identifier expression [ expression ] ")" ")" ;
 do_condition  = "(" expression [ expression ] ")" ;
+
 parameters    = "(" { identifier } ")" ;
-arguments     = "(" { expression } ")" ;
+
 identifier    = ( letter | "_" ) { letter | digit | "_" } ;
+
 integer       = [ "-" ] digit { digit } ;
+
 string        = '"' { character } '"' ;
 ```
 
