@@ -1,4 +1,4 @@
-from config import OPCODE_TABLE, IMM_BINARY_OPS, MEM_BINARY_OPS
+from config import IMM_BINARY_OPS, MEM_BINARY_OPS, OPCODE_TABLE
 
 
 class ControlSignals:

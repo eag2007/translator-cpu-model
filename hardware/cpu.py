@@ -329,9 +329,8 @@ class CPU:
             self.execute_step,
         )
 
-        if irq_signals.irq_accept:
-            if self.accept_interrupt():
-                return
+        if irq_signals.irq_accept and self.accept_interrupt():
+            return
 
         # ID
         self.decode_fetch()
