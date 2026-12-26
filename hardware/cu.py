@@ -1,5 +1,6 @@
 from config import OPCODE_TABLE, IMM_BINARY_OPS, MEM_BINARY_OPS
 
+
 class ControlSignals:
     def __init__(self):
         self.acc_wr = False
@@ -89,9 +90,16 @@ class ControlUnit:
 
         return opcode, operand
 
-    def interrupt_signals(self, pending_interrupts, interrupts_enable, in_interrupts, execute_step):
+    def interrupt_signals(
+        self, pending_interrupts, interrupts_enable, in_interrupts, execute_step
+    ):
         signals = ControlSignals()
-        signals.irq_accept = pending_interrupts and interrupts_enable and not in_interrupts and execute_step == 0
+        signals.irq_accept = (
+            pending_interrupts
+            and interrupts_enable
+            and not in_interrupts
+            and execute_step == 0
+        )
         return signals
 
     def decode(self, opcode, operand, flags, execute_step):

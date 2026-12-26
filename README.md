@@ -396,7 +396,7 @@ python tests/golden_test.py
 
 Схема устройства управления:
 
-![Control Unit](image/ACC_CONTROL_UNIT_DARK_END.drawio.png)
+![Control Unit](image/ControlUnit.drawio.png)
 
 Управление **hardwired**, а не микропрограммное: логика выбора действий зависит от `opcode`, флагов `NZVC`, состояния конвейера и номера внутреннего шага `execute_step`. Отдельной памяти микрокоманд нет.
 

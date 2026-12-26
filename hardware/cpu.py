@@ -189,9 +189,7 @@ class CPU:
             self.pipeline.if_id_pc = self.pc
 
         if signals.if_id_instr_wr:
-            self.pipeline.if_id_instruction = self.instruction_memory.load(
-                self.pc
-            )
+            self.pipeline.if_id_instruction = self.instruction_memory.load(self.pc)
 
         self.apply_control_signals(signals)
 
@@ -200,9 +198,7 @@ class CPU:
 
         instruction = self.pipeline.if_id_instruction
 
-        opcode, operand = self.control_unit.decode_instruction(
-            instruction
-        )
+        opcode, operand = self.control_unit.decode_instruction(instruction)
 
         if signals.id_ex_pc_wr:
             if instruction is not None:
@@ -289,9 +285,7 @@ class CPU:
         if update_flags:
             self.flags[0] = int(bool(result & 0x80000000))
             self.flags[1] = int(result == 0)
-            self.flags[2] = int(
-                not -0x80000000 <= total <= 0x7FFFFFFF
-            )
+            self.flags[2] = int(not -0x80000000 <= total <= 0x7FFFFFFF)
             self.flags[3] = carry
 
         if result & 0x80000000:
