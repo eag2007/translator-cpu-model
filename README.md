@@ -28,6 +28,8 @@ form          = "(" binary_op expression expression ")"
               | "(if" expression body [ "(else" body ")" ] ")"
               | "(while" expression body ")"
               | "(repeat" expression body ")"
+              | "(progn" { expression } ")"
+              | "(do" do_init do_condition { expression } ")"
               | "(defunc" identifier parameters body ")"
               | "(identifier" identifier arguments ")"
               | "(input)" | "(input [" integer "])"
@@ -43,6 +45,8 @@ form          = "(" binary_op expression expression ")"
 binary_op     = "+" | "-" | "*" | "/" | "%"
               | "==" | "!=" | ">" | ">=" | "<" | "<=" ;
 body          = "(" { expression } ")" ;
+do_init       = "((" identifier expression [ expression ] "))" ;
+do_condition  = "(" expression [ expression ] ")" ;
 parameters    = "(" { identifier } ")" ;
 arguments     = "(" { expression } ")" ;
 identifier    = ( letter | "_" ) { letter | digit | "_" } ;
@@ -60,6 +64,8 @@ string        = '"' { character } '"' ;
 | `(if cond ( ... ) (else ( ... )))` | Условное выражение, `else` необязателен |
 | `(while cond ( ... ))` | Цикл с предусловием |
 | `(repeat count ( ... ))` | Цикл со счётчиком |
+| `(progn expr...)` | Последовательное выполнение нескольких выражений |
+| `(do ((i init step)) ((condition result)) expr...)` | Цикл с инициализацией переменной, шагом, условием завершения и необязательным результатом |
 | `(defunc f (x y) ( ... ))` | Определение функции |
 | `(f x y)` | Вызов функции |
 | `(input)`, `(input [N])` | Чтение значения либо `N` символов |
@@ -253,7 +259,7 @@ python main.py clear
 ## Этапы работы
 
 1. **Лексический анализ** (`compiler/lexer.py`). Входной код объединяется со служебными функциями из [`compiler/system.lisp`](compiler/system.lisp). На выходе формируется список токенов.
-2. **Синтаксический анализ** (`compiler/parser.py`). Из токенов строится AST: узлы `BinaryExpr`, `SetExpr`, `IfExpr`, `WhileExpr`, `DefuncExpr`, `FuncCallExpr` и другие.
+2. **Синтаксический анализ** (`compiler/parser.py`). Из токенов строится AST: узлы `BinaryExpr`, `SetExpr`, `IfExpr`, `WhileExpr`, `RepeatExpr`, `DoExpr`, `PrognExpr`, `DefuncExpr`, `FuncCallExpr` и другие.
 3. **Генерация ассемблера** (`compiler/compile.py`). Выделяются глобальные объекты; подготавливаются метки, стековые переменные, команды операций и вызовов, код системных обработчиков.
 4. **Сборка машинного файла** (`compiler/binary.py`). Вычисляются адреса меток команд/данных, формируются 32-битные слова, создаются бинарный файл и текстовый листинг.
 5. **Исполнение** (`hardware/machine.py`). Загружаются память инструкций и память данных, после чего модель совершает такты до `HALT` либо ограничения числа тактов.
