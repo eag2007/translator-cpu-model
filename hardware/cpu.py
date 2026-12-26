@@ -1,4 +1,5 @@
-from config import IMM_BINARY_OPS, MEM_BINARY_OPS, MEMORY_SIZE, OPCODE_TABLE, WORD_SIZE
+from config import MEMORY_SIZE, WORD_SIZE
+from hardware.cu import ControlUnit
 from hardware.memory import DataMemory, InstructionMemory
 from hardware.pipeline import Pipeline
 
@@ -31,265 +32,214 @@ class CPU:
         self.data_memory = data_memory
 
         self.pipeline = pipeline
+        self.pipeline_enabled = pipeline_enabled
+
+        self.control_unit = ControlUnit()
         self.execute_step = 0
 
-        # не регистры, для сравнения
         self.stage = "IF"
-        self.pipeline_enabled = pipeline_enabled
 
     def branch(self, address):
         self.pc = address
+
         self.pipeline.if_id_instruction = None
+        self.pipeline.if_id_pc = None
+
+    def _sign_extend(self, operand):
+        if operand & 0x800000:
+            return -((operand ^ 0xFFFFFF) + 1)
+
+        return operand
+
+    def _get_value(self, source, operand, instruction_pc, alu_result):
+        if source == "operand":
+            return operand
+
+        if source == "immediate":
+            return self._sign_extend(operand)
+
+        if source == "acc":
+            return self.acc
+
+        if source == "dr":
+            return self.dr
+
+        if source == "sp":
+            return self.sp
+
+        if source == "alu":
+            return alu_result
+
+        if source == "word_size":
+            return WORD_SIZE
+
+        if source == "instruction_next":
+            return instruction_pc + WORD_SIZE
+
+        if source == "pc_next":
+            return self.pc + WORD_SIZE
+
+        raise ValueError(f"Неизвестный вход из datapath: {source}")
+
+    def apply_control_signals(
+        self,
+        signals,
+        operand=None,
+        instruction_pc=None,
+    ):
+        alu_result = None
+
+        # alu signals
+        if signals.alu_op is not None:
+            left = self._get_value(
+                signals.alu_src_a,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+            right = self._get_value(
+                signals.alu_src_b,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+            alu_result = self.alu(
+                left,
+                right,
+                signals.alu_op,
+                update_flags=signals.flags_wr,
+            )
+
+        # ar signals
+        if signals.ar_wr:
+            self.ar = self._get_value(
+                signals.ar_src,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+        # mem read signals
+        memory_value = None
+
+        if signals.mem_read:
+            memory_value = self.data_memory.load(self.ar)
+
+        # dr signals
+        if signals.dr_wr:
+            if signals.dr_src == "memory":
+                self.dr = memory_value
+            else:
+                self.dr = self._get_value(
+                    signals.dr_src,
+                    operand,
+                    instruction_pc,
+                    alu_result,
+                )
+
+        # sp signals
+        if signals.sp_wr:
+            self.sp = self._get_value(
+                signals.sp_src,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+        # acc signals
+        if signals.acc_wr:
+            self.acc = self._get_value(
+                signals.acc_src,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+        # mem write signals
+        if signals.mem_write:
+            value = self._get_value(
+                signals.mem_write_src,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+            self.data_memory.store(self.ar, value)
+
+        # pc signals
+        if signals.pc_wr:
+            self.pc = self._get_value(
+                signals.pc_src,
+                operand,
+                instruction_pc,
+                alu_result,
+            )
+
+        # pipeline flush signals
+        if signals.flush:
+            self.pipeline.if_id_instruction = None
+            self.pipeline.if_id_pc = None
 
     def instruction_fetch(self):
-        self.pipeline.if_id_pc = self.pc
-        self.pipeline.if_id_instruction = self.instruction_memory.load(self.pc)
+        signals = self.control_unit.fetch_signals()
+
+        if signals.if_id_pc_wr:
+            self.pipeline.if_id_pc = self.pc
+
+        if signals.if_id_instr_wr:
+            self.pipeline.if_id_instruction = self.instruction_memory.load(
+                self.pc
+            )
+
+        self.apply_control_signals(signals)
 
     def decode_fetch(self):
+        signals = self.control_unit.decode_stage_signals()
+
         instruction = self.pipeline.if_id_instruction
 
-        if instruction is not None:
-            self.pipeline.id_ex_pc = self.pipeline.if_id_pc
-            self.pipeline.id_ex_opcode = self.pipeline.if_id_instruction >> 24
-            self.pipeline.id_ex_operand = self.pipeline.if_id_instruction & 0xFFFFFF
-        else:
-            self.pipeline.id_ex_pc = None
-            self.pipeline.id_ex_opcode = None
-            self.pipeline.id_ex_operand = None
+        opcode, operand = self.control_unit.decode_instruction(
+            instruction
+        )
 
-    def execute_imm_bin_operation(self, operand, operation):
-        if operand & 0x800000:
-            operand = -((operand ^ 0xFFFFFF) + 1)
+        if signals.id_ex_pc_wr:
+            if instruction is not None:
+                self.pipeline.id_ex_pc = self.pipeline.if_id_pc
+            else:
+                self.pipeline.id_ex_pc = None
 
-        self.acc = self.alu(self.acc, operand, operation)
-        return True
+        if signals.id_ex_opcode_wr:
+            self.pipeline.id_ex_opcode = opcode
 
-    def execute_bin_operation(self, operand, operation):
-        if self.execute_step == 0:
-            self.ar = operand
-            self.execute_step = 1
-            return False
-
-        if self.execute_step == 1:
-            self.dr = self.data_memory.load(self.ar)
-            self.execute_step = 2
-            return False
-
-        if self.execute_step == 2:
-            self.acc = self.alu(self.acc, self.dr, operation)
-            self.execute_step = 0
-            return True
-        return False
+        if signals.id_ex_operand_wr:
+            self.pipeline.id_ex_operand = operand
 
     def execute_fetch(self):
-        opcode = self.pipeline.id_ex_opcode
-        operand = self.pipeline.id_ex_operand
+        signals = self.control_unit.decode(
+            self.pipeline.id_ex_opcode,
+            self.pipeline.id_ex_operand,
+            self.flags,
+            self.execute_step,
+        )
 
-        if opcode == OPCODE_TABLE["loadi"][0]:
-            if operand & 0x800000:
-                operand = -((operand ^ 0xFFFFFF) + 1)
-            self.acc = operand
+        self.apply_control_signals(
+            signals,
+            self.pipeline.id_ex_operand,
+            self.pipeline.id_ex_pc,
+        )
 
-        if opcode == OPCODE_TABLE["load"][0]:
-            if self.execute_step == 0:
-                self.ar = operand
-                self.execute_step = 1
-                return False
+        if signals.step_wr:
+            self.execute_step = signals.step_value
 
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
+        if signals.ie_wr:
+            self.interrupts_enable = signals.ie_value
 
-            if self.execute_step == 2:
-                self.acc = self.dr
-                self.execute_step = 0
+        if signals.halt:
+            self.halted = True
 
-        if opcode == OPCODE_TABLE["load_sp"][0]:
-            if operand & 0x800000:
-                operand = -((operand ^ 0xFFFFFF) + 1)
-
-            if self.execute_step == 0:
-                self.ar = self.alu(self.sp, operand, "add", update_flags=False)
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.acc = self.dr
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["load_addr"][0]:
-            self.acc = operand
-
-        if opcode == OPCODE_TABLE["load_ind"][0]:
-            if self.execute_step == 0:
-                self.ar = operand
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.ar = self.dr
-                self.execute_step = 3
-                return False
-
-            if self.execute_step == 3:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 4
-                return False
-
-            if self.execute_step == 4:
-                self.acc = self.dr
-                self.execute_step = 0
-
-        if opcode in IMM_BINARY_OPS:
-            return self.execute_imm_bin_operation(operand, IMM_BINARY_OPS[opcode])
-
-        if opcode in MEM_BINARY_OPS:
-            return self.execute_bin_operation(operand, MEM_BINARY_OPS[opcode])
-
-        if opcode == OPCODE_TABLE["cmpi"][0]:
-            if operand & 0x800000:
-                operand = -((operand ^ 0xFFFFFF) + 1)
-
-            self.alu(self.acc, operand, "sub")
-
-        if opcode == OPCODE_TABLE["cmp"][0]:
-            if self.execute_step == 0:
-                self.ar = operand
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.alu(self.acc, self.dr, "sub")
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["store"][0]:
-            if self.execute_step == 0:
-                self.ar = operand
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.acc
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.data_memory.store(self.ar, self.dr)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["store_ind"][0]:
-            if self.execute_step == 0:
-                self.ar = operand
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.ar = self.dr
-                self.execute_step = 3
-                return False
-
-            if self.execute_step == 3:
-                self.dr = self.acc
-                self.execute_step = 4
-                return False
-
-            if self.execute_step == 4:
-                self.data_memory.store(self.ar, self.dr)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["store_sp"][0]:
-            if operand & 0x800000:
-                operand = -((operand ^ 0xFFFFFF) + 1)
-
-            if self.execute_step == 0:
-                self.ar = self.alu(self.sp, operand, "add", update_flags=False)
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.acc
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.data_memory.store(self.ar, self.dr)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["beq"][0] and self.flags[1]:
-            self.branch(operand)
-
-        if opcode == OPCODE_TABLE["bge"][0] and self.flags[0] == self.flags[2]:
-            self.branch(operand)
-
-        if opcode == OPCODE_TABLE["call"][0]:
-            if self.execute_step == 0:
-                self.sp = self.alu(self.sp, WORD_SIZE, "sub", update_flags=False)
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.ar = self.sp
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.dr = self.alu(
-                    self.pipeline.id_ex_pc, WORD_SIZE, "add", update_flags=False
-                )
-                self.execute_step = 3
-                return False
-
-            if self.execute_step == 3:
-                self.data_memory.store(self.ar, self.dr)
-                self.execute_step = 4
-                return False
-
-            if self.execute_step == 4:
-                self.branch(operand)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["ret"][0]:
-            if self.execute_step == 0:
-                self.ar = self.sp
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.sp = self.alu(self.sp, WORD_SIZE, "add", update_flags=False)
-                self.execute_step = 3
-                return False
-
-            if self.execute_step == 3:
-                self.branch(self.dr)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["iret"][0]:
+        if signals.iret:
             self.acc = self.interrupt_saved_acc
             self.flags = self.interrupt_saved_flags.copy()
 
@@ -299,59 +249,10 @@ class CPU:
             self.in_interrupts = False
             self.interrupts_enable = True
 
-        if opcode == OPCODE_TABLE["halt"][0]:
-            self.halted = True
+        if signals.wait:
+            return False
 
-        if opcode == OPCODE_TABLE["push"][0]:
-            if self.execute_step == 0:
-                self.sp = self.alu(self.sp, WORD_SIZE, "sub", update_flags=False)
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.ar = self.sp
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.dr = self.acc
-                self.execute_step = 3
-                return False
-
-            if self.execute_step == 3:
-                self.data_memory.store(self.ar, self.dr)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["pop"][0]:
-            if self.execute_step == 0:
-                self.ar = self.sp
-                self.execute_step = 1
-                return False
-
-            if self.execute_step == 1:
-                self.dr = self.data_memory.load(self.ar)
-                self.execute_step = 2
-                return False
-
-            if self.execute_step == 2:
-                self.acc = self.dr
-                self.execute_step = 3
-                return False
-
-            if self.execute_step == 3:
-                self.sp = self.alu(self.sp, WORD_SIZE, "add", update_flags=False)
-                self.execute_step = 0
-
-        if opcode == OPCODE_TABLE["ei"][0]:
-            self.interrupts_enable = True
-
-        if opcode == OPCODE_TABLE["di"][0]:
-            self.interrupts_enable = False
-
-        if opcode == OPCODE_TABLE["jump"][0]:
-            self.branch(operand)
-
-        return True
+        return signals.ex_done
 
     def alu(self, left, right, operation, update_flags=True):
         a = left & 0xFFFFFFFF
@@ -376,7 +277,6 @@ class CPU:
             total = abs(sign_a) // abs(sign_b)
             if (sign_a < 0) != (sign_b < 0):
                 total = -total
-
         if operation == "mod":
             quotient = abs(sign_a) // abs(sign_b)
             if (sign_a < 0) != (sign_b < 0):
@@ -389,7 +289,9 @@ class CPU:
         if update_flags:
             self.flags[0] = int(bool(result & 0x80000000))
             self.flags[1] = int(result == 0)
-            self.flags[2] = int(not -0x80000000 <= total <= 0x7FFFFFFF)
+            self.flags[2] = int(
+                not -0x80000000 <= total <= 0x7FFFFFFF
+            )
             self.flags[3] = carry
 
         if result & 0x80000000:
@@ -401,12 +303,21 @@ class CPU:
             self.tick_without_pipeline()
             return
 
-        if self.pending_interrupts and self.execute_step == 0:
+        # получения прерываний до исполнения
+        irq_signals = self.control_unit.interrupt_signals(
+            self.pending_interrupts,
+            self.interrupts_enable,
+            self.in_interrupts,
+            self.execute_step,
+        )
+
+        if irq_signals.irq_accept:
             return_pc = self.pipeline.id_ex_pc
 
             if self.accept_interrupt():
                 if return_pc is not None:
                     self.interrupt_return_pc = return_pc
+
                 return
 
         # EX
@@ -416,8 +327,17 @@ class CPU:
         if self.halted:
             return
 
-        if self.pending_interrupts and self.accept_interrupt():
-            return
+        # прерывания после execute
+        irq_signals = self.control_unit.interrupt_signals(
+            self.pending_interrupts,
+            self.interrupts_enable,
+            self.in_interrupts,
+            self.execute_step,
+        )
+
+        if irq_signals.irq_accept:
+            if self.accept_interrupt():
+                return
 
         # ID
         self.decode_fetch()
@@ -425,16 +345,20 @@ class CPU:
         # IF
         self.instruction_fetch()
 
-        self.pc += WORD_SIZE
-
     def tick_without_pipeline(self):
         if self.stage == "IF":
-            if self.pending_interrupts:
+            irq_signals = self.control_unit.interrupt_signals(
+                self.pending_interrupts,
+                self.interrupts_enable,
+                self.in_interrupts,
+                self.execute_step,
+            )
+
+            if irq_signals.irq_accept:
                 self.accept_interrupt()
                 return
 
             self.instruction_fetch()
-            self.pc += WORD_SIZE
             self.stage = "ID"
 
         elif self.stage == "ID":
