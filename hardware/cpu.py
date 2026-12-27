@@ -1,4 +1,3 @@
-
 from config import MEMORY_SIZE, WORD_SIZE
 from hardware.cu import ControlUnit
 from hardware.memory import DataMemory, InstructionMemory
@@ -102,9 +101,7 @@ class CPU:
             memory_value = self.data_memory.load(self.ar)
 
             if memory_value is None:
-                raise ValueError(
-                    f"Некорректный адрес чтения памяти: {self.ar}"
-                )
+                raise ValueError(f"Некорректный адрес чтения памяти: {self.ar}")
 
         alu_result = None
 
@@ -190,9 +187,7 @@ class CPU:
             self.pipeline.if_id_pc = self.pc
 
         if signals.if_id_instr_wr:
-            self.pipeline.if_id_instruction = self.instruction_memory.load(
-                self.pc
-            )
+            self.pipeline.if_id_instruction = self.instruction_memory.load(self.pc)
 
         self.apply_control_signals(signals)
 

@@ -1,13 +1,9 @@
-
 from config import OPCODE_TABLE
 
 
 class Logger:
     def __init__(self, path):
-        self.opcodes = {
-            value[0]: name.upper()
-            for name, value in OPCODE_TABLE.items()
-        }
+        self.opcodes = {value[0]: name.upper() for name, value in OPCODE_TABLE.items()}
         self.path = path
 
     def instruction_name(self, opcode, operand):
@@ -67,10 +63,7 @@ class Logger:
             print(file=f)
 
             print(
-                f"REG:\t\tACC={cpu.acc}\t"
-                f"AR={cpu.ar}\t"
-                f"SP={cpu.sp}\t"
-                f"PC={cpu.pc}\t",
+                f"REG:\t\tACC={cpu.acc}\tAR={cpu.ar}\tSP={cpu.sp}\tPC={cpu.pc}\t",
                 file=f,
             )
 
