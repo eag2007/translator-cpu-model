@@ -1,3 +1,4 @@
+
 from config import MEMORY_SIZE, WORD_SIZE
 from hardware.cu import ControlUnit
 from hardware.memory import DataMemory, InstructionMemory
@@ -13,7 +14,6 @@ class CPU:
         pipeline_enabled=False,
     ):
         self.acc = 0
-        self.dr = 0
         self.sp = MEMORY_SIZE
         self.pc = 0
         self.flags = [0, 0, 0, 0]  # NZVC
@@ -51,7 +51,14 @@ class CPU:
 
         return operand
 
-    def _get_value(self, source, operand, instruction_pc, alu_result):
+    def _get_value(
+        self,
+        source,
+        operand,
+        instruction_pc,
+        alu_result,
+        memory_value=None,
+    ):
         if source == "operand":
             return operand
 
@@ -61,14 +68,16 @@ class CPU:
         if source == "acc":
             return self.acc
 
-        if source == "dr":
-            return self.dr
-
         if source == "sp":
             return self.sp
 
         if source == "alu":
             return alu_result
+
+        if source == "memory":
+            if memory_value is None:
+                raise ValueError("Данные памяти недоступны")
+            return memory_value
 
         if source == "word_size":
             return WORD_SIZE
@@ -87,15 +96,25 @@ class CPU:
         operand=None,
         instruction_pc=None,
     ):
+        memory_value = None
+
+        if signals.mem_read:
+            memory_value = self.data_memory.load(self.ar)
+
+            if memory_value is None:
+                raise ValueError(
+                    f"Некорректный адрес чтения памяти: {self.ar}"
+                )
+
         alu_result = None
 
-        # alu signals
         if signals.alu_op is not None:
             left = self._get_value(
                 signals.alu_src_a,
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
             right = self._get_value(
@@ -103,6 +122,7 @@ class CPU:
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
             alu_result = self.alu(
@@ -112,72 +132,53 @@ class CPU:
                 update_flags=signals.flags_wr,
             )
 
-        # ar signals
         if signals.ar_wr:
             self.ar = self._get_value(
                 signals.ar_src,
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
-        # mem read signals
-        memory_value = None
-
-        if signals.mem_read:
-            memory_value = self.data_memory.load(self.ar)
-
-        # dr signals
-        if signals.dr_wr:
-            if signals.dr_src == "memory":
-                self.dr = memory_value
-            else:
-                self.dr = self._get_value(
-                    signals.dr_src,
-                    operand,
-                    instruction_pc,
-                    alu_result,
-                )
-
-        # sp signals
         if signals.sp_wr:
             self.sp = self._get_value(
                 signals.sp_src,
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
-        # acc signals
         if signals.acc_wr:
             self.acc = self._get_value(
                 signals.acc_src,
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
-        # mem write signals
         if signals.mem_write:
             value = self._get_value(
                 signals.mem_write_src,
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
             self.data_memory.store(self.ar, value)
 
-        # pc signals
         if signals.pc_wr:
             self.pc = self._get_value(
                 signals.pc_src,
                 operand,
                 instruction_pc,
                 alu_result,
+                memory_value,
             )
 
-        # pipeline flush signals
         if signals.flush:
             self.pipeline.if_id_instruction = None
             self.pipeline.if_id_pc = None
@@ -189,7 +190,9 @@ class CPU:
             self.pipeline.if_id_pc = self.pc
 
         if signals.if_id_instr_wr:
-            self.pipeline.if_id_instruction = self.instruction_memory.load(self.pc)
+            self.pipeline.if_id_instruction = self.instruction_memory.load(
+                self.pc
+            )
 
         self.apply_control_signals(signals)
 
@@ -263,16 +266,20 @@ class CPU:
         if operation == "add":
             total = sign_a + sign_b
             carry = int(a + b > 0xFFFFFFFF)
+
         if operation == "sub":
             total = sign_a - sign_b
             carry = int(a < b)
+
         if operation == "mul":
             total = sign_a * sign_b
             carry = int(a * b > 0xFFFFFFFF)
+
         if operation == "div":
             total = abs(sign_a) // abs(sign_b)
             if (sign_a < 0) != (sign_b < 0):
                 total = -total
+
         if operation == "mod":
             quotient = abs(sign_a) // abs(sign_b)
             if (sign_a < 0) != (sign_b < 0):
@@ -290,6 +297,7 @@ class CPU:
 
         if result & 0x80000000:
             return -((result ^ 0xFFFFFFFF) + 1)
+
         return result
 
     def tick(self):
@@ -297,7 +305,6 @@ class CPU:
             self.tick_without_pipeline()
             return
 
-        # получения прерываний до исполнения
         irq_signals = self.control_unit.interrupt_signals(
             self.pending_interrupts,
             self.interrupts_enable,
@@ -314,14 +321,12 @@ class CPU:
 
                 return
 
-        # EX
         if not self.execute_fetch():
             return
 
         if self.halted:
             return
 
-        # прерывания после execute
         irq_signals = self.control_unit.interrupt_signals(
             self.pending_interrupts,
             self.interrupts_enable,
@@ -332,10 +337,7 @@ class CPU:
         if irq_signals.irq_accept and self.accept_interrupt():
             return
 
-        # ID
         self.decode_fetch()
-
-        # IF
         self.instruction_fetch()
 
     def tick_without_pipeline(self):

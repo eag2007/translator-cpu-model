@@ -4,14 +4,12 @@ from config import IMM_BINARY_OPS, MEM_BINARY_OPS, OPCODE_TABLE
 class ControlSignals:
     def __init__(self):
         self.acc_wr = False
-        self.dr_wr = False
         self.ar_wr = False
         self.pc_wr = False
         self.sp_wr = False
         self.flags_wr = False
 
         self.acc_src = None
-        self.dr_src = None
         self.ar_src = None
         self.pc_src = None
         self.sp_src = None
@@ -22,7 +20,7 @@ class ControlSignals:
 
         self.mem_read = False
         self.mem_write = False
-        self.mem_write_src = "dr"
+        self.mem_write_src = "acc"
 
         self.if_id_instr_wr = False
         self.if_id_pc_wr = False
@@ -33,9 +31,6 @@ class ControlSignals:
         self.wait = False
         self.flush = False
         self.continue_pipeline = not (self.wait | self.flush)
-
-        self.wait = False
-        self.flush = False
         self.ex_done = False
 
         self.step_wr = False
@@ -129,14 +124,8 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.acc_wr = True
-                signals.acc_src = "dr"
+                signals.acc_src = "memory"
 
                 return self._done(signals)
 
@@ -153,14 +142,8 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.acc_wr = True
-                signals.acc_src = "dr"
+                signals.acc_src = "memory"
 
                 return self._done(signals)
 
@@ -173,27 +156,15 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
+                signals.ar_wr = True
+                signals.ar_src = "memory"
 
                 return self._wait(signals, 2)
 
             if execute_step == 2:
-                signals.ar_wr = True
-                signals.ar_src = "dr"
-
-                return self._wait(signals, 3)
-
-            if execute_step == 3:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
-
-                return self._wait(signals, 4)
-
-            if execute_step == 4:
                 signals.acc_wr = True
-                signals.acc_src = "dr"
+                signals.acc_src = "memory"
 
                 return self._done(signals)
 
@@ -217,15 +188,9 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.alu_op = MEM_BINARY_OPS[opcode]
                 signals.alu_src_a = "acc"
-                signals.alu_src_b = "dr"
+                signals.alu_src_b = "memory"
 
                 signals.acc_wr = True
                 signals.acc_src = "alu"
@@ -250,15 +215,9 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.alu_op = "sub"
                 signals.alu_src_a = "acc"
-                signals.alu_src_b = "dr"
+                signals.alu_src_b = "memory"
                 signals.flags_wr = True
 
                 return self._done(signals)
@@ -271,12 +230,6 @@ class ControlUnit:
                 return self._wait(signals, 1)
 
             if execute_step == 1:
-                signals.dr_wr = True
-                signals.dr_src = "acc"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.mem_write = True
 
                 return self._done(signals)
@@ -290,24 +243,12 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
+                signals.ar_wr = True
+                signals.ar_src = "memory"
 
                 return self._wait(signals, 2)
 
             if execute_step == 2:
-                signals.ar_wr = True
-                signals.ar_src = "dr"
-
-                return self._wait(signals, 3)
-
-            if execute_step == 3:
-                signals.dr_wr = True
-                signals.dr_src = "acc"
-
-                return self._wait(signals, 4)
-
-            if execute_step == 4:
                 signals.mem_write = True
 
                 return self._done(signals)
@@ -324,12 +265,6 @@ class ControlUnit:
                 return self._wait(signals, 1)
 
             if execute_step == 1:
-                signals.dr_wr = True
-                signals.dr_src = "acc"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.mem_write = True
 
                 return self._done(signals)
@@ -365,27 +300,14 @@ class ControlUnit:
 
                 signals.sp_wr = True
                 signals.sp_src = "alu"
+                signals.ar_wr = True
+                signals.ar_src = "alu"
 
                 return self._wait(signals, 1)
 
             if execute_step == 1:
-                signals.ar_wr = True
-                signals.ar_src = "sp"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
-                signals.dr_wr = True
-                signals.dr_src = "instruction_next"
-
-                return self._wait(signals, 3)
-
-            if execute_step == 3:
                 signals.mem_write = True
-
-                return self._wait(signals, 4)
-
-            if execute_step == 4:
+                signals.mem_write_src = "instruction_next"
                 signals.pc_wr = True
                 signals.pc_src = "operand"
                 signals.flush = True
@@ -401,25 +323,15 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
+                signals.pc_wr = True
+                signals.pc_src = "memory"
+                signals.flush = True
 
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.alu_op = "add"
                 signals.alu_src_a = "sp"
                 signals.alu_src_b = "word_size"
-
                 signals.sp_wr = True
                 signals.sp_src = "alu"
-
-                return self._wait(signals, 3)
-
-            if execute_step == 3:
-                signals.pc_wr = True
-                signals.pc_src = "dr"
-                signals.flush = True
 
                 return self._done(signals)
 
@@ -442,22 +354,12 @@ class ControlUnit:
 
                 signals.sp_wr = True
                 signals.sp_src = "alu"
+                signals.ar_wr = True
+                signals.ar_src = "alu"
 
                 return self._wait(signals, 1)
 
             if execute_step == 1:
-                signals.ar_wr = True
-                signals.ar_src = "sp"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
-                signals.dr_wr = True
-                signals.dr_src = "acc"
-
-                return self._wait(signals, 3)
-
-            if execute_step == 3:
                 signals.mem_write = True
 
                 return self._done(signals)
@@ -471,22 +373,12 @@ class ControlUnit:
 
             if execute_step == 1:
                 signals.mem_read = True
-                signals.dr_wr = True
-                signals.dr_src = "memory"
-
-                return self._wait(signals, 2)
-
-            if execute_step == 2:
                 signals.acc_wr = True
-                signals.acc_src = "dr"
+                signals.acc_src = "memory"
 
-                return self._wait(signals, 3)
-
-            if execute_step == 3:
                 signals.alu_op = "add"
                 signals.alu_src_a = "sp"
                 signals.alu_src_b = "word_size"
-
                 signals.sp_wr = True
                 signals.sp_src = "alu"
 

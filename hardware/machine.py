@@ -33,7 +33,9 @@ class Machine:
         while not self.cpu.halted and self.tick_count <= 100_000:
             self.tick_count += 1
 
-            input_event = self.interrupts.tick_input(self.tick_count, self.data_memory)
+            input_event = self.interrupts.tick_input(
+                self.tick_count, self.data_memory
+            )
 
             if input_event:
                 self.cpu.request_interrupt()
@@ -50,7 +52,7 @@ class Machine:
             if (
                 ex_state[1] == OPCODE_TABLE["store"][0]
                 and ex_state[2] == 0x04
-                and ex_state[3] == 2
+                and ex_state[3] == 1
             ):
                 self.output_buffer.append(self.data_memory.load(0x04))
 
@@ -89,7 +91,9 @@ class Machine:
         instruction_count = struct.unpack_from(">I", binary_file, offset)[0]
         offset += WORD_SIZE
 
-        instructions = struct.unpack_from(f">{instruction_count}I", binary_file, offset)
+        instructions = struct.unpack_from(
+            f">{instruction_count}I", binary_file, offset
+        )
         offset += instruction_count * WORD_SIZE
 
         data_count = struct.unpack_from(">I", binary_file, offset)[0]

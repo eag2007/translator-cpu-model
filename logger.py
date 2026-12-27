@@ -1,9 +1,13 @@
+
 from config import OPCODE_TABLE
 
 
 class Logger:
     def __init__(self, path):
-        self.opcodes = {value[0]: name.upper() for name, value in OPCODE_TABLE.items()}
+        self.opcodes = {
+            value[0]: name.upper()
+            for name, value in OPCODE_TABLE.items()
+        }
         self.path = path
 
     def instruction_name(self, opcode, operand):
@@ -40,6 +44,7 @@ class Logger:
 
             print("=" * 60, file=f)
             print(f"TICK {tick_count}", file=f)
+
             if cpu.in_interrupts:
                 print(" --- INTERRUPT HANDLER ---", file=f)
                 print(
@@ -49,19 +54,20 @@ class Logger:
                     f"RETURN_PC={int(cpu.interrupt_return_pc)}",
                     file=f,
                 )
+
             print(file=f)
 
             print(f"IF:\tPC={p.if_id_pc}\tINSTR={if_instruction}", file=f)
-
             print(f"ID:\tPC={p.id_ex_pc}\tINSTR={id_instruction}", file=f)
-
-            print(f"EX:\tPC={ex_pc}\tINSTR={ex_instruction}\tSTEP={ex_step}", file=f)
+            print(
+                f"EX:\tPC={ex_pc}\tINSTR={ex_instruction}\tSTEP={ex_step}",
+                file=f,
+            )
 
             print(file=f)
 
             print(
                 f"REG:\t\tACC={cpu.acc}\t"
-                f"DR={cpu.dr}\t"
                 f"AR={cpu.ar}\t"
                 f"SP={cpu.sp}\t"
                 f"PC={cpu.pc}\t",
@@ -73,7 +79,6 @@ class Logger:
             print(f"FLAGS:\t\tN={n}\tZ={z}\tV={v}\tC={c}", file=f)
 
             if_id = "VALID" if p.if_id_instruction is not None else "EMPTY"
-
             id_ex = "VALID" if p.id_ex_opcode is not None else "EMPTY"
 
             print(f"PIPELINE:\tIF/ID={if_id}\tID/EX={id_ex}", file=f)

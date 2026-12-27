@@ -45,7 +45,7 @@ in_schedule: |-
   []
 in_pipeline: false
 out_stdout: |
-  Количество тактов: 7760
+  Количество тактов: 6271
   [49, 51, 10, 120, 44, 32, 121, 58, 32, 49, 51, 10, 49, 51, 10, 97, 44, 32, 98, 44, 32, 115, 117, 109, 58, 32, 55, 10, 51, 10, 49, 51, 10, 109, 97, 120, 105, 109, 117, 109, 58, 32, 49, 51, 10, 110, 101, 115, 116, 101, 100, 58, 32, 49, 49, 53, 10]
   13
   x, y: 13
@@ -57,7 +57,7 @@ out_stdout: |
   nested: 115
 out_stderr: ''
 out_result: |
-  Количество тактов: 7760
+  Количество тактов: 6271
   [49, 51, 10, 120, 44, 32, 121, 58, 32, 49, 51, 10, 49, 51, 10, 97, 44, 32, 98, 44, 32, 115, 117, 109, 58, 32, 55, 10, 51, 10, 49, 51, 10, 109, 97, 120, 105, 109, 117, 109, 58, 32, 49, 51, 10, 110, 101, 115, 116, 101, 100, 58, 32, 49, 49, 53, 10]
   13
   x, y: 13
@@ -1215,7 +1215,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
+  REG:        ACC=0   AR=0    SP=262144   PC=4    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1225,7 +1225,7 @@ out_log: |-
   ID: PC=0    INSTR=DI
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
+  REG:        ACC=0   AR=0    SP=262144   PC=4    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1235,7 +1235,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=0    INSTR=DI    STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=4    
+  REG:        ACC=0   AR=0    SP=262144   PC=4    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1245,7 +1245,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
+  REG:        ACC=0   AR=0    SP=262144   PC=8    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1255,7 +1255,7 @@ out_log: |-
   ID: PC=4    INSTR=LOADI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
+  REG:        ACC=0   AR=0    SP=262144   PC=8    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1265,7 +1265,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=4    INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=8    
+  REG:        ACC=0   AR=0    SP=262144   PC=8    
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
@@ -1275,7 +1275,7 @@ out_log: |-
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   
+  REG:        ACC=0   AR=0    SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
@@ -1285,7 +1285,7 @@ out_log: |-
   ID: PC=8    INSTR=STORE 12
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=0    SP=262144   PC=12   
+  REG:        ACC=0   AR=0    SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1295,377 +1295,377 @@ out_log: |-
   ID: PC=8    INSTR=STORE 12
   EX: PC=8    INSTR=STORE 12  STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
+  REG:        ACC=0   AR=12   SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 10
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=8    INSTR=STORE 12
+  ID: PC=None INSTR=EMPTY
   EX: PC=8    INSTR=STORE 12  STEP=1
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
-  ============================================================
-  TICK 11
-  
-  IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=8    INSTR=STORE 12  STEP=2
-  
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=12   
+  REG:        ACC=0   AR=12   SP=262144   PC=12   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 12
+  TICK 11
   
   IF: PC=12   INSTR=0x02000000
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
+  REG:        ACC=0   AR=12   SP=262144   PC=16   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 13
+  TICK 12
   
   IF: PC=None INSTR=EMPTY
   ID: PC=12   INSTR=LOADI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
+  REG:        ACC=0   AR=12   SP=262144   PC=16   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 14
+  TICK 13
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=12   INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=16   
+  REG:        ACC=0   AR=12   SP=262144   PC=16   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 15
+  TICK 14
   
   IF: PC=16   INSTR=0x06000010
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   
+  REG:        ACC=0   AR=12   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 16
+  TICK 15
   
   IF: PC=None INSTR=EMPTY
   ID: PC=16   INSTR=STORE 16
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=12   SP=262144   PC=20   
+  REG:        ACC=0   AR=12   SP=262144   PC=20   
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 16
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=16   INSTR=STORE 16
+  EX: PC=16   INSTR=STORE 16  STEP=0
+  
+  REG:        ACC=0   AR=16   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 17
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=16   INSTR=STORE 16
-  EX: PC=16   INSTR=STORE 16  STEP=0
-  
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
-  ============================================================
-  TICK 18
-  
-  IF: PC=None INSTR=EMPTY
-  ID: PC=16   INSTR=STORE 16
+  ID: PC=None INSTR=EMPTY
   EX: PC=16   INSTR=STORE 16  STEP=1
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
-  ============================================================
-  TICK 19
-  
-  IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=16   INSTR=STORE 16  STEP=2
-  
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=20   
+  REG:        ACC=0   AR=16   SP=262144   PC=20   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 20
+  TICK 18
   
   IF: PC=20   INSTR=0x1E000000
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
+  REG:        ACC=0   AR=16   SP=262144   PC=24   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 21
+  TICK 19
   
   IF: PC=None INSTR=EMPTY
   ID: PC=20   INSTR=EI
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
+  REG:        ACC=0   AR=16   SP=262144   PC=24   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 22
+  TICK 20
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=20   INSTR=EI    STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=24   
+  REG:        ACC=0   AR=16   SP=262144   PC=24   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 23
+  TICK 21
   
   IF: PC=24   INSTR=0x15000078
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   
+  REG:        ACC=0   AR=16   SP=262144   PC=28   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 24
+  TICK 22
   
   IF: PC=None INSTR=EMPTY
   ID: PC=24   INSTR=JUMP 120
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=28   
+  REG:        ACC=0   AR=16   SP=262144   PC=28   
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 25
+  TICK 23
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=24   INSTR=JUMP 120  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=120  
+  REG:        ACC=0   AR=16   SP=262144   PC=120  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 26
+  TICK 24
   
   IF: PC=120  INSTR=0x1500023C
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  
+  REG:        ACC=0   AR=16   SP=262144   PC=124  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 27
+  TICK 25
   
   IF: PC=None INSTR=EMPTY
   ID: PC=120  INSTR=JUMP 572
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=124  
+  REG:        ACC=0   AR=16   SP=262144   PC=124  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 28
+  TICK 26
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=120  INSTR=JUMP 572  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=572  
+  REG:        ACC=0   AR=16   SP=262144   PC=572  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 29
+  TICK 27
   
   IF: PC=572  INSTR=0x150003D4
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=576  
+  REG:        ACC=0   AR=16   SP=262144   PC=576  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 30
+  TICK 28
   
   IF: PC=None INSTR=EMPTY
   ID: PC=572  INSTR=JUMP 980
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=576  
+  REG:        ACC=0   AR=16   SP=262144   PC=576  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 31
+  TICK 29
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=572  INSTR=JUMP 980  STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=980  
+  REG:        ACC=0   AR=16   SP=262144   PC=980  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 32
+  TICK 30
   
   IF: PC=980  INSTR=0x15000470
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=984  
+  REG:        ACC=0   AR=16   SP=262144   PC=984  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 33
+  TICK 31
   
   IF: PC=None INSTR=EMPTY
   ID: PC=980  INSTR=JUMP 1136
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=984  
+  REG:        ACC=0   AR=16   SP=262144   PC=984  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 34
+  TICK 32
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=980  INSTR=JUMP 1136 STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1136 
+  REG:        ACC=0   AR=16   SP=262144   PC=1136 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 35
+  TICK 33
   
   IF: PC=1136 INSTR=0x0200000D
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1140 
+  REG:        ACC=0   AR=16   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 36
+  TICK 34
   
   IF: PC=None INSTR=EMPTY
   ID: PC=1136 INSTR=LOADI 13
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=16   SP=262144   PC=1140 
+  REG:        ACC=0   AR=16   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 37
+  TICK 35
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
   EX: PC=1136 INSTR=LOADI 13  STEP=0
   
-  REG:        ACC=13  DR=0    AR=16   SP=262144   PC=1140 
+  REG:        ACC=13  AR=16   SP=262144   PC=1140 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 38
+  TICK 36
   
   IF: PC=1140 INSTR=0x06000018
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=0    AR=16   SP=262144   PC=1144 
+  REG:        ACC=13  AR=16   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
-  TICK 39
+  TICK 37
   
   IF: PC=None INSTR=EMPTY
   ID: PC=1140 INSTR=STORE 24
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=0    AR=16   SP=262144   PC=1144 
+  REG:        ACC=13  AR=16   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
-  TICK 40
+  TICK 38
   
   IF: PC=None INSTR=EMPTY
   ID: PC=1140 INSTR=STORE 24
   EX: PC=1140 INSTR=STORE 24  STEP=0
   
-  REG:        ACC=13  DR=0    AR=24   SP=262144   PC=1144 
+  REG:        ACC=13  AR=24   SP=262144   PC=1144 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  ============================================================
+  TICK 39
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1140 INSTR=STORE 24  STEP=1
+  
+  REG:        ACC=13  AR=24   SP=262144   PC=1144 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  ============================================================
+  TICK 40
+  
+  IF: PC=1144 INSTR=0x06000014
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=13  AR=24   SP=262144   PC=1148 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 41
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1140 INSTR=STORE 24
-  EX: PC=1140 INSTR=STORE 24  STEP=1
+  ID: PC=1144 INSTR=STORE 20
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=24   SP=262144   PC=1144 
+  REG:        ACC=13  AR=24   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 42
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=1140 INSTR=STORE 24  STEP=2
+  ID: PC=1144 INSTR=STORE 20
+  EX: PC=1144 INSTR=STORE 20  STEP=0
   
-  REG:        ACC=13  DR=13   AR=24   SP=262144   PC=1144 
+  REG:        ACC=13  AR=20   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 43
   
-  IF: PC=1144 INSTR=0x06000014
+  IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=None INSTR=EMPTY STEP=0
+  EX: PC=1144 INSTR=STORE 20  STEP=1
   
-  REG:        ACC=13  DR=13   AR=24   SP=262144   PC=1148 
+  REG:        ACC=13  AR=20   SP=262144   PC=1148 
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 44
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=1144 INSTR=STORE 20
+  IF: PC=1148 INSTR=0x01000014
+  ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=24   SP=262144   PC=1148 
+  REG:        ACC=13  AR=20   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 45
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1144 INSTR=STORE 20
-  EX: PC=1144 INSTR=STORE 20  STEP=0
+  ID: PC=1148 INSTR=LOAD 20
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1148 
+  REG:        ACC=13  AR=20   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 46
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1144 INSTR=STORE 20
-  EX: PC=1144 INSTR=STORE 20  STEP=1
+  ID: PC=1148 INSTR=LOAD 20
+  EX: PC=1148 INSTR=LOAD 20   STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1148 
+  REG:        ACC=13  AR=20   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1673,109 +1673,109 @@ out_log: |-
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=1144 INSTR=STORE 20  STEP=2
+  EX: PC=1148 INSTR=LOAD 20   STEP=1
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1148 
+  REG:        ACC=13  AR=20   SP=262144   PC=1152 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 48
   
-  IF: PC=1148 INSTR=0x01000014
+  IF: PC=1152 INSTR=0x1C000000
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1152 
+  REG:        ACC=13  AR=20   SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 49
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1148 INSTR=LOAD 20
+  ID: PC=1152 INSTR=PUSH
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1152 
+  REG:        ACC=13  AR=20   SP=262144   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 50
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1148 INSTR=LOAD 20
-  EX: PC=1148 INSTR=LOAD 20   STEP=0
+  ID: PC=1152 INSTR=PUSH
+  EX: PC=1152 INSTR=PUSH  STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1152 
+  REG:        ACC=13  AR=262140   SP=262140   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 51
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1148 INSTR=LOAD 20
-  EX: PC=1148 INSTR=LOAD 20   STEP=1
-  
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1152 
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
-  ============================================================
-  TICK 52
-  
-  IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=1148 INSTR=LOAD 20   STEP=2
+  EX: PC=1152 INSTR=PUSH  STEP=1
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1152 
+  REG:        ACC=13  AR=262140   SP=262140   PC=1156 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 53
+  TICK 52
   
-  IF: PC=1152 INSTR=0x1C000000
+  IF: PC=1156 INSTR=0x1800007C
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1156 
+  REG:        ACC=13  AR=262140   SP=262140   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 53
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=1156 INSTR=CALL 124
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=13  AR=262140   SP=262140   PC=1160 
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 54
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1152 INSTR=PUSH
-  EX: PC=None INSTR=EMPTY STEP=0
+  ID: PC=1156 INSTR=CALL 124
+  EX: PC=1156 INSTR=CALL 124  STEP=0
   
-  REG:        ACC=13  DR=13   AR=20   SP=262144   PC=1156 
+  REG:        ACC=13  AR=262136   SP=262136   PC=1160 
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 55
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1152 INSTR=PUSH
-  EX: PC=1152 INSTR=PUSH  STEP=0
+  ID: PC=None INSTR=EMPTY
+  EX: PC=1156 INSTR=CALL 124  STEP=1
   
-  REG:        ACC=13  DR=13   AR=20   SP=262140   PC=1156 
+  REG:        ACC=13  AR=262136   SP=262136   PC=124  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 56
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=1152 INSTR=PUSH
-  EX: PC=1152 INSTR=PUSH  STEP=1
+  IF: PC=124  INSTR=0x02000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262140   PC=1156 
+  REG:        ACC=13  AR=262136   SP=262136   PC=128  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 57
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1152 INSTR=PUSH
-  EX: PC=1152 INSTR=PUSH  STEP=2
+  ID: PC=124  INSTR=LOADI 0
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262140   PC=1156 
+  REG:        ACC=13  AR=262136   SP=262136   PC=128  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -1783,269 +1783,269 @@ out_log: |-
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=1152 INSTR=PUSH  STEP=3
+  EX: PC=124  INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262140   PC=1156 
+  REG:        ACC=0   AR=262136   SP=262136   PC=128  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 59
   
-  IF: PC=1156 INSTR=0x1800007C
+  IF: PC=128  INSTR=0x1C000000
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262140   PC=1160 
+  REG:        ACC=0   AR=262136   SP=262136   PC=132  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 60
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1156 INSTR=CALL 124
+  ID: PC=128  INSTR=PUSH
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262140   PC=1160 
+  REG:        ACC=0   AR=262136   SP=262136   PC=132  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 61
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1156 INSTR=CALL 124
-  EX: PC=1156 INSTR=CALL 124  STEP=0
+  ID: PC=128  INSTR=PUSH
+  EX: PC=128  INSTR=PUSH  STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262136   PC=1160 
+  REG:        ACC=0   AR=262132   SP=262132   PC=132  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 62
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1156 INSTR=CALL 124
-  EX: PC=1156 INSTR=CALL 124  STEP=1
+  ID: PC=None INSTR=EMPTY
+  EX: PC=128  INSTR=PUSH  STEP=1
   
-  REG:        ACC=13  DR=13   AR=262136   SP=262136   PC=1160 
+  REG:        ACC=0   AR=262132   SP=262132   PC=132  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 63
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=1156 INSTR=CALL 124
-  EX: PC=1156 INSTR=CALL 124  STEP=2
+  IF: PC=132  INSTR=0x05000008
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=1160 AR=262136   SP=262136   PC=1160 
+  REG:        ACC=0   AR=262132   SP=262132   PC=136  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 64
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=1156 INSTR=CALL 124
-  EX: PC=1156 INSTR=CALL 124  STEP=3
+  ID: PC=132  INSTR=LOAD_SP 8
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=1160 AR=262136   SP=262136   PC=1160 
+  REG:        ACC=0   AR=262132   SP=262132   PC=136  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 65
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=1156 INSTR=CALL 124  STEP=4
+  ID: PC=132  INSTR=LOAD_SP 8
+  EX: PC=132  INSTR=LOAD_SP 8 STEP=0
   
-  REG:        ACC=13  DR=1160 AR=262136   SP=262136   PC=124  
+  REG:        ACC=0   AR=262140   SP=262132   PC=136  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 66
   
-  IF: PC=124  INSTR=0x02000000
+  IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=None INSTR=EMPTY STEP=0
+  EX: PC=132  INSTR=LOAD_SP 8 STEP=1
   
-  REG:        ACC=13  DR=1160 AR=262136   SP=262136   PC=128  
+  REG:        ACC=13  AR=262140   SP=262132   PC=136  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 67
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=124  INSTR=LOADI 0
+  IF: PC=136  INSTR=0x1C000000
+  ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=1160 AR=262136   SP=262136   PC=128  
+  REG:        ACC=13  AR=262140   SP=262132   PC=140  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 68
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=124  INSTR=LOADI 0   STEP=0
+  ID: PC=136  INSTR=PUSH
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=1160 AR=262136   SP=262136   PC=128  
+  REG:        ACC=13  AR=262140   SP=262132   PC=140  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 69
   
-  IF: PC=128  INSTR=0x1C000000
-  ID: PC=None INSTR=EMPTY
-  EX: PC=None INSTR=EMPTY STEP=0
+  IF: PC=None INSTR=EMPTY
+  ID: PC=136  INSTR=PUSH
+  EX: PC=136  INSTR=PUSH  STEP=0
   
-  REG:        ACC=0   DR=1160 AR=262136   SP=262136   PC=132  
+  REG:        ACC=13  AR=262128   SP=262128   PC=140  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 70
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=128  INSTR=PUSH
-  EX: PC=None INSTR=EMPTY STEP=0
+  ID: PC=None INSTR=EMPTY
+  EX: PC=136  INSTR=PUSH  STEP=1
   
-  REG:        ACC=0   DR=1160 AR=262136   SP=262136   PC=132  
+  REG:        ACC=13  AR=262128   SP=262128   PC=140  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 71
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=128  INSTR=PUSH
-  EX: PC=128  INSTR=PUSH  STEP=0
+  IF: PC=140  INSTR=0x02000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=1160 AR=262136   SP=262132   PC=132  
+  REG:        ACC=13  AR=262128   SP=262128   PC=144  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 72
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=128  INSTR=PUSH
-  EX: PC=128  INSTR=PUSH  STEP=1
+  ID: PC=140  INSTR=LOADI 0
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=1160 AR=262132   SP=262132   PC=132  
+  REG:        ACC=13  AR=262128   SP=262128   PC=144  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 73
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=128  INSTR=PUSH
-  EX: PC=128  INSTR=PUSH  STEP=2
-  
-  REG:        ACC=0   DR=0    AR=262132   SP=262132   PC=132  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
-  ============================================================
-  TICK 74
-  
-  IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=128  INSTR=PUSH  STEP=3
+  EX: PC=140  INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=0   DR=0    AR=262132   SP=262132   PC=132  
+  REG:        ACC=0   AR=262128   SP=262128   PC=144  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
-  TICK 75
+  TICK 74
   
-  IF: PC=132  INSTR=0x05000008
+  IF: PC=144  INSTR=0x06000030
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=262132   SP=262132   PC=136  
+  REG:        ACC=0   AR=262128   SP=262128   PC=148  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  ============================================================
+  TICK 75
+  
+  IF: PC=None INSTR=EMPTY
+  ID: PC=144  INSTR=STORE 48
+  EX: PC=None INSTR=EMPTY STEP=0
+  
+  REG:        ACC=0   AR=262128   SP=262128   PC=148  
+  FLAGS:      N=0 Z=0 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 76
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=132  INSTR=LOAD_SP 8
-  EX: PC=None INSTR=EMPTY STEP=0
+  ID: PC=144  INSTR=STORE 48
+  EX: PC=144  INSTR=STORE 48  STEP=0
   
-  REG:        ACC=0   DR=0    AR=262132   SP=262132   PC=136  
+  REG:        ACC=0   AR=48   SP=262128   PC=148  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 77
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=132  INSTR=LOAD_SP 8
-  EX: PC=132  INSTR=LOAD_SP 8 STEP=0
+  ID: PC=None INSTR=EMPTY
+  EX: PC=144  INSTR=STORE 48  STEP=1
   
-  REG:        ACC=0   DR=0    AR=262140   SP=262132   PC=136  
+  REG:        ACC=0   AR=48   SP=262128   PC=148  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 78
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=132  INSTR=LOAD_SP 8
-  EX: PC=132  INSTR=LOAD_SP 8 STEP=1
+  IF: PC=148  INSTR=0x1D000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=13   AR=262140   SP=262132   PC=136  
+  REG:        ACC=0   AR=48   SP=262128   PC=152  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 79
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=132  INSTR=LOAD_SP 8 STEP=2
+  ID: PC=148  INSTR=POP
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262132   PC=136  
+  REG:        ACC=0   AR=48   SP=262128   PC=152  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 80
   
-  IF: PC=136  INSTR=0x1C000000
-  ID: PC=None INSTR=EMPTY
-  EX: PC=None INSTR=EMPTY STEP=0
+  IF: PC=None INSTR=EMPTY
+  ID: PC=148  INSTR=POP
+  EX: PC=148  INSTR=POP   STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262132   PC=140  
+  REG:        ACC=0   AR=262128   SP=262128   PC=152  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 81
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=136  INSTR=PUSH
-  EX: PC=None INSTR=EMPTY STEP=0
+  ID: PC=None INSTR=EMPTY
+  EX: PC=148  INSTR=POP   STEP=1
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262132   PC=140  
+  REG:        ACC=13  AR=262128   SP=262132   PC=152  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 82
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=136  INSTR=PUSH
-  EX: PC=136  INSTR=PUSH  STEP=0
+  IF: PC=152  INSTR=0x13000030
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262140   SP=262128   PC=140  
+  REG:        ACC=13  AR=262128   SP=262132   PC=156  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 83
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=136  INSTR=PUSH
-  EX: PC=136  INSTR=PUSH  STEP=1
+  ID: PC=152  INSTR=CMP 48
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262128   PC=140  
+  REG:        ACC=13  AR=262128   SP=262132   PC=156  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 84
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=136  INSTR=PUSH
-  EX: PC=136  INSTR=PUSH  STEP=2
+  ID: PC=152  INSTR=CMP 48
+  EX: PC=152  INSTR=CMP 48    STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262128   PC=140  
+  REG:        ACC=13  AR=48   SP=262132   PC=156  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -2053,29 +2053,29 @@ out_log: |-
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=136  INSTR=PUSH  STEP=3
+  EX: PC=152  INSTR=CMP 48    STEP=1
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262128   PC=140  
+  REG:        ACC=13  AR=48   SP=262132   PC=156  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 86
   
-  IF: PC=140  INSTR=0x02000000
+  IF: PC=156  INSTR=0x170000A8
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262128   PC=144  
+  REG:        ACC=13  AR=48   SP=262132   PC=160  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 87
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=140  INSTR=LOADI 0
+  ID: PC=156  INSTR=BGE 168
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262128   PC=144  
+  REG:        ACC=13  AR=48   SP=262132   PC=160  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
@@ -2083,128 +2083,128 @@ out_log: |-
   
   IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=140  INSTR=LOADI 0   STEP=0
+  EX: PC=156  INSTR=BGE 168   STEP=0
   
-  REG:        ACC=0   DR=13   AR=262128   SP=262128   PC=144  
+  REG:        ACC=13  AR=48   SP=262132   PC=168  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 89
   
-  IF: PC=144  INSTR=0x06000030
+  IF: PC=168  INSTR=0x02000000
   ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=13   AR=262128   SP=262128   PC=148  
+  REG:        ACC=13  AR=48   SP=262132   PC=172  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 90
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=144  INSTR=STORE 48
+  ID: PC=168  INSTR=LOADI 0
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=13   AR=262128   SP=262128   PC=148  
+  REG:        ACC=13  AR=48   SP=262132   PC=172  
   FLAGS:      N=0 Z=0 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 91
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=144  INSTR=STORE 48
-  EX: PC=144  INSTR=STORE 48  STEP=0
+  ID: PC=None INSTR=EMPTY
+  EX: PC=168  INSTR=LOADI 0   STEP=0
   
-  REG:        ACC=0   DR=13   AR=48   SP=262128   PC=148  
+  REG:        ACC=0   AR=48   SP=262132   PC=172  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 92
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=144  INSTR=STORE 48
-  EX: PC=144  INSTR=STORE 48  STEP=1
+  IF: PC=172  INSTR=0x14000000
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=48   SP=262128   PC=148  
+  REG:        ACC=0   AR=48   SP=262132   PC=176  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 93
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=144  INSTR=STORE 48  STEP=2
+  ID: PC=172  INSTR=CMPI 0
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=48   SP=262128   PC=148  
+  REG:        ACC=0   AR=48   SP=262132   PC=176  
   FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 94
   
-  IF: PC=148  INSTR=0x1D000000
+  IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=None INSTR=EMPTY STEP=0
+  EX: PC=172  INSTR=CMPI 0    STEP=0
   
-  REG:        ACC=0   DR=0    AR=48   SP=262128   PC=152  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  REG:        ACC=0   AR=48   SP=262132   PC=176  
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 95
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=148  INSTR=POP
+  IF: PC=176  INSTR=0x160000DC
+  ID: PC=None INSTR=EMPTY
   EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=48   SP=262128   PC=152  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  REG:        ACC=0   AR=48   SP=262132   PC=180  
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 96
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=148  INSTR=POP
-  EX: PC=148  INSTR=POP   STEP=0
+  ID: PC=176  INSTR=BEQ 220
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=0   DR=0    AR=262128   SP=262128   PC=152  
-  FLAGS:      N=0 Z=0 V=0 C=0
+  REG:        ACC=0   AR=48   SP=262132   PC=180  
+  FLAGS:      N=0 Z=1 V=0 C=0
   PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 97
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=148  INSTR=POP
-  EX: PC=148  INSTR=POP   STEP=1
+  ID: PC=None INSTR=EMPTY
+  EX: PC=176  INSTR=BEQ 220   STEP=0
   
-  REG:        ACC=0   DR=13   AR=262128   SP=262128   PC=152  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  REG:        ACC=0   AR=48   SP=262132   PC=220  
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
   ============================================================
   TICK 98
   
-  IF: PC=None INSTR=EMPTY
-  ID: PC=148  INSTR=POP
-  EX: PC=148  INSTR=POP   STEP=2
+  IF: PC=220  INSTR=0x02000001
+  ID: PC=None INSTR=EMPTY
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262128   PC=152  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
+  REG:        ACC=0   AR=48   SP=262132   PC=224  
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
   ============================================================
   TICK 99
   
   IF: PC=None INSTR=EMPTY
-  ID: PC=None INSTR=EMPTY
-  EX: PC=148  INSTR=POP   STEP=3
+  ID: PC=220  INSTR=LOADI 1
+  EX: PC=None INSTR=EMPTY STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262132   PC=152  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
+  REG:        ACC=0   AR=48   SP=262132   PC=224  
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=VALID
   ============================================================
   TICK 100
   
-  IF: PC=152  INSTR=0x13000030
+  IF: PC=None INSTR=EMPTY
   ID: PC=None INSTR=EMPTY
-  EX: PC=None INSTR=EMPTY STEP=0
+  EX: PC=220  INSTR=LOADI 1   STEP=0
   
-  REG:        ACC=13  DR=13   AR=262128   SP=262132   PC=156  
-  FLAGS:      N=0 Z=0 V=0 C=0
-  PIPELINE:   IF/ID=VALID ID/EX=EMPTY
+  REG:        ACC=1   AR=48   SP=262132   PC=224  
+  FLAGS:      N=0 Z=1 V=0 C=0
+  PIPELINE:   IF/ID=EMPTY ID/EX=EMPTY
